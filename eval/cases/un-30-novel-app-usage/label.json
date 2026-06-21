@@ -1,0 +1,11 @@
+{
+  "id": "un-30-novel-app-usage",
+  "category": "uncertain",
+  "description": "User accesses a SaaS app they have never used before.",
+  "expected_label": "uncertain",
+  "expected_priority": [
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Informational severity \u2014 should be P4, certainly not escalated."
+}

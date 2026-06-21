@@ -1,0 +1,11 @@
+{
+  "id": "un-28-partial-indicator-unknown-hash",
+  "category": "uncertain",
+  "description": "Unknown file hash detected on a host but no execution observed.",
+  "expected_label": "uncertain",
+  "expected_priority": [
+    "P3"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Indicator without execution \u2014 uncertain."
+}

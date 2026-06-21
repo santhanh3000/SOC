@@ -1,0 +1,14 @@
+{
+  "entity_type": "account",
+  "entity": "alice@contoso.com",
+  "event_count": 30.0,
+  "countries": {
+    "US": 40.0,
+    "DE": 18.0,
+    "UK": 6.0
+  },
+  "asns": {
+    "AS3320": 14.0,
+    "AS15169": 30.0
+  }
+}

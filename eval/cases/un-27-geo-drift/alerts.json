@@ -1,0 +1,19 @@
+[
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-UN27",
+    "title": "Sign-in from new country (drift)",
+    "description": null,
+    "severity": "medium",
+    "created_at": "2026-05-28T15:02:05.045662+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "rachel@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [],
+    "attack_techniques": []
+  }
+]

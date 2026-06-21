@@ -1,0 +1,19 @@
+[
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-FP25",
+    "title": "Large data transfer (scheduled backup)",
+    "description": null,
+    "severity": "low",
+    "created_at": "2026-05-28T15:02:05.045654+00:00",
+    "entities": [
+      {
+        "type": "host",
+        "value": "backup-orch-01",
+        "attributes": {}
+      }
+    ],
+    "indicators": [],
+    "attack_techniques": []
+  }
+]

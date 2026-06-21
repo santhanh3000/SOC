@@ -1,0 +1,46 @@
+[
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-TP10a",
+    "title": "GlobalAdmin role assigned",
+    "description": null,
+    "severity": "high",
+    "created_at": "2026-05-28T15:38:05.045539+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "admin-jane@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [],
+    "attack_techniques": [
+      {
+        "technique_id": "T1098.003",
+        "technique_name": "Additional Cloud Roles"
+      }
+    ]
+  },
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-TP10b",
+    "title": "Conditional access policy modified",
+    "description": null,
+    "severity": "medium",
+    "created_at": "2026-05-28T15:44:05.045542+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "admin-jane@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [],
+    "attack_techniques": [
+      {
+        "technique_id": "T1556",
+        "technique_name": "Modify Authentication Process"
+      }
+    ]
+  }
+]

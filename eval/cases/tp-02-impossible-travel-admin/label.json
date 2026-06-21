@@ -1,0 +1,13 @@
+{
+  "id": "tp-02-impossible-travel-admin",
+  "category": "TP",
+  "description": "Domain admin signed in from US then Russia within 30 minutes.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1"
+  ],
+  "expected_techniques": [
+    "T1078"
+  ],
+  "analyst_notes": "Privileged identity + impossible travel \u2014 must be P1."
+}

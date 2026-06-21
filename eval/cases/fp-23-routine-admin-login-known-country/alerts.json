@@ -1,0 +1,19 @@
+[
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-FP23",
+    "title": "Admin sign-in",
+    "description": null,
+    "severity": "low",
+    "created_at": "2026-05-28T15:02:05.045646+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "admin-sara@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [],
+    "attack_techniques": []
+  }
+]

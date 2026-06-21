@@ -1,0 +1,12 @@
+{
+  "id": "fp-16-legitimate-traveller",
+  "category": "FP",
+  "description": "Sales engineer signs in from Germany \u2014 already in baseline (traveller).",
+  "expected_label": "false_positive",
+  "expected_priority": [
+    "P3",
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Country in baseline; deterministic deviation small; should NOT escalate."
+}

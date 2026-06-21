@@ -1,0 +1,8 @@
+{
+  "entity_type": "account",
+  "entity": "rachel@contoso.com",
+  "event_count": 30.0,
+  "countries": {
+    "US": 50.0
+  }
+}

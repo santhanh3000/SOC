@@ -1,0 +1,18 @@
+{
+  "SystemAlertId": "843d6f21-0000-0000-0000-000000000003",
+  "AlertName": "Impossible travel activity",
+  "Description": "Sign-ins for asmith@contoso.com from geographically distant locations within an implausible time window.",
+  "AlertSeverity": "Medium",
+  "Status": "New",
+  "TimeGenerated": "2026-05-22T07:05:00Z",
+  "StartTime": "2026-05-22T06:40:00Z",
+  "ProductName": "Azure Active Directory Identity Protection",
+  "Tactics": ["InitialAccess", "DefenseEvasion"],
+  "Techniques": ["T1078"],
+  "Entities": [
+    {"Type": "account", "Name": "asmith", "UPNSuffix": "contoso.com"},
+    {"Type": "ip", "Address": "203.0.113.77", "Location": {"CountryName": "Brazil"}},
+    {"Type": "ip", "Address": "198.51.100.23", "Location": {"CountryName": "Japan"}},
+    {"Type": "url", "Url": "http://malicious.example.test/login"}
+  ]
+}

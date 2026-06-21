@@ -1,0 +1,12 @@
+{
+  "entity_type": "account",
+  "entity": "admin-sara@contoso.com",
+  "event_count": 30.0,
+  "countries": {
+    "US": 80.0
+  },
+  "hours": {
+    "9": 25.0,
+    "10": 22.0
+  }
+}

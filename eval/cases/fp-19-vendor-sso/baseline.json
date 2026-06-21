@@ -1,0 +1,11 @@
+{
+  "entity_type": "identity",
+  "entity": "auditor@partner.com",
+  "event_count": 30.0,
+  "countries": {
+    "US": 12.0
+  },
+  "asns": {
+    "AS-PARTNER": 12.0
+  }
+}

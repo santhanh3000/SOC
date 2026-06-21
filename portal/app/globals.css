@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  OwlSOC — "Night Watch" design system.
+  A calm, deep-ink security operations console. Colour is stored as "R G B" triplets so Tailwind can
+  apply any alpha via rgb(var(--token) / <alpha>). Severity is ALWAYS encoded as colour + icon +
+  label (see components/badges.tsx) — never colour alone.
+*/
+:root {
+  color-scheme: dark;
+
+  /* Surfaces — deep ink base, layered panels */
+  --bg: 8 11 17; /* #080B11 */
+  --surface: 14 18 27; /* #0E121B */
+  --surface-2: 20 26 38; /* #141A26 */
+  --surface-3: 28 35 50; /* hover / raised */
+  --border: 33 41 56; /* #212938 hairline */
+  --border-strong: 48 59 80;
+
+  /* Ink */
+  --ink: 232 236 244; /* #E8ECF4 */
+  --ink-muted: 152 162 181; /* #98A2B5 */
+  --ink-faint: 103 113 132; /* #677184 */
+
+  /* Signal accent (interactive: links, active nav, focus, "AI on") */
+  --accent: 56 214 197; /* #38D6C5 teal */
+  --accent-strong: 94 230 214;
+  --accent-ink: 6 12 14; /* readable text on the accent */
+
+  /* Brand owl-eye amber — used sparingly (mark, highlights) */
+  --owl: 240 184 96; /* #F0B860 */
+
+  /* Severity scale (warm → cool, distinct from the teal accent) */
+  --sev-critical: 255 99 122; /* rose-red */
+  --sev-high: 255 160 72; /* orange */
+  --sev-medium: 244 198 64; /* amber-yellow */
+  --sev-low: 96 178 255; /* sky */
+  --sev-info: 138 149 168; /* slate */
+
+  /* Semantic status */
+  --ok: 67 214 156; /* green */
+  --warn: 244 198 64;
+  --danger: 255 99 122;
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    /* Atmosphere: a faint owl-eye glow up top + a cool depth wash, over the deep ink. */
+    background-image:
+      radial-gradient(900px 420px at 78% -8%, rgb(var(--owl) / 0.06), transparent 60%),
+      radial-gradient(1100px 600px at 12% -12%, rgb(var(--accent) / 0.05), transparent 55%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Headings carry the display face. */
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  /* Keyboard focus — a clear teal signal ring (accessibility, not an afterthought). */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible,
+  [role="button"]:focus-visible {
+    @apply outline-none ring-2 ring-accent/70 ring-offset-2 ring-offset-bg;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.28);
+    color: rgb(var(--ink));
+  }
+
+  /* Themed scrollbars so even the chrome feels considered. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--border-strong)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgb(var(--border-strong));
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+@layer utilities {
+  /* Staggered page-load reveal — one orchestrated entrance beats scattered micro-interactions. */
+  @keyframes owl-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .animate-rise {
+    animation: owl-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes owl-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+  .animate-pulse-soft {
+    animation: owl-pulse 2.4s ease-in-out infinite;
+  }
+
+  /* Hairline top-light on panels for subtle depth in the dark. */
+  .panel-sheen {
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.03),
+      0 1px 2px 0 rgb(0 0 0 / 0.3);
+  }
+}

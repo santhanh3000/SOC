@@ -1,0 +1,94 @@
+{
+  "counts": {
+    "TP": 15,
+    "FP": 10,
+    "uncertain": 5,
+    "total": 30
+  },
+  "production": {
+    "produced": 30,
+    "missing": 0
+  },
+  "recall_on_TP": 1.0,
+  "fp_rate_on_FP": 0.0,
+  "uncertain_not_escalated": 1.0,
+  "in_expected_priority_band": {
+    "TP": 0.8,
+    "FP": 1.0,
+    "uncertain": 0.8
+  },
+  "grader_is_true_positive": {
+    "TP_correct": {
+      "correct": 15,
+      "total": 15,
+      "rate": 1.0
+    },
+    "FP_correct": {
+      "correct": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "uncertain_correct": {
+      "correct": 5,
+      "total": 5,
+      "rate": 1.0
+    }
+  },
+  "confidence_calibration": {
+    "buckets": {
+      "high": {
+        "n": 4,
+        "correct": 4
+      },
+      "medium": {
+        "n": 12,
+        "correct": 12
+      },
+      "low": {
+        "n": 14,
+        "correct": 14
+      },
+      "no_confidence": {
+        "n": 0,
+        "correct": 0
+      }
+    },
+    "accuracy_per_bucket": {
+      "high": 1.0,
+      "medium": 1.0,
+      "low": 1.0,
+      "no_confidence": null
+    }
+  },
+  "attack_techniques_recall_on_TP": 1.0,
+  "grounding_integrity": {
+    "cases_with_emitted_techniques": 23,
+    "cases_investigation_attempted": 15,
+    "cases_investigation_attached": 15,
+    "cases_with_evidence_chain": 15,
+    "structural_guarantee_phase_5": "report enrichment cannot add facts/entities/techniques \u2014 verified in tests/test_report_enrich.py::test_enrichment_changes_narrative_but_never_facts"
+  },
+  "time_to_verdict_seconds": {
+    "min": 9.863,
+    "median": 17.387,
+    "p95": 100.995,
+    "max": 111.198
+  },
+  "cost_gbp": {
+    "per_case": {
+      "median": 0.0126,
+      "p95": 0.0951,
+      "max": 0.1079
+    },
+    "totals": {
+      "cases_with_cost": 30,
+      "total_gbp": 1.1466,
+      "total_input_tokens": 166307,
+      "total_output_tokens": 64734
+    }
+  },
+  "degraded_mode_parity": {
+    "every_case_produced_a_record": true,
+    "no_auto_benign": true
+  }
+}

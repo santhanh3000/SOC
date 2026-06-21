@@ -1,0 +1,24 @@
+{
+  "SchemaVersion": "2018-10-08",
+  "Id": "arn:aws:securityhub:us-east-1:111122223333:subscription/aws-foundational/v/1.0.0/finding/abcd1111-0000-0000-0000-000000000003",
+  "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+  "ProductName": "Security Hub",
+  "CompanyName": "AWS",
+  "AwsAccountId": "111122223333",
+  "Types": ["Software and Configuration Checks/AWS Security Best Practices/S3.2"],
+  "CreatedAt": "2026-05-22T01:00:00.000Z",
+  "UpdatedAt": "2026-05-22T01:00:00.000Z",
+  "Severity": {"Product": 40, "Label": "MEDIUM", "Normalized": 40},
+  "Title": "S3 bucket should prohibit public read access",
+  "Description": "The S3 bucket acme-customer-exports allows public read access via its bucket policy.",
+  "Workflow": {"Status": "NEW"},
+  "RecordState": "ACTIVE",
+  "Resources": [
+    {
+      "Type": "AwsS3Bucket",
+      "Id": "arn:aws:s3:::acme-customer-exports",
+      "Region": "us-east-1",
+      "Details": {"AwsS3Bucket": {"OwnerId": "a1b2c3d4e5f6"}}
+    }
+  ]
+}

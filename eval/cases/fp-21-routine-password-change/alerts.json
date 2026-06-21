@@ -1,0 +1,24 @@
+[
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-FP21",
+    "title": "Password change",
+    "description": null,
+    "severity": "informational",
+    "created_at": "2026-05-28T15:02:05.045639+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "charlie@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [],
+    "attack_techniques": [
+      {
+        "technique_id": "T1098",
+        "technique_name": null
+      }
+    ]
+  }
+]

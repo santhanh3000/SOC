@@ -1,0 +1,94 @@
+# Render blueprint — the starter deploy topology for OwlSOC (LAUNCH_REVIEW; Azure-ready later via
+# the same Dockerfiles). Three services, one Supabase Postgres (external):
+#
+#   owlsoc-api        FastAPI backend (Docker).   Health check: /health/ready (503 when DB down).
+#   owlsoc-scheduler  Background worker — cadenced ingestion/baseline/asset refresh. Same image,
+#                    different command. NEVER triggers the paid LLM tier.
+#   owlsoc-portal     Next.js portal (Docker, ./portal). Talks to the API server-side only.
+#
+# Secrets (DATABASE_URL, AUTH_JWT_SECRET, CONNECTOR_SECRET_KEY, ANTHROPIC_API_KEY) are set in the
+# Render dashboard (sync: false) — never in this file. Migrations run before each API deploy.
+# The app stays behind login (Supabase Auth + MFA + SSO): being "deployable" never means open.
+
+services:
+  - type: web
+    name: owlsoc-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health/ready
+    preDeployCommand: python -m db.migrate
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: REPLAY_MODE
+        value: "true" # invited-demo default: canned fixtures. Set "false" for real client tenants.
+      - key: AUTH_DEMO_MODE
+        value: "false" # MUST stay false in production — the API refuses to boot otherwise.
+      - key: DATABASE_URL
+        sync: false # Supabase pooler URI (transaction mode is safe: all session state is SET LOCAL)
+      - key: DB_SESSION_ROLE
+        sync: false # the NOSUPERUSER NOBYPASSRLS app role — startup refuses a privileged role
+      - key: AUTH_JWT_SECRET
+        sync: false # the Supabase project's JWT secret
+      - key: CONNECTOR_SECRET_KEY
+        sync: false # Fernet key(s) for tenant connector credentials (python -m core.secrets.crypto)
+      - key: ANTHROPIC_API_KEY
+        sync: false # only needed when a tenant's AI tier is enabled
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-4-6 # the eval-validated model — pinned so prod matches the calibration evidence
+      - key: SENTRY_DSN
+        sync: false # optional error monitoring; the app runs identically without it
+
+  - type: worker
+    name: owlsoc-scheduler
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: python -m scripts.run_scheduler
+    plan: starter
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: SCHEDULER_ENABLED
+        value: "true" # the worker exists to run the cadences — enabled in prod by design
+      - key: REPLAY_MODE
+        value: "true" # keep in lockstep with owlsoc-api
+      - key: INGEST_INTERVAL_SECONDS
+        value: "300"
+      - key: BASELINE_INTERVAL_SECONDS
+        value: "3600"
+      - key: ASSET_INTERVAL_SECONDS
+        value: "21600"
+      - key: SCHEDULER_ASSETS_ENABLED
+        value: "false" # KEEP false: live Defender asset/exposure ingestion is replay-only (not yet
+        # implemented) — enabling it for a live tenant produces a permanently failing job.
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SESSION_ROLE
+        sync: false
+      - key: CONNECTOR_SECRET_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false # same DSN as owlsoc-api — the WORKER's exceptions must reach monitoring too
+
+  - type: web
+    name: owlsoc-portal
+    runtime: docker
+    dockerfilePath: ./portal/Dockerfile
+    dockerContext: ./portal
+    plan: starter
+    healthCheckPath: /login
+    envVars:
+      # Portal BFF -> API base URL (server-side only). Set this in the dashboard to the owlsoc-api
+      # service URL (e.g. https://owlsoc-api.onrender.com) after the first deploy — cross-service
+      # env propagation of platform-provided URLs is not relied on here (LAUNCH_REVIEW DEPLOY-05).
+      - key: API_BASE_URL
+        sync: false
+      # Cookie `secure` is automatic (NODE_ENV=production under `next start`).
+      # NEXT_PUBLIC_* are BUILD-time (inlined into the bundle) — set them as Docker build args /
+      # dashboard build environment, not just runtime env:
+      #   NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY

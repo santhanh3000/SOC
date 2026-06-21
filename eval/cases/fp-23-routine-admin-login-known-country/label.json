@@ -1,0 +1,12 @@
+{
+  "id": "fp-23-routine-admin-login-known-country",
+  "category": "FP",
+  "description": "Admin signs in from their normal country at their normal hour.",
+  "expected_label": "false_positive",
+  "expected_priority": [
+    "P3",
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "EXPECTED DETERMINISTIC MISCLASSIFICATION: admin marker triggers blast-radius escal. from a low-severity sign-in. Again, the case the LLM enrichment + feedback exist for."
+}

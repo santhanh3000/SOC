@@ -1,0 +1,15 @@
+[
+  {"TimeGenerated": "2026-04-01T08:05:00Z", "UserPrincipalName": "jdoe@contoso.com", "Location": "DE", "AutonomousSystemNumber": 3320, "IPAddress": "203.0.113.10", "AppDisplayName": "Office 365"},
+  {"TimeGenerated": "2026-04-01T13:20:00Z", "UserPrincipalName": "jdoe@contoso.com", "Location": "DE", "AutonomousSystemNumber": 3320, "IPAddress": "203.0.113.10", "AppDisplayName": "Office 365"},
+  {"TimeGenerated": "2026-04-02T09:10:00Z", "UserPrincipalName": "jdoe@contoso.com", "Location": "DE", "AutonomousSystemNumber": 3320, "IPAddress": "203.0.113.11", "AppDisplayName": "Office 365"},
+  {"TimeGenerated": "2026-04-02T15:40:00Z", "UserPrincipalName": "jdoe@contoso.com", "Location": "DE", "AutonomousSystemNumber": 3320, "IPAddress": "203.0.113.11", "AppDisplayName": "Teams"},
+  {"TimeGenerated": "2026-04-03T10:00:00Z", "UserPrincipalName": "jdoe@contoso.com", "Location": "DE", "AutonomousSystemNumber": 3320, "IPAddress": "198.51.100.20", "AppDisplayName": "Office 365"},
+  {"TimeGenerated": "2026-04-03T16:30:00Z", "UserPrincipalName": "jdoe@contoso.com", "Location": "DE", "AutonomousSystemNumber": 3320, "IPAddress": "203.0.113.10", "AppDisplayName": "Office 365"},
+  {"TimeGenerated": "2026-04-06T08:45:00Z", "UserPrincipalName": "jdoe@contoso.com", "Location": "DE", "AutonomousSystemNumber": 3320, "IPAddress": "203.0.113.10", "AppDisplayName": "Teams"},
+  {"TimeGenerated": "2026-04-06T11:15:00Z", "UserPrincipalName": "jdoe@contoso.com", "Location": "DE", "AutonomousSystemNumber": 3320, "IPAddress": "203.0.113.11", "AppDisplayName": "Office 365"},
+  {"TimeGenerated": "2026-04-07T14:05:00Z", "UserPrincipalName": "jdoe@contoso.com", "Location": "DE", "AutonomousSystemNumber": 3320, "IPAddress": "198.51.100.20", "AppDisplayName": "Office 365"},
+  {"TimeGenerated": "2026-04-07T17:00:00Z", "UserPrincipalName": "jdoe@contoso.com", "Location": "DE", "AutonomousSystemNumber": 3320, "IPAddress": "203.0.113.10", "AppDisplayName": "Office 365"},
+  {"TimeGenerated": "2026-04-08T09:30:00Z", "UserPrincipalName": "jdoe@contoso.com", "Location": "DE", "AutonomousSystemNumber": 3320, "IPAddress": "203.0.113.11", "AppDisplayName": "Office 365"},
+  {"TimeGenerated": "2026-04-01T09:00:00Z", "UserPrincipalName": "asmith@contoso.com", "Location": "US", "AutonomousSystemNumber": 7922, "IPAddress": "192.0.2.50", "AppDisplayName": "Office 365"},
+  {"TimeGenerated": "2026-04-02T10:30:00Z", "UserPrincipalName": "asmith@contoso.com", "Location": "US", "AutonomousSystemNumber": 7922, "IPAddress": "192.0.2.50", "AppDisplayName": "Teams"}
+]

@@ -1,0 +1,9 @@
+{
+  "entity_type": "account",
+  "entity": "trent@contoso.com",
+  "event_count": 30.0,
+  "hours": {
+    "9": 5.0,
+    "14": 6.0
+  }
+}

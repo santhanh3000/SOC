@@ -1,0 +1,14 @@
+{
+  "id": "tp-05-suspicious-oauth-consent",
+  "category": "TP",
+  "description": "User granted high-risk OAuth scopes to an unverified third-party app.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1",
+    "P2"
+  ],
+  "expected_techniques": [
+    "T1528"
+  ],
+  "analyst_notes": "High severity from Sentinel \u2014 single alert, expect P2."
+}

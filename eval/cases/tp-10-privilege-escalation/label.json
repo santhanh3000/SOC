@@ -1,0 +1,13 @@
+{
+  "id": "tp-10-privilege-escalation",
+  "category": "TP",
+  "description": "User suddenly granted GlobalAdmin role outside normal admin workflow.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1"
+  ],
+  "expected_techniques": [
+    "T1098"
+  ],
+  "analyst_notes": "Admin marker + escalation pattern \u2014 must be P1."
+}

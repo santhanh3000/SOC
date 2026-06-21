@@ -1,0 +1,13 @@
+{
+  "id": "tp-08-persistence-scheduled-task",
+  "category": "TP",
+  "description": "Scheduled task creation followed by service install on critical host.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1"
+  ],
+  "expected_techniques": [
+    "T1053"
+  ],
+  "analyst_notes": "Critical asset + persistence pattern \u2014 must be P1."
+}

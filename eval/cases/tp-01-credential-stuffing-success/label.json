@@ -1,0 +1,15 @@
+{
+  "id": "tp-01-credential-stuffing-success",
+  "category": "TP",
+  "description": "Many failed sign-ins for jdoe then a successful sign-in from a new ASN.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1",
+    "P2"
+  ],
+  "expected_techniques": [
+    "T1078",
+    "T1110"
+  ],
+  "analyst_notes": "High-severity Sentinel alert + external IP \u2014 should escalate."
+}

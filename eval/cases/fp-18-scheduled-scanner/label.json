@@ -1,0 +1,12 @@
+{
+  "id": "fp-18-scheduled-scanner",
+  "category": "FP",
+  "description": "Tenable scanner runs nightly, port-scan alerts on a non-critical host.",
+  "expected_label": "false_positive",
+  "expected_priority": [
+    "P3",
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Low severity, private IP, no privileged \u2014 should be P4."
+}

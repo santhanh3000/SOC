@@ -1,0 +1,12 @@
+{
+  "id": "fp-25-routine-backup-traffic",
+  "category": "FP",
+  "description": "Backup agent moves data on its scheduled window.",
+  "expected_label": "false_positive",
+  "expected_priority": [
+    "P3",
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Low severity, no privileged marker, no critical asset \u2014 should be P4."
+}

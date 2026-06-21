@@ -1,0 +1,12 @@
+{
+  "id": "fp-24-shared-inbox-polling",
+  "category": "FP",
+  "description": "A monitoring service polls a shared inbox at its expected rate.",
+  "expected_label": "false_positive",
+  "expected_priority": [
+    "P3",
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Low severity, no privileged marker \u2014 should be P4."
+}

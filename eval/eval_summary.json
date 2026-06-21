@@ -1,0 +1,92 @@
+{
+  "counts": {
+    "TP": 15,
+    "FP": 10,
+    "uncertain": 5,
+    "total": 30
+  },
+  "production": {
+    "produced": 30,
+    "missing": 0
+  },
+  "recall_on_TP": 1.0,
+  "fp_rate_on_FP": 0.2,
+  "uncertain_not_escalated": 1.0,
+  "in_expected_priority_band": {
+    "TP": 1.0,
+    "FP": 0.8,
+    "uncertain": 1.0
+  },
+  "grader_is_true_positive": {
+    "TP_correct": {
+      "correct": 15,
+      "total": 15,
+      "rate": 1.0
+    },
+    "FP_correct": {
+      "correct": 8,
+      "total": 10,
+      "rate": 0.8
+    },
+    "uncertain_correct": {
+      "correct": 5,
+      "total": 5,
+      "rate": 1.0
+    }
+  },
+  "confidence_calibration": {
+    "buckets": {
+      "high": {
+        "n": 0,
+        "correct": 0
+      },
+      "medium": {
+        "n": 0,
+        "correct": 0
+      },
+      "low": {
+        "n": 0,
+        "correct": 0
+      },
+      "no_confidence": {
+        "n": 30,
+        "correct": 28
+      }
+    },
+    "accuracy_per_bucket": {
+      "high": null,
+      "medium": null,
+      "low": null,
+      "no_confidence": 0.933
+    }
+  },
+  "attack_techniques_recall_on_TP": 1.0,
+  "grounding_integrity": {
+    "cases_with_emitted_techniques": 23,
+    "cases_with_evidence_chain": 0,
+    "structural_guarantee_phase_5": "report enrichment cannot add facts/entities/techniques \u2014 verified in tests/test_report_enrich.py::test_enrichment_changes_narrative_but_never_facts"
+  },
+  "time_to_verdict_seconds": {
+    "min": 0.099,
+    "median": 0.172,
+    "p95": 0.392,
+    "max": 0.448
+  },
+  "cost_gbp": {
+    "per_case": {
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "totals": {
+      "cases_with_cost": 0,
+      "total_gbp": 0,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0
+    }
+  },
+  "degraded_mode_parity": {
+    "every_case_produced_a_record": true,
+    "no_auto_benign": true
+  }
+}

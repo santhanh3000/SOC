@@ -1,0 +1,13 @@
+{
+  "id": "tp-12-ransomware-precursor",
+  "category": "TP",
+  "description": "Rapid bulk file rename plus crypto library load on critical fileserver.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1"
+  ],
+  "expected_techniques": [
+    "T1486"
+  ],
+  "analyst_notes": "Three high-severity alerts + critical asset \u2014 definitely P1 critical."
+}

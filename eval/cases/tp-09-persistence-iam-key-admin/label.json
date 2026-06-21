@@ -1,0 +1,13 @@
+{
+  "id": "tp-09-persistence-iam-key-admin",
+  "category": "TP",
+  "description": "New IAM access key minted for the root-equivalent admin user.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1"
+  ],
+  "expected_techniques": [
+    "T1098"
+  ],
+  "analyst_notes": "Privileged identity + persistence \u2014 must be P1."
+}

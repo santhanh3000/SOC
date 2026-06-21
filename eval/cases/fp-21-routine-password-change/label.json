@@ -1,0 +1,11 @@
+{
+  "id": "fp-21-routine-password-change",
+  "category": "FP",
+  "description": "User changed their password from a known device during office hours.",
+  "expected_label": "false_positive",
+  "expected_priority": [
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Informational severity \u2192 no scoring rule fires \u2192 P4."
+}

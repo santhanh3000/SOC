@@ -1,0 +1,24 @@
+[
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-FP19",
+    "title": "Sign-in from federated partner",
+    "description": null,
+    "severity": "medium",
+    "created_at": "2026-05-28T15:02:05.045630+00:00",
+    "entities": [
+      {
+        "type": "identity",
+        "value": "auditor@partner.com",
+        "name": null
+      }
+    ],
+    "indicators": [],
+    "attack_techniques": [
+      {
+        "technique_id": "T1078.001",
+        "technique_name": "Default Accounts"
+      }
+    ]
+  }
+]

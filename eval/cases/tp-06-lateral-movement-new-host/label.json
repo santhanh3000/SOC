@@ -1,0 +1,14 @@
+{
+  "id": "tp-06-lateral-movement-new-host",
+  "category": "TP",
+  "description": "User logged into three new hosts including a critical fileserver.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1",
+    "P2"
+  ],
+  "expected_techniques": [
+    "T1021"
+  ],
+  "analyst_notes": "Multi-alert (\u22653) + critical asset \u2192 blast-radius escalation."
+}

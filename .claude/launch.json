@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "owlsoc",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "python", "-m", "scripts.run_local"],
+      "port": 3000
+    }
+  ]
+}

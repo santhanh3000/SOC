@@ -1,0 +1,12 @@
+{
+  "id": "un-29-weak-anomaly-signal",
+  "category": "uncertain",
+  "description": "Slight off-hours activity for a user with sparse baseline.",
+  "expected_label": "uncertain",
+  "expected_priority": [
+    "P3",
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Low severity + sparse baseline \u2014 uncertain, not high-risk."
+}

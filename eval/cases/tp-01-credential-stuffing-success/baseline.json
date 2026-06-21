@@ -1,0 +1,11 @@
+{
+  "entity_type": "account",
+  "entity": "jdoe@contoso.com",
+  "event_count": 30.0,
+  "countries": {
+    "US": 25.0
+  },
+  "asns": {
+    "AS15169": 25.0
+  }
+}

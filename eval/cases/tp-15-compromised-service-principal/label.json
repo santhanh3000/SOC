@@ -1,0 +1,15 @@
+{
+  "id": "tp-15-compromised-service-principal",
+  "category": "TP",
+  "description": "Service principal misbehaving across Sentinel + AWS.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1",
+    "P2"
+  ],
+  "expected_techniques": [
+    "T1078",
+    "T1530"
+  ],
+  "analyst_notes": "Multi-source corroboration \u2014 blast-radius escalation."
+}

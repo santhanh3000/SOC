@@ -1,0 +1,11 @@
+{
+  "id": "un-27-geo-drift",
+  "category": "uncertain",
+  "description": "Account normally in US; one sign-in from Canada (geographic drift).",
+  "expected_label": "uncertain",
+  "expected_priority": [
+    "P3"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Novel but plausible \u2014 analyst review."
+}

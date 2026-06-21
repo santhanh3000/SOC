@@ -1,0 +1,14 @@
+{
+  "id": "tp-11-suspicious-powershell",
+  "category": "TP",
+  "description": "Encoded PowerShell execution from a child of Office process.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1",
+    "P2"
+  ],
+  "expected_techniques": [
+    "T1059"
+  ],
+  "analyst_notes": "High severity, single host \u2014 expect P2."
+}

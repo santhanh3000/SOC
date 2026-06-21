@@ -1,0 +1,64 @@
+[
+  {
+    "id": "mde-0001",
+    "computerDnsName": "ws-finance-12",
+    "osPlatform": "Windows10",
+    "osVersion": "22H2",
+    "deviceType": "Workstation",
+    "lastSeen": "2026-05-31T22:10:00Z",
+    "healthStatus": "Active",
+    "riskScore": "Medium",
+    "exposureLevel": "Medium",
+    "machineTags": ["Finance"],
+    "rbacGroupName": "Finance"
+  },
+  {
+    "id": "mde-0002",
+    "computerDnsName": "fs-payroll-01",
+    "osPlatform": "WindowsServer2022",
+    "osVersion": "21H2",
+    "deviceType": "Server",
+    "lastSeen": "2026-05-31T23:55:00Z",
+    "healthStatus": "Active",
+    "riskScore": "High",
+    "exposureLevel": "High",
+    "machineTags": ["Production", "Payroll", "FileServer"],
+    "rbacGroupName": "Finance"
+  },
+  {
+    "id": "mde-0003",
+    "computerDnsName": "dc-east-01",
+    "osPlatform": "WindowsServer2019",
+    "osVersion": "1809",
+    "deviceType": "Server",
+    "lastSeen": "2026-05-31T23:58:00Z",
+    "healthStatus": "Active",
+    "riskScore": "Low",
+    "machineTags": ["DomainController", "Critical"],
+    "rbacGroupName": "Identity"
+  },
+  {
+    "id": "mde-0004",
+    "computerDnsName": "backup-orch-01",
+    "osPlatform": "Ubuntu",
+    "osVersion": "22.04",
+    "deviceType": "Server",
+    "lastSeen": "2026-05-31T21:40:00Z",
+    "healthStatus": "Active",
+    "riskScore": "Medium",
+    "machineTags": ["Production", "Backup"],
+    "rbacGroupName": "Infra"
+  },
+  {
+    "id": "mde-0005",
+    "computerDnsName": "scanner-internal-1",
+    "osPlatform": "Linux",
+    "osVersion": "6.1",
+    "deviceType": "Appliance",
+    "lastSeen": "2026-05-30T16:05:00Z",
+    "healthStatus": "Inactive",
+    "riskScore": "Low",
+    "machineTags": ["Security"],
+    "rbacGroupName": "SecOps"
+  }
+]

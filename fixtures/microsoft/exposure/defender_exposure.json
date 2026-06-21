@@ -1,0 +1,19 @@
+[
+  {
+    "machineId": "mde-0002",
+    "assetName": "fs-payroll-01",
+    "internetFacing": true,
+    "exposureLevel": "High",
+    "source": "defender_endpoint",
+    "observedAt": "2026-05-31T23:55:00Z",
+    "ports": [443, 445]
+  },
+  {
+    "machineId": "mde-0003",
+    "assetName": "dc-east-01",
+    "internetFacing": false,
+    "exposureLevel": "Low",
+    "source": "defender_endpoint",
+    "observedAt": "2026-05-31T23:58:00Z"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "id": "11111111-1111-4111-8111-111111111111",
+  "tenant_id": "tenant-demo",
+  "source": "azure_sentinel",
+  "source_alert_id": "a1b2c3d4-0000-0000-0000-000000000001",
+  "source_query": "SigninLogs | where ResultType == 0 | where RiskLevelDuringSignIn == 'high'",
+  "title": "Impossible travel activity",
+  "description": "Sign-ins for jdoe@contoso.com from geographically distant locations within an implausible time window.",
+  "severity": "high",
+  "status": "new",
+  "created_at": "2026-05-22T08:14:03Z",
+  "received_at": "2026-05-22T08:14:31Z",
+  "entities": [
+    {"type": "account", "value": "jdoe@contoso.com", "name": "Jane Doe"},
+    {"type": "ip", "value": "203.0.113.42", "attributes": {"geo": "Berlin, DE"}},
+    {"type": "ip", "value": "198.51.100.7", "attributes": {"geo": "Sydney, AU"}}
+  ],
+  "indicators": [
+    {"type": "ipv4", "value": "203.0.113.42"},
+    {"type": "ipv4", "value": "198.51.100.7"}
+  ],
+  "attack_techniques": [
+    {"technique_id": "T1078", "technique_name": "Valid Accounts", "tactic": "Initial Access"}
+  ],
+  "raw": {
+    "vendor": "Microsoft Sentinel",
+    "AlertName": "Impossible travel activity",
+    "ProductName": "Azure Active Directory Identity Protection",
+    "SystemAlertId": "a1b2c3d4-0000-0000-0000-000000000001",
+    "Severity": "High",
+    "Entities": ["jdoe@contoso.com", "203.0.113.42", "198.51.100.7"]
+  }
+}

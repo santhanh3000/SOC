@@ -1,0 +1,5 @@
+[
+  {"eventTime": "2026-04-01T10:00:00Z", "userIdentity": {"type": "IAMUser", "userName": "alice"}, "sourceIPAddress": "198.51.100.5", "awsRegion": "us-east-1", "eventName": "GetObject"},
+  {"eventTime": "2026-04-02T11:00:00Z", "userIdentity": {"type": "IAMUser", "userName": "alice"}, "sourceIPAddress": "198.51.100.5", "awsRegion": "us-east-1", "eventName": "ListBucket"},
+  {"eventTime": "2026-04-03T12:30:00Z", "userIdentity": {"type": "IAMUser", "userName": "alice"}, "sourceIPAddress": "198.51.100.5", "awsRegion": "us-east-1", "eventName": "GetObject"}
+]

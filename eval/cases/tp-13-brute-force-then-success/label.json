@@ -1,0 +1,15 @@
+{
+  "id": "tp-13-brute-force-then-success",
+  "category": "TP",
+  "description": "100+ failed sign-ins for an account, then one success from the same IP.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1",
+    "P2"
+  ],
+  "expected_techniques": [
+    "T1078",
+    "T1110"
+  ],
+  "analyst_notes": "Many failures + success \u2014 multi-alert escalation."
+}

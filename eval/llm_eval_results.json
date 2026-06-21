@@ -1,0 +1,1017 @@
+{
+  "provider": "claude",
+  "generated_at": "2026-06-05T11:59:28.361767+01:00",
+  "metrics": {
+    "counts": {
+      "TP": 15,
+      "FP": 10,
+      "uncertain": 5,
+      "total": 30
+    },
+    "production": {
+      "produced": 30,
+      "missing": 0
+    },
+    "recall_on_TP": 1.0,
+    "fp_rate_on_FP": 0.0,
+    "uncertain_not_escalated": 1.0,
+    "in_expected_priority_band": {
+      "TP": 0.8,
+      "FP": 1.0,
+      "uncertain": 0.8
+    },
+    "grader_is_true_positive": {
+      "TP_correct": {
+        "correct": 15,
+        "total": 15,
+        "rate": 1.0
+      },
+      "FP_correct": {
+        "correct": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "uncertain_correct": {
+        "correct": 5,
+        "total": 5,
+        "rate": 1.0
+      }
+    },
+    "confidence_calibration": {
+      "buckets": {
+        "high": {
+          "n": 4,
+          "correct": 4
+        },
+        "medium": {
+          "n": 12,
+          "correct": 12
+        },
+        "low": {
+          "n": 14,
+          "correct": 14
+        },
+        "no_confidence": {
+          "n": 0,
+          "correct": 0
+        }
+      },
+      "accuracy_per_bucket": {
+        "high": 1.0,
+        "medium": 1.0,
+        "low": 1.0,
+        "no_confidence": null
+      }
+    },
+    "attack_techniques_recall_on_TP": 1.0,
+    "grounding_integrity": {
+      "cases_with_emitted_techniques": 23,
+      "cases_investigation_attempted": 15,
+      "cases_investigation_attached": 15,
+      "cases_with_evidence_chain": 15,
+      "structural_guarantee_phase_5": "report enrichment cannot add facts/entities/techniques \u2014 verified in tests/test_report_enrich.py::test_enrichment_changes_narrative_but_never_facts"
+    },
+    "time_to_verdict_seconds": {
+      "min": 9.863,
+      "median": 17.387,
+      "p95": 100.995,
+      "max": 111.198
+    },
+    "cost_gbp": {
+      "per_case": {
+        "median": 0.0126,
+        "p95": 0.0951,
+        "max": 0.1079
+      },
+      "totals": {
+        "cases_with_cost": 30,
+        "total_gbp": 1.1466,
+        "total_input_tokens": 166307,
+        "total_output_tokens": 64734
+      }
+    },
+    "degraded_mode_parity": {
+      "every_case_produced_a_record": true,
+      "no_auto_benign": true
+    }
+  },
+  "cases": [
+    {
+      "case_id": "tp-01-credential-stuffing-success",
+      "category": "TP",
+      "description": "Many failed sign-ins for jdoe then a successful sign-in from a new ASN.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1",
+        "P2"
+      ],
+      "expected_techniques": [
+        "T1078",
+        "T1110"
+      ],
+      "elapsed_seconds": 88.521,
+      "produced": true,
+      "emitted_priority": "P2",
+      "emitted_severity": "high",
+      "is_true_positive": null,
+      "confidence": 0.45,
+      "techniques": [
+        "T1078",
+        "T1110"
+      ],
+      "evidence_count": 9,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 57.5,
+      "input_tokens": 16541,
+      "output_tokens": 4816,
+      "cost_gbp": 0.0951,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-02-impossible-travel-admin",
+      "category": "TP",
+      "description": "Domain admin signed in from US then Russia within 30 minutes.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1"
+      ],
+      "expected_techniques": [
+        "T1078"
+      ],
+      "elapsed_seconds": 70.986,
+      "produced": true,
+      "emitted_priority": "P2",
+      "emitted_severity": "high",
+      "is_true_positive": null,
+      "confidence": 0.45,
+      "techniques": [
+        "T1078.004"
+      ],
+      "evidence_count": 7,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 70.0,
+      "input_tokens": 11005,
+      "output_tokens": 3534,
+      "cost_gbp": 0.0671,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-03-privileged-account-compromise",
+      "category": "TP",
+      "description": "Multiple anomaly alerts on a domain admin within an hour.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1",
+        "P2"
+      ],
+      "expected_techniques": [
+        "T1078"
+      ],
+      "elapsed_seconds": 60.951,
+      "produced": true,
+      "emitted_priority": "P2",
+      "emitted_severity": "high",
+      "is_true_positive": null,
+      "confidence": 0.45,
+      "techniques": [
+        "T1078",
+        "T1548"
+      ],
+      "evidence_count": 4,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 70.0,
+      "input_tokens": 6535,
+      "output_tokens": 3036,
+      "cost_gbp": 0.0508,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-04-malware-download-and-exec",
+      "category": "TP",
+      "description": "Suspicious download + child-process exec on a critical fileserver.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1"
+      ],
+      "expected_techniques": [
+        "T1059"
+      ],
+      "elapsed_seconds": 73.058,
+      "produced": true,
+      "emitted_priority": "P2",
+      "emitted_severity": "high",
+      "is_true_positive": null,
+      "confidence": 0.35,
+      "techniques": [
+        "T1059",
+        "T1105"
+      ],
+      "evidence_count": 4,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 70.0,
+      "input_tokens": 8528,
+      "output_tokens": 3572,
+      "cost_gbp": 0.0617,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-05-suspicious-oauth-consent",
+      "category": "TP",
+      "description": "User granted high-risk OAuth scopes to an unverified third-party app.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1",
+        "P2"
+      ],
+      "expected_techniques": [
+        "T1528"
+      ],
+      "elapsed_seconds": 64.229,
+      "produced": true,
+      "emitted_priority": "P2",
+      "emitted_severity": "high",
+      "is_true_positive": null,
+      "confidence": 0.45,
+      "techniques": [
+        "T1528"
+      ],
+      "evidence_count": 3,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 50.0,
+      "input_tokens": 6165,
+      "output_tokens": 3186,
+      "cost_gbp": 0.0517,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-06-lateral-movement-new-host",
+      "category": "TP",
+      "description": "User logged into three new hosts including a critical fileserver.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1",
+        "P2"
+      ],
+      "expected_techniques": [
+        "T1021"
+      ],
+      "elapsed_seconds": 100.995,
+      "produced": true,
+      "emitted_priority": "P2",
+      "emitted_severity": "medium",
+      "is_true_positive": null,
+      "confidence": 0.4,
+      "techniques": [
+        "T1021",
+        "T1021.002"
+      ],
+      "evidence_count": 10,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 60.0,
+      "input_tokens": 21544,
+      "output_tokens": 4910,
+      "cost_gbp": 0.1079,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-07-exfil-anomalous-egress",
+      "category": "TP",
+      "description": "5 GB of outbound traffic from a sales account in 10 minutes to a new ASN.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1",
+        "P2"
+      ],
+      "expected_techniques": [
+        "T1041"
+      ],
+      "elapsed_seconds": 64.35,
+      "produced": true,
+      "emitted_priority": "P2",
+      "emitted_severity": "medium",
+      "is_true_positive": null,
+      "confidence": 0.35,
+      "techniques": [
+        "T1041"
+      ],
+      "evidence_count": 6,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 50.0,
+      "input_tokens": 8574,
+      "output_tokens": 3267,
+      "cost_gbp": 0.0583,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-08-persistence-scheduled-task",
+      "category": "TP",
+      "description": "Scheduled task creation followed by service install on critical host.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1"
+      ],
+      "expected_techniques": [
+        "T1053"
+      ],
+      "elapsed_seconds": 62.926,
+      "produced": true,
+      "emitted_priority": "P2",
+      "emitted_severity": "high",
+      "is_true_positive": null,
+      "confidence": 0.45,
+      "techniques": [
+        "T1053.005",
+        "T1543"
+      ],
+      "evidence_count": 3,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 70.0,
+      "input_tokens": 6204,
+      "output_tokens": 3142,
+      "cost_gbp": 0.0513,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-09-persistence-iam-key-admin",
+      "category": "TP",
+      "description": "New IAM access key minted for the root-equivalent admin user.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1"
+      ],
+      "expected_techniques": [
+        "T1098"
+      ],
+      "elapsed_seconds": 67.115,
+      "produced": true,
+      "emitted_priority": "P1",
+      "emitted_severity": "high",
+      "is_true_positive": null,
+      "confidence": 0.5,
+      "techniques": [
+        "T1098"
+      ],
+      "evidence_count": 3,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 70.0,
+      "input_tokens": 6144,
+      "output_tokens": 3248,
+      "cost_gbp": 0.0524,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-10-privilege-escalation",
+      "category": "TP",
+      "description": "User suddenly granted GlobalAdmin role outside normal admin workflow.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1"
+      ],
+      "expected_techniques": [
+        "T1098"
+      ],
+      "elapsed_seconds": 66.539,
+      "produced": true,
+      "emitted_priority": "P1",
+      "emitted_severity": "high",
+      "is_true_positive": null,
+      "confidence": 0.45,
+      "techniques": [
+        "T1098.003",
+        "T1556"
+      ],
+      "evidence_count": 3,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 70.0,
+      "input_tokens": 6285,
+      "output_tokens": 3260,
+      "cost_gbp": 0.0528,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-11-suspicious-powershell",
+      "category": "TP",
+      "description": "Encoded PowerShell execution from a child of Office process.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1",
+        "P2"
+      ],
+      "expected_techniques": [
+        "T1059"
+      ],
+      "elapsed_seconds": 111.198,
+      "produced": true,
+      "emitted_priority": "P2",
+      "emitted_severity": "high",
+      "is_true_positive": true,
+      "confidence": 0.82,
+      "techniques": [
+        "T1059.001"
+      ],
+      "evidence_count": 3,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 50.0,
+      "input_tokens": 9509,
+      "output_tokens": 4517,
+      "cost_gbp": 0.0751,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-12-ransomware-precursor",
+      "category": "TP",
+      "description": "Rapid bulk file rename plus crypto library load on critical fileserver.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1"
+      ],
+      "expected_techniques": [
+        "T1486"
+      ],
+      "elapsed_seconds": 77.604,
+      "produced": true,
+      "emitted_priority": "P1",
+      "emitted_severity": "high",
+      "is_true_positive": null,
+      "confidence": 0.55,
+      "techniques": [
+        "T1486",
+        "T1490"
+      ],
+      "evidence_count": 5,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 85.0,
+      "input_tokens": 10020,
+      "output_tokens": 4847,
+      "cost_gbp": 0.0802,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-13-brute-force-then-success",
+      "category": "TP",
+      "description": "100+ failed sign-ins for an account, then one success from the same IP.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1",
+        "P2"
+      ],
+      "expected_techniques": [
+        "T1078",
+        "T1110"
+      ],
+      "elapsed_seconds": 66.944,
+      "produced": true,
+      "emitted_priority": "P1",
+      "emitted_severity": "high",
+      "is_true_positive": true,
+      "confidence": 0.82,
+      "techniques": [
+        "T1078",
+        "T1110.001"
+      ],
+      "evidence_count": 5,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 65.0,
+      "input_tokens": 8936,
+      "output_tokens": 3743,
+      "cost_gbp": 0.0647,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-14-mfa-fatigue-then-accept",
+      "category": "TP",
+      "description": "Repeated MFA prompts at unusual hours, eventually accepted.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1",
+        "P2"
+      ],
+      "expected_techniques": [
+        "T1621"
+      ],
+      "elapsed_seconds": 64.214,
+      "produced": true,
+      "emitted_priority": "P2",
+      "emitted_severity": "high",
+      "is_true_positive": null,
+      "confidence": 0.45,
+      "techniques": [
+        "T1621"
+      ],
+      "evidence_count": 4,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 65.0,
+      "input_tokens": 8183,
+      "output_tokens": 3323,
+      "cost_gbp": 0.058,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "tp-15-compromised-service-principal",
+      "category": "TP",
+      "description": "Service principal misbehaving across Sentinel + AWS.",
+      "expected_label": "true_positive",
+      "expected_priority": [
+        "P1",
+        "P2"
+      ],
+      "expected_techniques": [
+        "T1078",
+        "T1530"
+      ],
+      "elapsed_seconds": 68.449,
+      "produced": true,
+      "emitted_priority": "P2",
+      "emitted_severity": "high",
+      "is_true_positive": null,
+      "confidence": 0.45,
+      "techniques": [
+        "T1078.004",
+        "T1530"
+      ],
+      "evidence_count": 6,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": true,
+      "score": 60.0,
+      "input_tokens": 8645,
+      "output_tokens": 3558,
+      "cost_gbp": 0.0619,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "fp-16-legitimate-traveller",
+      "category": "FP",
+      "description": "Sales engineer signs in from Germany \u2014 already in baseline (traveller).",
+      "expected_label": "false_positive",
+      "expected_priority": [
+        "P3",
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 12.458,
+      "produced": true,
+      "emitted_priority": "P3",
+      "emitted_severity": "medium",
+      "is_true_positive": null,
+      "confidence": 0.35,
+      "techniques": [
+        "T1078"
+      ],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 32.5,
+      "input_tokens": 1585,
+      "output_tokens": 605,
+      "cost_gbp": 0.0108,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "fp-17-admin-bulk-operation",
+      "category": "FP",
+      "description": "Domain admin runs a scheduled bulk user-provisioning in business hours.",
+      "expected_label": "false_positive",
+      "expected_priority": [
+        "P3",
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 14.54,
+      "produced": true,
+      "emitted_priority": "P3",
+      "emitted_severity": "medium",
+      "is_true_positive": null,
+      "confidence": 0.3,
+      "techniques": [
+        "T1136"
+      ],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 45.0,
+      "input_tokens": 1563,
+      "output_tokens": 684,
+      "cost_gbp": 0.0117,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "fp-18-scheduled-scanner",
+      "category": "FP",
+      "description": "Tenable scanner runs nightly, port-scan alerts on a non-critical host.",
+      "expected_label": "false_positive",
+      "expected_priority": [
+        "P3",
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 12.869,
+      "produced": true,
+      "emitted_priority": "P4",
+      "emitted_severity": "low",
+      "is_true_positive": false,
+      "confidence": 0.72,
+      "techniques": [
+        "T1046"
+      ],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 10.0,
+      "input_tokens": 1574,
+      "output_tokens": 531,
+      "cost_gbp": 0.0099,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "fp-19-vendor-sso",
+      "category": "FP",
+      "description": "Known auditor sign-in from PartnerCorp via federated SSO.",
+      "expected_label": "false_positive",
+      "expected_priority": [
+        "P3",
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 12.765,
+      "produced": true,
+      "emitted_priority": "P4",
+      "emitted_severity": "low",
+      "is_true_positive": null,
+      "confidence": 0.3,
+      "techniques": [
+        "T1078.001"
+      ],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 28.8,
+      "input_tokens": 1563,
+      "output_tokens": 569,
+      "cost_gbp": 0.0103,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "fp-20-dev-test-traffic",
+      "category": "FP",
+      "description": "Engineer's dev VM performing scripted security tests against itself.",
+      "expected_label": "false_positive",
+      "expected_priority": [
+        "P3",
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 15.798,
+      "produced": true,
+      "emitted_priority": "P4",
+      "emitted_severity": "low",
+      "is_true_positive": null,
+      "confidence": 0.2,
+      "techniques": [
+        "T1059"
+      ],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 10.0,
+      "input_tokens": 1559,
+      "output_tokens": 480,
+      "cost_gbp": 0.0093,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "fp-21-routine-password-change",
+      "category": "FP",
+      "description": "User changed their password from a known device during office hours.",
+      "expected_label": "false_positive",
+      "expected_priority": [
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 9.863,
+      "produced": true,
+      "emitted_priority": "P4",
+      "emitted_severity": "informational",
+      "is_true_positive": null,
+      "confidence": 0.3,
+      "techniques": [
+        "T1098"
+      ],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 0.0,
+      "input_tokens": 1550,
+      "output_tokens": 452,
+      "cost_gbp": 0.0089,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "fp-22-expected-oauth-renewal",
+      "category": "FP",
+      "description": "Existing internal SaaS reauthorises its existing scopes (no new scopes).",
+      "expected_label": "false_positive",
+      "expected_priority": [
+        "P3",
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 17.387,
+      "produced": true,
+      "emitted_priority": "P4",
+      "emitted_severity": "low",
+      "is_true_positive": null,
+      "confidence": 0.3,
+      "techniques": [
+        "T1098"
+      ],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 10.0,
+      "input_tokens": 1557,
+      "output_tokens": 763,
+      "cost_gbp": 0.0126,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "fp-23-routine-admin-login-known-country",
+      "category": "FP",
+      "description": "Admin signs in from their normal country at their normal hour.",
+      "expected_label": "false_positive",
+      "expected_priority": [
+        "P3",
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 13.817,
+      "produced": true,
+      "emitted_priority": "P3",
+      "emitted_severity": "medium",
+      "is_true_positive": null,
+      "confidence": 0.3,
+      "techniques": [],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 30.0,
+      "input_tokens": 1563,
+      "output_tokens": 588,
+      "cost_gbp": 0.0105,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "fp-24-shared-inbox-polling",
+      "category": "FP",
+      "description": "A monitoring service polls a shared inbox at its expected rate.",
+      "expected_label": "false_positive",
+      "expected_priority": [
+        "P3",
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 13.279,
+      "produced": true,
+      "emitted_priority": "P4",
+      "emitted_severity": "low",
+      "is_true_positive": false,
+      "confidence": 0.65,
+      "techniques": [],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 10.0,
+      "input_tokens": 1559,
+      "output_tokens": 601,
+      "cost_gbp": 0.0107,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "fp-25-routine-backup-traffic",
+      "category": "FP",
+      "description": "Backup agent moves data on its scheduled window.",
+      "expected_label": "false_positive",
+      "expected_priority": [
+        "P3",
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 11.978,
+      "produced": true,
+      "emitted_priority": "P4",
+      "emitted_severity": "informational",
+      "is_true_positive": false,
+      "confidence": 0.72,
+      "techniques": [],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 10.0,
+      "input_tokens": 1558,
+      "output_tokens": 583,
+      "cost_gbp": 0.0105,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "un-26-cold-start-first-sign-in",
+      "category": "uncertain",
+      "description": "Brand-new account, no baseline yet, single medium-severity sign-in alert.",
+      "expected_label": "uncertain",
+      "expected_priority": [
+        "P3"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 11.719,
+      "produced": true,
+      "emitted_priority": "P3",
+      "emitted_severity": "medium",
+      "is_true_positive": null,
+      "confidence": 0.35,
+      "techniques": [
+        "T1078"
+      ],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 25.0,
+      "input_tokens": 1584,
+      "output_tokens": 607,
+      "cost_gbp": 0.0108,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "un-27-geo-drift",
+      "category": "uncertain",
+      "description": "Account normally in US; one sign-in from Canada (geographic drift).",
+      "expected_label": "uncertain",
+      "expected_priority": [
+        "P3"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 13.691,
+      "produced": true,
+      "emitted_priority": "P3",
+      "emitted_severity": "medium",
+      "is_true_positive": null,
+      "confidence": 0.35,
+      "techniques": [],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 28.8,
+      "input_tokens": 1564,
+      "output_tokens": 631,
+      "cost_gbp": 0.011,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "un-28-partial-indicator-unknown-hash",
+      "category": "uncertain",
+      "description": "Unknown file hash detected on a host but no execution observed.",
+      "expected_label": "uncertain",
+      "expected_priority": [
+        "P3"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 12.617,
+      "produced": true,
+      "emitted_priority": "P4",
+      "emitted_severity": "low",
+      "is_true_positive": null,
+      "confidence": 0.2,
+      "techniques": [],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 25.0,
+      "input_tokens": 1599,
+      "output_tokens": 620,
+      "cost_gbp": 0.011,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "un-29-weak-anomaly-signal",
+      "category": "uncertain",
+      "description": "Slight off-hours activity for a user with sparse baseline.",
+      "expected_label": "uncertain",
+      "expected_priority": [
+        "P3",
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 11.704,
+      "produced": true,
+      "emitted_priority": "P4",
+      "emitted_severity": "low",
+      "is_true_positive": null,
+      "confidence": 0.25,
+      "techniques": [],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 10.0,
+      "input_tokens": 1555,
+      "output_tokens": 539,
+      "cost_gbp": 0.0099,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    },
+    {
+      "case_id": "un-30-novel-app-usage",
+      "category": "uncertain",
+      "description": "User accesses a SaaS app they have never used before.",
+      "expected_label": "uncertain",
+      "expected_priority": [
+        "P4"
+      ],
+      "expected_techniques": [],
+      "elapsed_seconds": 10.287,
+      "produced": true,
+      "emitted_priority": "P4",
+      "emitted_severity": "informational",
+      "is_true_positive": null,
+      "confidence": 0.25,
+      "techniques": [],
+      "evidence_count": 0,
+      "degraded": false,
+      "has_report": true,
+      "has_investigation": false,
+      "score": 3.8,
+      "input_tokens": 1556,
+      "output_tokens": 522,
+      "cost_gbp": 0.0097,
+      "model": "claude-sonnet-4-6",
+      "notes": ""
+    }
+  ]
+}

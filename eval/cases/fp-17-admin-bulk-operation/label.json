@@ -1,0 +1,12 @@
+{
+  "id": "fp-17-admin-bulk-operation",
+  "category": "FP",
+  "description": "Domain admin runs a scheduled bulk user-provisioning in business hours.",
+  "expected_label": "false_positive",
+  "expected_priority": [
+    "P3",
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "EXPECTED DETERMINISTIC MISCLASSIFICATION: privileged-identity rule escalates this. LLM enrichment + feedback loop are designed for exactly this."
+}

@@ -1,0 +1,37 @@
+# Dependabot — automated dependency-currency for OwlSOC (DEOWL_REVIEW §6).
+#
+# Staying patched is an ONGOING PRACTICE, not a one-off. This config opens grouped weekly PRs for
+# Python deps (pyproject.toml), the Next.js portal (portal/package.json), and the GitHub Actions
+# themselves; Dependabot SECURITY alerts (enable in repo Settings → Code security) additionally open
+# out-of-band PRs the moment a CVE is published against a pinned version. Every PR runs the full CI
+# (tests + lint + the pip-audit/npm-audit gate) so an upgrade can't merge red.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      python-dependencies:
+        patterns: ["*"]
+    labels: ["dependencies", "python"]
+
+  - package-ecosystem: "npm"
+    directory: "/portal"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      portal-dependencies:
+        patterns: ["*"]
+    labels: ["dependencies", "portal"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels: ["dependencies", "ci"]

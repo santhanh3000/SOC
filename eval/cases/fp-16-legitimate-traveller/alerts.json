@@ -1,0 +1,29 @@
+[
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-FP16",
+    "title": "Sign-in from new location flagged",
+    "description": null,
+    "severity": "medium",
+    "created_at": "2026-05-28T15:02:05.045617+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "alice@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [
+      {
+        "type": "ipv4",
+        "value": "203.0.113.20"
+      }
+    ],
+    "attack_techniques": [
+      {
+        "technique_id": "T1078",
+        "technique_name": null
+      }
+    ]
+  }
+]

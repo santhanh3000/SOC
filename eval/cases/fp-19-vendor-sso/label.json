@@ -1,0 +1,12 @@
+{
+  "id": "fp-19-vendor-sso",
+  "category": "FP",
+  "description": "Known auditor sign-in from PartnerCorp via federated SSO.",
+  "expected_label": "false_positive",
+  "expected_priority": [
+    "P3",
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Known vendor in baseline; severity medium without escalation."
+}

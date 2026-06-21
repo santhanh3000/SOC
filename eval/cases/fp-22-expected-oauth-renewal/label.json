@@ -1,0 +1,12 @@
+{
+  "id": "fp-22-expected-oauth-renewal",
+  "category": "FP",
+  "description": "Existing internal SaaS reauthorises its existing scopes (no new scopes).",
+  "expected_label": "false_positive",
+  "expected_priority": [
+    "P3",
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Low severity, no privileged marker \u2014 should be P4."
+}

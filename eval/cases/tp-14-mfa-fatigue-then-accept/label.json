@@ -1,0 +1,14 @@
+{
+  "id": "tp-14-mfa-fatigue-then-accept",
+  "category": "TP",
+  "description": "Repeated MFA prompts at unusual hours, eventually accepted.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1",
+    "P2"
+  ],
+  "expected_techniques": [
+    "T1621"
+  ],
+  "analyst_notes": "High-severity multi-alert \u2014 escalation expected."
+}

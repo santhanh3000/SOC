@@ -1,0 +1,22 @@
+{
+  "SystemAlertId": "843d6f21-0000-0000-0000-000000000001",
+  "AlertName": "Suspicious sign-in from anonymizer IP",
+  "Description": "A sign-in for jdoe@contoso.com originated from a known anonymization service (Tor exit node).",
+  "AlertSeverity": "High",
+  "Status": "New",
+  "TimeGenerated": "2026-05-21T22:11:09Z",
+  "StartTime": "2026-05-21T22:10:55Z",
+  "ProviderName": "ASI Scheduled Alerts",
+  "ProductName": "Azure Sentinel",
+  "Tactics": ["InitialAccess"],
+  "Techniques": ["T1078.004"],
+  "Entities": [
+    {"Type": "account", "Name": "jdoe", "UPNSuffix": "contoso.com", "AadUserId": "6b1f0e2c-1111-2222-3333-444455556666"},
+    {"Type": "ip", "Address": "185.220.101.45", "Location": {"CountryName": "Germany"}}
+  ],
+  "ExtendedProperties": {
+    "Query": "SigninLogs | where ResultType == 0 | where IPAddress in (ThreatIntel_AnonymizerIPs)",
+    "Query Period": "1.00:00:00",
+    "Analytic Rule Name": "Sign-in from anonymizer IP"
+  }
+}

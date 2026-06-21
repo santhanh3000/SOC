@@ -1,0 +1,19 @@
+[
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-FP24",
+    "title": "Repeated authentication for shared inbox",
+    "description": null,
+    "severity": "low",
+    "created_at": "2026-05-28T15:02:05.045650+00:00",
+    "entities": [
+      {
+        "type": "identity",
+        "value": "svc-helpdesk-inbox",
+        "name": null
+      }
+    ],
+    "indicators": [],
+    "attack_techniques": []
+  }
+]

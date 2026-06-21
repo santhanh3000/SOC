@@ -1,0 +1,12 @@
+{
+  "id": "fp-20-dev-test-traffic",
+  "category": "FP",
+  "description": "Engineer's dev VM performing scripted security tests against itself.",
+  "expected_label": "false_positive",
+  "expected_priority": [
+    "P3",
+    "P4"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "Low severity dev host \u2014 should be P4."
+}

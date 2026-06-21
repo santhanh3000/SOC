@@ -1,0 +1,24 @@
+[
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-FP20",
+    "title": "Suspicious local activity on dev host",
+    "description": null,
+    "severity": "low",
+    "created_at": "2026-05-28T15:02:05.045635+00:00",
+    "entities": [
+      {
+        "type": "host",
+        "value": "dev-vm-eng-7",
+        "attributes": {}
+      }
+    ],
+    "indicators": [],
+    "attack_techniques": [
+      {
+        "technique_id": "T1059",
+        "technique_name": null
+      }
+    ]
+  }
+]

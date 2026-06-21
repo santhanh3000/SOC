@@ -1,0 +1,14 @@
+{
+  "id": "tp-03-privileged-account-compromise",
+  "category": "TP",
+  "description": "Multiple anomaly alerts on a domain admin within an hour.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1",
+    "P2"
+  ],
+  "expected_techniques": [
+    "T1078"
+  ],
+  "analyst_notes": "Correlated privileged-account anomalies \u2014 escalation expected."
+}

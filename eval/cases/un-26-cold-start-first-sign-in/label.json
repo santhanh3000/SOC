@@ -1,0 +1,11 @@
+{
+  "id": "un-26-cold-start-first-sign-in",
+  "category": "uncertain",
+  "description": "Brand-new account, no baseline yet, single medium-severity sign-in alert.",
+  "expected_label": "uncertain",
+  "expected_priority": [
+    "P3"
+  ],
+  "expected_techniques": [],
+  "analyst_notes": "No baseline, single signal \u2014 should be 'needs review', not escalated."
+}

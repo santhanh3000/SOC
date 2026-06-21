@@ -1,0 +1,31 @@
+[
+  {
+    "assetName": "vpn.acme.example",
+    "kind": "host",
+    "internetFacing": true,
+    "exposureLevel": "High",
+    "source": "defender_easm",
+    "observedAt": "2026-06-01T02:00:00Z",
+    "ports": [443]
+  },
+  {
+    "machineId": "mde-0002",
+    "assetName": "fs-payroll-01",
+    "kind": "host",
+    "internetFacing": true,
+    "exposureLevel": "High",
+    "source": "defender_easm",
+    "observedAt": "2026-06-01T02:00:00Z",
+    "ports": [443, 445]
+  },
+  {
+    "machineId": "mde-0001",
+    "assetName": "ws-finance-12",
+    "kind": "host",
+    "internetFacing": true,
+    "exposureLevel": "High",
+    "source": "defender_easm",
+    "observedAt": "2026-06-01T03:30:00Z",
+    "ports": [3389]
+  }
+]

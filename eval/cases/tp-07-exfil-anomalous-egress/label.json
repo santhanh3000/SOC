@@ -1,0 +1,14 @@
+{
+  "id": "tp-07-exfil-anomalous-egress",
+  "category": "TP",
+  "description": "5 GB of outbound traffic from a sales account in 10 minutes to a new ASN.",
+  "expected_label": "true_positive",
+  "expected_priority": [
+    "P1",
+    "P2"
+  ],
+  "expected_techniques": [
+    "T1041"
+  ],
+  "analyst_notes": "High severity + external IP \u2014 escalation expected."
+}

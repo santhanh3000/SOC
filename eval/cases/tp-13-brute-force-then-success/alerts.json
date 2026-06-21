@@ -1,0 +1,164 @@
+[
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-TP13-0",
+    "title": "Failed sign-in",
+    "description": null,
+    "severity": "medium",
+    "created_at": "2026-05-28T15:02:05.045565+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "operations@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [
+      {
+        "type": "ipv4",
+        "value": "198.51.100.77"
+      }
+    ],
+    "attack_techniques": [
+      {
+        "technique_id": "T1110.001",
+        "technique_name": "Password Guessing"
+      }
+    ]
+  },
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-TP13-1",
+    "title": "Failed sign-in",
+    "description": null,
+    "severity": "medium",
+    "created_at": "2026-05-28T15:05:05.045570+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "operations@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [
+      {
+        "type": "ipv4",
+        "value": "198.51.100.77"
+      }
+    ],
+    "attack_techniques": [
+      {
+        "technique_id": "T1110.001",
+        "technique_name": "Password Guessing"
+      }
+    ]
+  },
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-TP13-2",
+    "title": "Failed sign-in",
+    "description": null,
+    "severity": "medium",
+    "created_at": "2026-05-28T15:08:05.045574+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "operations@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [
+      {
+        "type": "ipv4",
+        "value": "198.51.100.77"
+      }
+    ],
+    "attack_techniques": [
+      {
+        "technique_id": "T1110.001",
+        "technique_name": "Password Guessing"
+      }
+    ]
+  },
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-TP13-3",
+    "title": "Failed sign-in",
+    "description": null,
+    "severity": "medium",
+    "created_at": "2026-05-28T15:11:05.045578+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "operations@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [
+      {
+        "type": "ipv4",
+        "value": "198.51.100.77"
+      }
+    ],
+    "attack_techniques": [
+      {
+        "technique_id": "T1110.001",
+        "technique_name": "Password Guessing"
+      }
+    ]
+  },
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-TP13-4",
+    "title": "Failed sign-in",
+    "description": null,
+    "severity": "medium",
+    "created_at": "2026-05-28T15:14:05.045582+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "operations@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [
+      {
+        "type": "ipv4",
+        "value": "198.51.100.77"
+      }
+    ],
+    "attack_techniques": [
+      {
+        "technique_id": "T1110.001",
+        "technique_name": "Password Guessing"
+      }
+    ]
+  },
+  {
+    "source": "azure_sentinel",
+    "source_alert_id": "SA-TP13-success",
+    "title": "Successful sign-in after burst of failures",
+    "description": null,
+    "severity": "high",
+    "created_at": "2026-05-28T15:26:05.045586+00:00",
+    "entities": [
+      {
+        "type": "account",
+        "value": "operations@contoso.com",
+        "name": null
+      }
+    ],
+    "indicators": [
+      {
+        "type": "ipv4",
+        "value": "198.51.100.77"
+      }
+    ],
+    "attack_techniques": [
+      {
+        "technique_id": "T1078",
+        "technique_name": "Valid Accounts"
+      }
+    ]
+  }
+]
