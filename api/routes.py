@@ -11,14 +11,16 @@ from __future__ import annotations
 
 import logging
 import re
+from datetime import UTC, datetime
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from fastapi.responses import HTMLResponse, PlainTextResponse, Response
+from fastapi.responses import HTMLResponse, PlainTextResponse, Response, StreamingResponse
 
 from api.auth import Principal, Role, mint_token, resolve_tenant
 from api.deps import (
     approver_principal,
+    audit_export_principal,
     operator_principal,
     rate_limited_anonymous,
     rate_limited_principal,
@@ -70,7 +72,7 @@ from api.schemas import (
     WriteGrantsOut,
     WriteGrantUpdate,
 )
-from core import pipeline
+from core import audit_export, pipeline
 from core.config import Settings, get_settings
 from core.email.config import EmailConfigError
 from core.email.config import from_row as email_config_from_row
@@ -1240,6 +1242,72 @@ def list_audit(
         total=total,
         limit=limit,
         offset=offset,
+    )
+
+
+_EXPORT_MEDIA = {"csv": "text/csv", "json": "application/json"}
+
+
+def _coerce_utc(value: datetime | None) -> datetime | None:
+    """Treat a naive date/datetime query param as UTC so it compares cleanly to timestamptz rows."""
+    if value is not None and value.tzinfo is None:
+        return value.replace(tzinfo=UTC)
+    return value
+
+
+@router.get("/audit/export")
+def export_audit(
+    principal: Principal = Depends(audit_export_principal),
+    tenant_id: str | None = Query(default=None),
+    fmt: str = Query(default="csv", alias="format"),
+    start: datetime | None = Query(default=None),
+    end: datetime | None = Query(default=None),
+) -> StreamingResponse:
+    """Download a tenant's immutable audit log as CSV or JSON for compliance reporting.
+
+    Tenant-scoped (resolve_tenant pins a client to its OWN tenant; an operator names one — there is
+    no cross-tenant export) and role-gated to operator/approver. The export is read-only over the
+    append-only log, date-filterable, streamed (keyset-paged) so a large range never crashes, and is
+    ITSELF audited as a security-relevant event before any data leaves (CLAUDE.md §7, §10).
+    """
+    tenant = resolve_tenant(principal, tenant_id)
+    if fmt not in _EXPORT_MEDIA:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="format must be 'csv' or 'json'."
+        )
+    start = _coerce_utc(start)
+    upper = _coerce_utc(end) or utcnow()  # fixed upper bound captured now -> a stable snapshot
+    if start is not None and start > upper:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="start must be before end."
+        )
+
+    row_count = repository.count_audit_for_export(tenant, start=start, end=upper)
+    # Exporting the audit log is security-relevant — record WHO exported WHAT range, WHEN (and how
+    # many rows) BEFORE streaming, so the action is logged even if the download is interrupted. This
+    # row is timestamped after `upper`, so it is not included in this export.
+    _audit(
+        principal,
+        tenant,
+        "audit_log_exported",
+        detail={
+            "format": fmt,
+            "start": start.isoformat() if start else None,
+            "end": upper.isoformat(),
+            "rows": row_count,
+        },
+    )
+
+    rows = repository.iter_audit_for_export(tenant, start=start, end=upper)
+    stream = audit_export.to_csv(rows) if fmt == "csv" else audit_export.to_json(rows)
+    filename = f"owlsoc-audit-{tenant}-{upper.strftime('%Y%m%d')}.{fmt}"
+    return StreamingResponse(
+        stream,
+        media_type=_EXPORT_MEDIA[fmt],
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Cache-Control": "no-store",
+        },
     )
 
 

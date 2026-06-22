@@ -5,6 +5,7 @@ import { requireSession } from "@/lib/session";
 import type { AiMode, AutonomyStatus, EmailConfig } from "@/lib/types";
 
 import { AiToggle } from "@/components/ai-toggle";
+import { AuditExport } from "@/components/audit-export";
 import { AutonomyPosture } from "@/components/autonomy-posture";
 import { AutonomyPreview } from "@/components/autonomy-preview";
 import { EmailSettings } from "@/components/email-settings";
@@ -128,6 +129,12 @@ export default async function ResponseSettingsPage({ searchParams }: { searchPar
           <Skeleton className="h-24 w-full" />
         )}
       </Section>
+
+      {principal.role === "client_approver" ? (
+        <Section title="Audit log export (compliance)">
+          <AuditExport tenantId={null} />
+        </Section>
+      ) : null}
 
       <LiveModel />
 

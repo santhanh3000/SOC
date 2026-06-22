@@ -64,3 +64,22 @@ def approver_principal(
             detail="Approver role required (read-only users cannot decide on actions).",
         )
     return principal
+
+
+# Exporting the audit log is a privileged compliance action: the full who/what/when record of a
+# tenant leaves the platform as a file. It is restricted to elevated roles — an internal operator
+# (per named tenant) or a client's senior/approver role for their OWN tenant — never every read-only
+# client user (CLAUDE.md §7, §10). Tenant scoping is still enforced by resolve_tenant + RLS on top.
+_AUDIT_EXPORT_ROLES = frozenset({Role.operator, Role.client_approver})
+
+
+def audit_export_principal(
+    principal: Principal = Depends(rate_limited_principal),
+) -> Principal:
+    """Require a role permitted to export the audit log (operator or client_approver)."""
+    if principal.role not in _AUDIT_EXPORT_ROLES:
+        raise AuthError(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Audit-log export requires an operator or approver role.",
+        )
+    return principal

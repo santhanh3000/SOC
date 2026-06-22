@@ -4,6 +4,7 @@ import { ApiError, getAudit } from "@/lib/api";
 import { formatTimestamp } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 
+import { AuditExport } from "@/components/audit-export";
 import { Pagination } from "@/components/pagination";
 import { EmptyState, ErrorState, Mono, Section } from "@/components/ui";
 
@@ -48,6 +49,14 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
           sensitive action ({page.total} entries)
         </p>
       </div>
+
+      <Section title="Export (compliance)">
+        {tenant ? (
+          <AuditExport tenantId={tenant} />
+        ) : (
+          <EmptyState message="Select a tenant (?tenant=…) to export its audit log — export is per-tenant." />
+        )}
+      </Section>
 
       <Section title="Trail">
         {page.items.length ? (

@@ -498,6 +498,57 @@ def count_audit_all() -> int:
         return cur.fetchone()["n"]
 
 
+def _audit_range_where(start, end) -> tuple[str, list]:
+    """Build a date-range WHERE clause on occurred_at (inclusive bounds). Tenant scoping is via RLS,
+    not this clause — never put tenant_id here."""
+    clauses: list[str] = []
+    params: list = []
+    if start is not None:
+        clauses.append("occurred_at >= %s")
+        params.append(start)
+    if end is not None:
+        clauses.append("occurred_at <= %s")
+        params.append(end)
+    return (" where " + " and ".join(clauses)) if clauses else "", params
+
+
+def count_audit_for_export(tenant_id: str, *, start=None, end=None) -> int:
+    """Count a tenant's audit rows in a date range (for the export's audit record). RLS-scoped."""
+    where, params = _audit_range_where(start, end)
+    with tenant_transaction(tenant_id) as cur:
+        cur.execute(f"select count(*) as n from audit_log{where}", params)
+        return int(cur.fetchone()["n"])
+
+
+def iter_audit_for_export(tenant_id: str, *, start=None, end=None, batch: int = 1000):
+    """Yield a tenant's audit rows in chronological order for export, paged so a huge range never
+    loads fully into memory (compliance pulls can be large).
+
+    KEYSET pagination on the monotonic ``id`` (not OFFSET): each page is its own short, RLS-scoped
+    transaction, and because the log is append-only and we page by ``id``, concurrent inserts can
+    never shift or duplicate a row mid-export — the export is a faithful, stable snapshot of the
+    immutable log (CLAUDE.md §7). The internal ``id`` is used only to page; it is not emitted.
+    """
+    where, base_params = _audit_range_where(start, end)
+    keyset = (where + " and " if where else " where ") + "id > %s"
+    cols = "id, occurred_at, actor, action, target, detail"
+    last_id = 0
+    while True:
+        with tenant_transaction(tenant_id) as cur:
+            cur.execute(
+                f"select {cols} from audit_log{keyset} order by id asc limit %s",
+                (*base_params, last_id, batch),
+            )
+            rows = cur.fetchall()
+        if not rows:
+            return
+        for row in rows:
+            last_id = row["id"]
+            yield row
+        if len(rows) < batch:
+            return
+
+
 # Columns that map directly onto Case fields (dedup_key/score are denormalised into columns for
 # indexing but also live inside the triage verdict, so they are not re-read here).
 _CASE_COLUMNS = (

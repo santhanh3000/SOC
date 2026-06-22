@@ -337,6 +337,24 @@ export function fetchReportPdf(
   });
 }
 
+/** Stream the audit-log export (CSV/JSON) from the API. The API enforces tenant scope + role; for a
+ *  client the BFF passes no tenantId (the API pins to the JWT), for an operator it names the tenant. */
+export function fetchAuditExport(
+  token: string,
+  params: { format: string; start?: string | null; end?: string | null },
+  tenantId?: string | null,
+): Promise<Response> {
+  const query: Record<string, string> = { format: params.format };
+  if (params.start) query.start = params.start;
+  if (params.end) query.end = params.end;
+  return apiFetch("/v1/audit/export", {
+    token,
+    tenantId,
+    accept: params.format === "json" ? "application/json" : "text/csv",
+    query,
+  });
+}
+
 // --- Response actions + feedback (mutations go via the BFF, which holds the token) ------------
 
 export function getActions(

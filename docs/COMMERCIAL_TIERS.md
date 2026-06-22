@@ -36,6 +36,10 @@ removed from all copy until built.
 ## Compliance — £2,995/mo per environment (everything in Core, plus)
 - Exportable case reports incl. PDF, for SOC 2 / ISO 27001 / GDPR evidence **[product]**
   (`core/report/render` + `portal/app/api/cases/[id]/report-pdf` — client-facing PDF export)
+- **Audit log export (CSV / JSON)** for compliance reporting **[product]** — tenant-scoped,
+  date-filterable, self-audited export of the immutable audit trail
+  (`GET /v1/audit/export` + `core/audit_export.py` + `portal/app/api/audit/export`; client access via
+  the senior/approver role, operator per-tenant; tests in `tests/test_audit_export.py`)
 - Monthly executive review, compiled from your cases **[service]** (compiled by hand from the
   real per-case `executive_summary` fields — **not** automated)
 - Direct founder access for security & procurement questions **[service]**
@@ -47,17 +51,20 @@ removed from all copy until built.
   exists. Reworded to the truth: exportable case reports support the customer's own evidence needs.
 - ~~"Executive monthly investigation report"~~ (implied automation) → reworded to a hand-compiled
   **service**.
-- ~~"Regulatory-grade audit log export"~~ — the system-wide audit log is **operator-only**
-  (`api/routes.py`: "config/admin/trigger/audit routes are operator-only"); client-scoped audit
-  access was deliberately deferred. Claim removed; the client-facing evidence artefact is the
-  case-report PDF export above.
 - ~~"Custom log retention up to 7 years"~~ — no retention-configuration feature exists. Removed.
 - ~~"Dedicated security architect (quarterly) · 24/7 escalation"~~ → "Direct founder access +
   scheduled review calls" (what a solo founder can truly deliver).
 
-## Recommended follow-up (not built here)
-A **tenant-scoped, access-controlled, audited audit-log export** would make a true
-"audit log export" Compliance claim. It is **larger than it looks**: the audit log is currently
-operator-only, so it requires adding client-scoped audit access (RLS + auth + the data-exposure
-review the team deferred for good reason), then an export endpoint + portal UI + tests. Scope it
-as its own change; only then add the claim back to this file and the website.
+## Built since (now true claims)
+- **Audit log export (CSV/JSON)** — DONE. Tenant-scoped (RLS + `resolve_tenant`; never cross-tenant),
+  role-gated (operator or the client senior/approver role — not every user), date-filterable,
+  streamed via keyset paging so a large range never crashes, faithful to the immutable log (no
+  mutation), and the export action is itself audited (`audit_log_exported`). Backend
+  `GET /v1/audit/export` + `core/audit_export.py` + repo `iter_audit_for_export`; portal control on
+  the operator Audit page and the client approver's Settings page via the `/api/audit/export` BFF
+  proxy; tests in `tests/test_audit_export.py` (isolation, access control, self-audit, no-leak,
+  date filter, 2,500-row stream, no-mutation). The Compliance line above is now honest.
+
+> **Website note (for the founder):** if this repo does **not** drive the marketing site, add the
+> matching "Audit log export (CSV/JSON)" line to the Compliance tier there too, so the site and this
+> doc stay consistent.
