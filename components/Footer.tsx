@@ -36,6 +36,7 @@ export function Footer() {
           <nav aria-label="Footer learn links">
             <h2 className="h-eyebrow mb-4">Learn</h2>
             <ul className="space-y-2.5">
+              <FooterLink href="/blog/">Blog</FooterLink>
               <FooterLink href="/ai-soc/">What is an AI SOC?</FooterLink>
               <FooterLink href="/ai-soc-vs-mdr/">AI SOC vs MDR</FooterLink>
               <FooterLink href="/ai-soc-vs-soc-team/">AI SOC vs a SOC team</FooterLink>

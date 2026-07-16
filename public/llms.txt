@@ -57,6 +57,11 @@
   automating Microsoft Defender (Endpoint/Office) alert investigation
 - [AWS Security Hub triage](https://www.owlsoc.com/aws-security-hub/):
   investigating AWS Security Hub findings
+- [Blog](https://www.owlsoc.com/blog/): honest writing on AI alert triage, out-of-hours
+  coverage and audit evidence
+  - [We built an AI SOC and deliberately gave it no write access](https://www.owlsoc.com/blog/autonomous-soc-human-approval/)
+  - [Nobody is watching at 3am. Here are the four honest options.](https://www.owlsoc.com/blog/24-7-security-coverage-small-team/)
+  - [Your auditor will sample 25 alerts. Can you show what you checked?](https://www.owlsoc.com/blog/soc-2-alert-triage-evidence/)
 - [Privacy policy](https://www.owlsoc.com/privacy/)
 - [Terms of service](https://www.owlsoc.com/terms/)
 

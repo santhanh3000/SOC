@@ -59,6 +59,7 @@ const TIERS: Tier[] = [
     features: [
       'Everything in Core, plus:',
       'Exportable case reports (incl. PDF) for your SOC 2 / ISO 27001 / GDPR evidence',
+      'Audit log export (CSV / JSON), tenant-scoped and date-filterable',
       'Monthly executive review, compiled from your cases',
       'Direct founder access for security & procurement questions',
     ],

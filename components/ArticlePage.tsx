@@ -16,34 +16,71 @@ export type ArticleContent = {
   sections: ArticleSection[]
   faqs: ArticleFaq[]
   related: ArticleLink[]
+  // Blog posts only: rendered under /blog/<slug>/, date-stamped, and marked up as
+  // BlogPosting instead of a plain WebPage. Omitted for the evergreen SEO pages.
+  basePath?: string
+  datePublished?: string
+  dateModified?: string
 }
 
-// One layout for every content/SEO page: renders the structured copy plus the
-// structured data search and answer engines read (BreadcrumbList + WebPage, and
-// FAQPage when the page has FAQs). FAQs render as static HTML (not an accordion)
-// so the answers are always crawlable.
-export function ArticlePage({ slug, eyebrow, h1, lede, sections, faqs, related }: ArticleContent) {
-  const pageUrl = `${SITE_URL}/${slug}/`
+// One layout for every content/SEO page and blog post: renders the structured copy
+// plus the structured data search and answer engines read (BreadcrumbList + WebPage
+// or BlogPosting, and FAQPage when the page has FAQs). FAQs render as static HTML
+// (not an accordion) so the answers are always crawlable.
+export function ArticlePage({
+  slug,
+  eyebrow,
+  h1,
+  lede,
+  sections,
+  faqs,
+  related,
+  basePath,
+  datePublished,
+  dateModified,
+}: ArticleContent) {
+  const pageUrl = basePath ? `${SITE_URL}/${basePath}/${slug}/` : `${SITE_URL}/${slug}/`
+  const parentUrl = basePath ? `${SITE_URL}/${basePath}/` : null
 
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: h1, item: pageUrl },
+      ...(parentUrl ? [{ '@type': 'ListItem', position: 2, name: 'Blog', item: parentUrl }] : []),
+      { '@type': 'ListItem', position: parentUrl ? 3 : 2, name: h1, item: pageUrl },
     ],
   }
 
-  const webpage = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: h1,
-    description: lede,
-    isPartOf: { '@id': `${SITE_URL}/#website` },
-    inLanguage: 'en-GB',
-  }
+  const webpage = datePublished
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        '@id': `${pageUrl}#article`,
+        url: pageUrl,
+        mainEntityOfPage: pageUrl,
+        headline: h1,
+        description: lede,
+        datePublished,
+        dateModified: dateModified ?? datePublished,
+        author: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        inLanguage: 'en-GB',
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: h1,
+        description: lede,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        inLanguage: 'en-GB',
+      }
+
+  const dateLabel = (iso: string) =>
+    new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
   const faqJson = faqs.length
     ? {
@@ -71,12 +108,26 @@ export function ArticlePage({ slug, eyebrow, h1, lede, sections, faqs, related }
           <nav aria-label="Breadcrumb" className="mb-6 font-mono text-[11px] uppercase tracking-widest-sm text-bone-muted">
             <a href="/" className="hover:text-bone-soft">Home</a>
             <span className="mx-2 text-ink-divider">/</span>
+            {basePath && (
+              <>
+                <a href={`/${basePath}/`} className="hover:text-bone-soft">Blog</a>
+                <span className="mx-2 text-ink-divider">/</span>
+              </>
+            )}
             <span className="text-bone-soft">{eyebrow}</span>
           </nav>
 
           <h1 className="h-display text-[40px] sm:text-[56px] text-bone leading-[1.02] text-balance">
             {h1}
           </h1>
+          {datePublished && (
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-widest-sm text-bone-faint">
+              Published <time dateTime={datePublished}>{dateLabel(datePublished)}</time>
+              {dateModified && dateModified !== datePublished && (
+                <> · Updated <time dateTime={dateModified}>{dateLabel(dateModified)}</time></>
+              )}
+            </p>
+          )}
           <p className="mt-6 text-bone-soft text-[18px] sm:text-[20px] leading-relaxed text-pretty max-w-[64ch]">
             {lede}
           </p>

@@ -96,7 +96,7 @@ export const SERVICE_JSONLD = {
         unitText: 'per monitored environment per month',
       },
       description:
-        'Per monitored environment, per month. Everything in Core plus exportable case reports (incl. PDF) to support your SOC 2 / ISO 27001 / GDPR evidence, a monthly executive review compiled from your cases, and direct founder access.',
+        'Per monitored environment, per month. Everything in Core plus exportable case reports (incl. PDF) to support your SOC 2 / ISO 27001 / GDPR evidence, tenant-scoped audit log export (CSV / JSON), a monthly executive review compiled from your cases, and direct founder access.',
       url: `${SITE_URL}/#pricing`,
     },
   ],
