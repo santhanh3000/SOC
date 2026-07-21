@@ -41,6 +41,12 @@ export const metadata: Metadata = {
   applicationName: 'OwlSOC',
   alternates: { canonical: '/' },
   authors: [{ name: 'OwlSOC' }],
+  // Bing Webmaster Tools site verification. Not a secret — it is a public meta tag
+  // served on every page. Bing matters disproportionately here: ChatGPT grounds its
+  // answers via the Bing index, so a page Bing has not indexed cannot be cited.
+  verification: {
+    other: { 'msvalidate.01': '621E237EC7DBEB6F9E4CC8ABDC451BDA' },
+  },
   robots: {
     index: true,
     follow: true,
