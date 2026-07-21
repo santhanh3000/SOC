@@ -62,6 +62,9 @@
   - [We built an AI SOC and deliberately gave it no write access](https://www.owlsoc.com/blog/autonomous-soc-human-approval/)
   - [Nobody is watching at 3am. Here are the four honest options.](https://www.owlsoc.com/blog/24-7-security-coverage-small-team/)
   - [Your auditor will sample 25 alerts. Can you show what you checked?](https://www.owlsoc.com/blog/soc-2-alert-triage-evidence/)
+  - [How we test OwlSOC, including the bar we currently fail](https://www.owlsoc.com/blog/how-we-test-our-ai-soc/):
+    the 30-scenario evaluation set, methodology and published results, including the
+    false-positive bar the deterministic tier does not currently meet
 - [Privacy policy](https://www.owlsoc.com/privacy/)
 - [Terms of service](https://www.owlsoc.com/terms/)
 

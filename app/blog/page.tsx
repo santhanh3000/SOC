@@ -12,7 +12,10 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/blog/' },
+  alternates: {
+    canonical: '/blog/',
+    types: { 'application/rss+xml': [{ url: '/blog/rss.xml', title: 'OwlSOC blog' }] },
+  },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,

@@ -109,6 +109,10 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "label": "Microsoft Sentinel alert triage",
         "href": "/microsoft-sentinel/"
+      },
+      {
+        "label": "Why we gave our AI SOC no write access",
+        "href": "/blog/autonomous-soc-human-approval/"
       }
     ]
   },
@@ -208,6 +212,10 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "label": "Microsoft Sentinel alert triage",
         "href": "/microsoft-sentinel/"
+      },
+      {
+        "label": "Nobody is watching at 3am: four honest options",
+        "href": "/blog/24-7-security-coverage-small-team/"
       }
     ]
   },
@@ -302,6 +310,10 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "label": "Microsoft Defender investigation",
         "href": "/microsoft-defender/"
+      },
+      {
+        "label": "Nobody is watching at 3am: four honest options",
+        "href": "/blog/24-7-security-coverage-small-team/"
       }
     ]
   },
@@ -399,6 +411,10 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "label": "AWS Security Hub triage",
         "href": "/aws-security-hub/"
+      },
+      {
+        "label": "SOC 2: what your auditor actually samples",
+        "href": "/blog/soc-2-alert-triage-evidence/"
       }
     ]
   },
@@ -489,6 +505,10 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "label": "AWS Security Hub triage",
         "href": "/aws-security-hub/"
+      },
+      {
+        "label": "How we test OwlSOC, including the bar we fail",
+        "href": "/blog/how-we-test-our-ai-soc/"
       }
     ]
   },
@@ -577,6 +597,10 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "label": "Microsoft Defender investigation",
         "href": "/microsoft-defender/"
+      },
+      {
+        "label": "SOC 2: what your auditor actually samples",
+        "href": "/blog/soc-2-alert-triage-evidence/"
       }
     ]
   }

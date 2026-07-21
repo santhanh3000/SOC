@@ -11,6 +11,7 @@ const LINKS = [
   { href: '/#features', label: 'What you get' },
   { href: '/#vs', label: 'Why OwlSOC' },
   { href: '/#pricing', label: 'Pricing' },
+  { href: '/blog/', label: 'Blog' },
   { href: '/#faq', label: 'FAQ' },
 ]
 
