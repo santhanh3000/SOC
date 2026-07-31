@@ -619,7 +619,8 @@ export function seoMetadata(slug: string): Metadata {
       title: p.metaTitle,
       description: p.metaDescription,
       url: path,
-      type: 'article',
+      // Evergreen reference pages, not dated posts — 'website', not 'article'.
+      type: 'website',
       images: [{ url: BRAND.ogCard, width: BRAND.ogCardWidth, height: BRAND.ogCardHeight, alt: p.h1 }],
     },
     twitter: { card: 'summary_large_image', title: p.metaTitle, description: p.metaDescription, images: [BRAND.ogCard] },

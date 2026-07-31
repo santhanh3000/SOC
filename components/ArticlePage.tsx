@@ -61,6 +61,7 @@ export function ArticlePage({
         mainEntityOfPage: pageUrl,
         headline: h1,
         description: lede,
+        image: [`${SITE_URL}/owlsoc-og-card.png`],
         datePublished,
         dateModified: dateModified ?? datePublished,
         author: { '@id': `${SITE_URL}/#organization` },

@@ -22,6 +22,20 @@ export const ORGANIZATION_JSONLD = {
   email: CONTACT_EMAIL,
   description:
     'AI Security Operations Center as a service for Microsoft Sentinel, Microsoft Defender and AWS.',
+  // Country + contact only. Deliberately NO legalName / foundingDate / founder:
+  // those assert registration/entity facts (and name a person) we are not making
+  // pre-launch. addressCountry GB is the same "UK-based" fact stated site-wide.
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'GB',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: CONTACT_EMAIL,
+    areaServed: ['GB', 'EU'],
+    availableLanguage: ['en-GB'],
+  },
 }
 
 // WebSite node — ties the pages to the Organization and helps search/AI engines
@@ -41,6 +55,7 @@ export const WEBSITE_JSONLD = {
 export const SERVICE_JSONLD = {
   '@context': 'https://schema.org',
   '@type': 'Service',
+  '@id': `${SITE_URL}/#service`,
   name: 'OwlSOC',
   serviceType: 'Security Operations Center as a Service (AI-powered alert investigation)',
   url: `${SITE_URL}/`,
@@ -100,6 +115,46 @@ export const SERVICE_JSONLD = {
       url: `${SITE_URL}/#pricing`,
     },
   ],
+}
+
+// The product entity. Search and AI answer engines key on SoftwareApplication
+// (not Service) for "what is OwlSOC / what does it cost / what category is it".
+// Pricing reuses SERVICE_JSONLD.offers so the two nodes can never diverge.
+// NO aggregateRating / review: OwlSOC is pre-customer and has none.
+export const SOFTWAREAPPLICATION_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': `${SITE_URL}/#software`,
+  name: 'OwlSOC',
+  applicationCategory: 'SecurityApplication',
+  applicationSubCategory: 'AI SOC / alert triage and investigation',
+  operatingSystem: 'Web-based (SaaS); read-only cloud integration, no agents to install',
+  url: `${SITE_URL}/`,
+  publisher: { '@id': ORG_ID },
+  provider: { '@id': ORG_ID },
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  inLanguage: 'en-GB',
+  description:
+    'OwlSOC investigates every alert from Microsoft Sentinel, Microsoft Defender (Endpoint and Office) and AWS Security Hub. It connects read-only, builds an evidence-linked timeline, maps activity to MITRE ATT&CK, and returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with a recommended action. Containment is human-approved, not autonomous. Notifications are by email.',
+  featureList: [
+    'Read-only investigation of Microsoft Sentinel incidents',
+    'Read-only investigation of Microsoft Defender for Endpoint and Office alerts',
+    'Read-only investigation of AWS Security Hub findings',
+    'Evidence-linked timeline for every alert',
+    'MITRE ATT&CK technique mapping',
+    'Hedged verdict with a recommended, human-approved action',
+    'Email notifications',
+    'Exportable case reports to support SOC 2 / ISO 27001 / GDPR evidence',
+  ],
+  offers: SERVICE_JSONLD.offers.map((o) => ({
+    '@type': 'Offer',
+    name: o.name,
+    price: o.price,
+    priceCurrency: o.priceCurrency,
+    priceSpecification: o.priceSpecification,
+    url: o.url,
+    availability: 'https://schema.org/InStock',
+  })),
 }
 
 export const FAQPAGE_JSONLD = {

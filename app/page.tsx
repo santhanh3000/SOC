@@ -13,7 +13,13 @@ import { FinalCTA } from '@/components/FinalCTA'
 import { Footer } from '@/components/Footer'
 import { MobileCTA } from '@/components/MobileCTA'
 import { SectionDivider } from '@/components/ui/Section'
-import { SERVICE_JSONLD, FAQPAGE_JSONLD, VIDEO_JSONLD, jsonLd } from '@/lib/schema'
+import {
+  SERVICE_JSONLD,
+  SOFTWAREAPPLICATION_JSONLD,
+  FAQPAGE_JSONLD,
+  VIDEO_JSONLD,
+  jsonLd,
+} from '@/lib/schema'
 
 export default function Home() {
   return (
@@ -21,6 +27,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(SERVICE_JSONLD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(SOFTWAREAPPLICATION_JSONLD) }}
       />
       <script
         type="application/ld+json"
