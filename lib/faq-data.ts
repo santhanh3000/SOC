@@ -41,7 +41,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'How do you know it works before I connect it?',
-    a: "Before we touch anyone's tenant, we validate each release against a fixed set of real-world attack scenarios: adversary-in-the-middle token theft, encoded-PowerShell execution, OAuth consent abuse, mass exfiltration, and others. On that set, OwlSOC returns the correct verdict with a fully sourced timeline. It's a defined test set, not a guarantee about your environment, which is exactly why the pilot exists. Thirty days on your own alerts, fully refundable, so the proof sits on your data rather than our slides.",
+    a: "Before we touch anyone's tenant, we validate each release against a fixed set of real-world attack scenarios: adversary-in-the-middle token theft, encoded-PowerShell execution, OAuth consent abuse, mass exfiltration, and others. Most reach the expected hedged verdict with a fully sourced timeline, and where a tier falls short of our own bar we publish that too — today the deterministic tier doesn't yet meet our false-positive target, and we say so rather than round it up. It's a defined test set, not a guarantee about your environment, which is exactly why the pilot exists. Thirty days on your own alerts, fully refundable, so the proof sits on your data rather than our slides.",
   },
   {
     q: 'What if OwlSOC gets an investigation wrong?',

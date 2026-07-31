@@ -87,10 +87,16 @@ export function Trust() {
           Before we connect to anyone&apos;s tenant, we validate each release against a fixed
           set of real-world attack scenarios: adversary-in-the-middle token theft,
           encoded-PowerShell execution, OAuth consent abuse, mass exfiltration, and others.
-          On that set, OwlSOC reaches the expected verdict — likely true positive, likely false
-          positive, or needs review — and shows the sourced timeline behind it. It&apos;s
-          a defined test set, not a promise about your environment. The 30-day pilot is the
-          real test, on your own alerts.
+          Most reach the expected hedged verdict — likely true positive, likely false positive,
+          or needs review — with the sourced timeline behind it. And where a tier falls short of
+          our own bar, we publish that too: today the deterministic tier doesn&apos;t yet meet our
+          false-positive target, and we say so rather than round it up. It&apos;s a defined test
+          set, not a promise about your environment. The 30-day pilot is the real test, on your
+          own alerts.{' '}
+          <a href="/blog/how-we-test-our-ai-soc/" className="text-amber-iris link-underline">
+            See the full evaluation
+          </a>
+          .
         </p>
         <p className="mt-4 text-bone-muted text-[13.5px] leading-relaxed text-pretty max-w-[80ch]">
           On certification: OwlSOC is not yet SOC 2 or ISO 27001 certified. We&apos;re glad to
