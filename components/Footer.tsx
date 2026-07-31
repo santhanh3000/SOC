@@ -14,7 +14,7 @@ export function Footer() {
             <p className="text-bone-soft text-[14.5px] leading-relaxed text-pretty">
               OwlSOC is an AI Security Operations Center. It plugs into the security
               tools you already run, Microsoft Sentinel, Defender and AWS, triages
-              every alert and investigates the ones that matter, typically in under
+              every alert and investigates each one, typically in under
               two minutes. 24/7.
             </p>
             <p className="mt-6 font-mono text-[11px] uppercase tracking-widest-sm text-bone-faint">

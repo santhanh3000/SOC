@@ -245,9 +245,10 @@ function InvestigationViewer({
                   </p>
                 )}
                 <p className="mt-2 text-[11.5px] text-bone-faint leading-relaxed">
-                  The calibrated confidence and written narrative come from AI investigation, a
-                  separate optional step. Standard triage gives you a score and an
-                  &ldquo;uncertain — needs review&rdquo; default until a human or the AI confirms it.
+                  The calibrated confidence and written narrative here come from AI investigation —
+                  the deeper step included in the paid tiers, where it runs on every alert. Standard
+                  deterministic triage on its own returns a score and an
+                  &ldquo;uncertain — needs review&rdquo; default until the AI investigation, or a human, confirms it.
                 </p>
                 <p className="mt-3 text-bone-soft text-[14.5px] leading-relaxed text-pretty">
                   {alert.summary}
