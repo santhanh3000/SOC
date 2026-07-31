@@ -54,7 +54,7 @@ export function Hero() {
 
           {/* Headline */}
           <h1
-            className="hero-rise h-display text-[44px] sm:text-[68px] lg:text-[88px] text-bone text-balance leading-[0.95] max-w-[18ch] sm:max-w-[15ch] mx-auto"
+            className="hero-rise-lcp h-display text-[44px] sm:text-[68px] lg:text-[88px] text-bone text-balance leading-[0.95] max-w-[18ch] sm:max-w-[15ch] mx-auto"
             style={{ animationDelay: '0.2s' }}
           >
             Every alert,{' '}

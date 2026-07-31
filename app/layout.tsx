@@ -25,6 +25,9 @@ const mono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
+  // Only used in small eyebrow/ticker labels below the LCP text — don't compete
+  // with the headline font for high-priority preload bandwidth.
+  preload: false,
 })
 
 const TITLE = 'OwlSOC — AI SOC that investigates every alert in under 2 min'

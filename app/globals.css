@@ -117,6 +117,12 @@
   .hero-rise {
     animation: heroRise 0.8s ease-out both;
   }
+  /* The LCP headline: animate transform ONLY, never opacity — so it is painted
+     at full opacity on the first frame and Chrome can record it as LCP without
+     waiting out the entrance. Composited transform, so no CLS. */
+  .hero-rise-lcp {
+    animation: heroRiseLcp 0.8s ease-out both;
+  }
   .hero-scale {
     animation: heroScale 0.8s ease-out both;
   }
@@ -132,6 +138,14 @@
   }
   to {
     opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes heroRiseLcp {
+  from {
+    transform: translateY(16px);
+  }
+  to {
     transform: translateY(0);
   }
 }
