@@ -57,6 +57,20 @@
   automating Microsoft Defender (Endpoint/Office) alert investigation
 - [AWS Security Hub triage](https://www.owlsoc.com/aws-security-hub/):
   investigating AWS Security Hub findings
+- [Is an autonomous SOC safe?](https://www.owlsoc.com/is-an-autonomous-soc-safe/):
+  autonomous/agentic SOC vs human-in-the-loop, and why containment stays human-approved
+- [How much does an AI SOC cost?](https://www.owlsoc.com/ai-soc-pricing/):
+  AI SOC pricing models compared, and OwlSOC's published prices (price transparency, not ROI claims)
+- [UK AI SOC & data residency](https://www.owlsoc.com/uk-ai-soc/):
+  UK-based, UK/EU data residency, no model training; not yet SOC 2 / ISO 27001 certified
+- [How we evaluate OwlSOC](https://www.owlsoc.com/evaluation/):
+  the evaluation set, scoring method, and current results including the deterministic tier's
+  false-positive bar that is not yet met
+- Alert playbooks (how OwlSOC investigates a specific alert type; synthetic, illustrative):
+  - [AiTM token theft](https://www.owlsoc.com/investigate-aitm-token-theft/)
+  - [Malicious OAuth consent grants](https://www.owlsoc.com/oauth-consent-grant-abuse/)
+  - [Impossible-travel sign-ins](https://www.owlsoc.com/impossible-travel-alert/)
+  - [Encoded PowerShell execution](https://www.owlsoc.com/encoded-powershell-alert/)
 - [Blog](https://www.owlsoc.com/blog/): honest writing on AI alert triage, out-of-hours
   coverage and audit evidence
   - [We built an AI SOC and deliberately gave it no write access](https://www.owlsoc.com/blog/autonomous-soc-human-approval/)

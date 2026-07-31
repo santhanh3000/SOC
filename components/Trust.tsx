@@ -93,8 +93,8 @@ export function Trust() {
           false-positive target, and we say so rather than round it up. It&apos;s a defined test
           set, not a promise about your environment. The 30-day pilot is the real test, on your
           own alerts.{' '}
-          <a href="/blog/how-we-test-our-ai-soc/" className="text-amber-iris link-underline">
-            See the full evaluation
+          <a href="/evaluation/" className="text-amber-iris link-underline">
+            See how we evaluate OwlSOC
           </a>
           .
         </p>

@@ -6,6 +6,601 @@ import { BRAND } from './site'
 export type SeoPage = ArticleContent & { metaTitle: string; metaDescription: string }
 
 export const SEO_PAGES: Record<string, SeoPage> = {
+  "investigate-aitm-token-theft": {
+    "slug": "investigate-aitm-token-theft",
+    "eyebrow": "Alert playbook",
+    "metaTitle": "Investigating AiTM Token Theft Alerts | OwlSOC",
+    "metaDescription": "How OwlSOC investigates AiTM token-theft alerts in Microsoft Defender and Sentinel: what it checks, the hedged verdict, and who approves any action.",
+    "h1": "Investigating adversary-in-the-middle (AiTM) token theft",
+    "lede": "Adversary-in-the-middle (AiTM) attacks steal a session token after the user has passed MFA, so the sign-in looks legitimate. That makes these among the hardest alerts to triage by eye. Here is how OwlSOC investigates an AiTM token-theft alert from Microsoft Defender or Sentinel — what it correlates, the verdict it returns, and how containment stays human-approved.",
+    "sections": [
+      {
+        "h2": "Why AiTM alerts are hard to triage",
+        "paragraphs": [
+          "In an AiTM attack, a phishing proxy sits between the user and the real sign-in page, captures the session token after MFA succeeds, and replays it. Because MFA was satisfied, the resulting sign-in can look ordinary: valid user, valid token, sometimes a familiar-looking client. The tell is in the correlation — an unfamiliar IP or ASN, an impossible-travel pattern, a new mail rule created moments later, an OAuth grant, or a token used from two places at once.",
+          "That is exactly the kind of cross-signal reasoning that gets skipped when an analyst has nine seconds and a full queue. It is also exactly what an AI SOC is for."
+        ]
+      },
+      {
+        "h2": "What OwlSOC checks",
+        "paragraphs": [
+          "When an AiTM-style alert fires, OwlSOC pulls the sign-in and the signals around it and reasons across them rather than judging the sign-in alone."
+        ],
+        "bullets": [
+          "The sign-in itself: IP, ASN, location, device and client, against the account's baseline.",
+          "Token behaviour: reuse from a second location, unusual session lifetime, or replay indicators.",
+          "What happened next: new inbox or forwarding rules, OAuth consent grants, mailbox access, or privilege changes.",
+          "Identity context: the user's normal pattern, and whether other accounts show the same signature."
+        ]
+      },
+      {
+        "h2": "The verdict, and the evidence behind it",
+        "paragraphs": [
+          "OwlSOC returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with a calibrated confidence and an evidence-linked timeline. Every claim cites the source log or pivot ID, so your analyst can open any step and check it against the original record in Defender or Sentinel, and disagree if the evidence does not hold. It maps the activity to MITRE ATT&CK so the technique is named, not guessed.",
+          "It never returns \"confirmed\". For a token-theft pattern where a real user's context is ambiguous, that hedge is the point: a calibrated maybe with the working shown beats a false certainty."
+        ]
+      },
+      {
+        "h2": "Containment stays human-approved",
+        "paragraphs": [
+          "For a likely AiTM compromise, OwlSOC will recommend an action — commonly revoking the active sessions and reviewing any new mail rules or OAuth grants — but it does not act on its own. The recommendation waits for a human on your team to approve the specific action, and it only executes on the write scopes you have granted. By default the connection is read-only. Every action is logged, and revoking a session is reversible.",
+          "This is a synthetic scenario for illustration; the alerts, identities and IPs here are not real customer data. Connected to your tenant, the investigation runs on your own Defender and Sentinel signals."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is an adversary-in-the-middle (AiTM) attack?",
+        "a": "AiTM is a phishing technique where a proxy sits between the user and the real sign-in page, captures the session token after MFA succeeds, and replays it to access the account. Because MFA was passed, the sign-in can look legitimate, which is why these alerts need cross-signal correlation to triage."
+      },
+      {
+        "q": "How does OwlSOC investigate an AiTM token-theft alert?",
+        "a": "It correlates the sign-in with token behaviour, subsequent actions like new mail rules or OAuth grants, and the account's baseline, then returns a hedged verdict with an evidence-linked timeline and a MITRE ATT&CK mapping. Every claim traces back to the source log in Defender or Sentinel."
+      },
+      {
+        "q": "Will OwlSOC revoke the session automatically?",
+        "a": "No. It recommends an action such as revoking the sessions, but a human on your team approves it before anything runs, and only on the write scopes you have granted. By default OwlSOC is read-only. Session revocation is reversible and every action is logged."
+      },
+      {
+        "q": "Does OwlSOC work with Microsoft Defender and Sentinel for these alerts?",
+        "a": "Yes. OwlSOC connects read-only to Microsoft Defender (Endpoint and Office) and Microsoft Sentinel, which is where AiTM and token-theft signals surface, and also to AWS Security Hub. It investigates the alerts those tools raise rather than replacing them."
+      }
+    ],
+    "related": [
+      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" },
+      { "label": "Investigating OAuth consent grant abuse", "href": "/oauth-consent-grant-abuse/" },
+      { "label": "Investigating impossible-travel alerts", "href": "/impossible-travel-alert/" },
+      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" }
+    ]
+  },
+  "oauth-consent-grant-abuse": {
+    "slug": "oauth-consent-grant-abuse",
+    "eyebrow": "Alert playbook",
+    "metaTitle": "Investigating Malicious OAuth Consent Grants | OwlSOC",
+    "metaDescription": "How OwlSOC investigates malicious OAuth consent-grant alerts in Microsoft 365: what it checks, the hedged verdict, and human-approved containment.",
+    "h1": "Investigating malicious OAuth consent grants",
+    "lede": "Illicit OAuth consent grants let an attacker keep access to a mailbox or tenant without a password, surviving password resets and MFA. The alert is easy to miss and easy to dismiss. Here is how OwlSOC investigates an OAuth consent-grant alert in Microsoft 365 — what it checks, the verdict it returns, and how containment stays under your control.",
+    "sections": [
+      {
+        "h2": "Why OAuth consent abuse slips through",
+        "paragraphs": [
+          "In a consent-grant attack, a user is tricked into approving a malicious application's request for permissions — often to read mail and files, or send on their behalf. Once granted, the app has token-based access that does not depend on the user's password, so resetting credentials or enforcing MFA does not remove it. The grant itself can look like routine app onboarding.",
+          "Triaging it means asking the right questions about the app and the permissions, not just noting that a consent happened. That context is what usually gets skipped under load."
+        ]
+      },
+      {
+        "h2": "What OwlSOC checks",
+        "paragraphs": [
+          "When a consent-grant alert fires, OwlSOC investigates the application and the grant in context."
+        ],
+        "bullets": [
+          "The application: publisher, age, prevalence in your tenant, and whether it is known or unfamiliar.",
+          "The permissions: how broad and how sensitive the granted scopes are, especially mail and offline access.",
+          "Who consented and how: the user, the sign-in context, and whether it followed a suspicious sign-in.",
+          "What followed: mailbox access, forwarding rules, or data access consistent with abuse."
+        ]
+      },
+      {
+        "h2": "The verdict, and the evidence behind it",
+        "paragraphs": [
+          "OwlSOC returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with calibrated confidence and an evidence-linked timeline. Every claim cites its source record, so your team can pivot back to the exact consent event and app registration in Microsoft 365 and verify it. The activity is mapped to MITRE ATT&CK.",
+          "Because a legitimate business app and a malicious one can look similar at first glance, the hedge and the sourced reasoning matter: you see why OwlSOC leaned the way it did, and can overrule it."
+        ]
+      },
+      {
+        "h2": "Containment stays human-approved",
+        "paragraphs": [
+          "For a likely malicious grant, OwlSOC will recommend an action — commonly revoking the app's consent and the associated tokens — but a human on your team approves the specific action before it runs, and only on the write scopes you have granted. Read-only by default, every action logged, and reversible actions undoable.",
+          "This is a synthetic scenario for illustration; the app, user and tenant are not real customer data. On your tenant, the investigation runs on your own Microsoft 365 signals."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is a malicious OAuth consent grant?",
+        "a": "It is an attack where a user approves a malicious application's request for permissions — often to read mail or send on their behalf. The app then has token-based access that survives password resets and MFA, because it does not rely on the user's credentials."
+      },
+      {
+        "q": "How does OwlSOC investigate an OAuth consent-grant alert?",
+        "a": "It examines the application's publisher and prevalence, the sensitivity of the granted permissions, the consent context, and any follow-on mailbox activity, then returns a hedged verdict with an evidence-linked timeline and MITRE ATT&CK mapping. Every claim traces back to the source event in Microsoft 365."
+      },
+      {
+        "q": "Can OwlSOC revoke the app's consent automatically?",
+        "a": "No. It recommends revoking the consent and tokens, but a human on your team approves the action before it runs, and only on the write scopes you have granted. By default OwlSOC is read-only, and every action is logged."
+      },
+      {
+        "q": "Which Microsoft signals does this use?",
+        "a": "OwlSOC connects read-only to Microsoft Defender for Office and Microsoft Sentinel, where consent-grant and related identity signals surface. It investigates the alerts those tools raise rather than replacing them."
+      }
+    ],
+    "related": [
+      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" },
+      { "label": "Investigating AiTM token theft", "href": "/investigate-aitm-token-theft/" },
+      { "label": "Microsoft Sentinel alert triage", "href": "/microsoft-sentinel/" },
+      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" }
+    ]
+  },
+  "impossible-travel-alert": {
+    "slug": "impossible-travel-alert",
+    "eyebrow": "Alert playbook",
+    "metaTitle": "Investigating Impossible Travel Sign-in Alerts | OwlSOC",
+    "metaDescription": "Impossible-travel alerts are notorious for false positives. How OwlSOC investigates one, returns a hedged verdict, and keeps a human in control.",
+    "h1": "Investigating impossible-travel sign-in alerts",
+    "lede": "Impossible-travel alerts fire when one account signs in from two places too far apart to travel between in the time elapsed. They are useful — and notorious for false positives from VPNs, mobile networks and cloud egress. Here is how OwlSOC investigates one, separates the benign from the real, and keeps containment human-approved.",
+    "sections": [
+      {
+        "h2": "Why impossible travel is so noisy",
+        "paragraphs": [
+          "The alert is a good idea with a high false-positive rate. A VPN or corporate proxy can place a user in another country; a phone switching from Wi-Fi to a mobile network can look like a second location; cloud services sign in on the user's behalf from data-centre IPs. Each of these trips the rule without any compromise.",
+          "The cost of that noise is real: teams start ignoring impossible-travel alerts, and the one that actually matters — a token replayed from an attacker's location — gets lost among the benign ones. The fix is not a better threshold; it is investigating each alert in context."
+        ]
+      },
+      {
+        "h2": "What OwlSOC checks",
+        "paragraphs": [
+          "OwlSOC treats an impossible-travel alert as a question to answer, not a verdict to accept."
+        ],
+        "bullets": [
+          "The two sign-ins: IPs, ASNs, and whether either is a known VPN, proxy, or cloud egress range.",
+          "The account baseline: where this user normally signs in from, and on what devices.",
+          "Corroborating signals: token reuse, new mail rules, MFA prompts, or failed attempts around the same time.",
+          "Whether the pattern is isolated to one account or shared across several."
+        ]
+      },
+      {
+        "h2": "The verdict, and the evidence behind it",
+        "paragraphs": [
+          "OwlSOC returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with calibrated confidence and an evidence-linked timeline. Where the second location is a known VPN or the behaviour matches the user's baseline, it will lean towards likely false positive and show why; where a token appears replayed from an unfamiliar network with follow-on activity, it will lean the other way. Every claim cites the source log so your team can verify it, and the activity is mapped to MITRE ATT&CK.",
+          "Ambiguous cases are surfaced as needs review rather than force-fit into a verdict. For an alert type this prone to false positives, a calibrated maybe with the reasoning attached is far more useful than a confident guess."
+        ]
+      },
+      {
+        "h2": "Containment stays human-approved",
+        "paragraphs": [
+          "If the investigation points to a real compromise, OwlSOC recommends an action — commonly revoking sessions and prompting a credential reset — but a human on your team approves it before anything runs, and only on the write scopes you have granted. Read-only by default, every action logged, reversible actions undoable.",
+          "This is a synthetic scenario for illustration; the accounts and IPs are not real customer data. On your tenant, the investigation runs on your own Sentinel and Defender sign-in signals."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Why do impossible-travel alerts produce so many false positives?",
+        "a": "Because VPNs, corporate proxies, mobile networks and cloud services can place a legitimate user in an unexpected location. Each can trip the rule without any compromise, which is why these alerts need per-alert investigation rather than a raw threshold to be useful."
+      },
+      {
+        "q": "How does OwlSOC tell a real impossible-travel compromise from noise?",
+        "a": "It correlates the two sign-ins with the account's baseline, checks whether either IP is a known VPN or cloud egress range, and looks for corroborating signals like token reuse or new mail rules. It then returns a hedged verdict with the sourced evidence, leaning false positive for known-benign patterns and flagging genuine ambiguity for review."
+      },
+      {
+        "q": "Does OwlSOC lock the account automatically?",
+        "a": "No. It recommends an action such as revoking sessions or prompting a reset, but a human on your team approves it before it runs, and only on the write scopes you have granted. OwlSOC is read-only by default and logs every action."
+      },
+      {
+        "q": "Which tools does this work with?",
+        "a": "OwlSOC connects read-only to Microsoft Sentinel and Microsoft Defender, where sign-in and impossible-travel signals surface, and to AWS Security Hub. It investigates the alerts those tools raise."
+      }
+    ],
+    "related": [
+      { "label": "Microsoft Sentinel alert triage", "href": "/microsoft-sentinel/" },
+      { "label": "Investigating AiTM token theft", "href": "/investigate-aitm-token-theft/" },
+      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" },
+      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" }
+    ]
+  },
+  "encoded-powershell-alert": {
+    "slug": "encoded-powershell-alert",
+    "eyebrow": "Alert playbook",
+    "metaTitle": "Investigating Encoded PowerShell Alerts | OwlSOC",
+    "metaDescription": "Encoded PowerShell may be an attack or a legit admin script. How OwlSOC investigates the Microsoft Defender alert, decodes intent, and keeps a human in control.",
+    "h1": "Investigating encoded PowerShell execution alerts",
+    "lede": "Encoded or obfuscated PowerShell is a classic attacker technique — and also something legitimate management tools do every day. That ambiguity is what makes the alert hard. Here is how OwlSOC investigates an encoded-PowerShell alert from Microsoft Defender for Endpoint, works out intent from the evidence, and keeps containment human-approved.",
+    "sections": [
+      {
+        "h2": "Why encoded PowerShell is ambiguous",
+        "paragraphs": [
+          "A base64-encoded or obfuscated PowerShell command is a common way to hide a malicious payload — but encoding is also used routinely by legitimate software deployment, configuration management and monitoring tools. The presence of encoding is a signal, not a verdict. Deciding whether it matters means decoding the command, understanding the process tree it ran in, and checking what it actually did.",
+          "Under a busy queue, that work often gets shortcut into \"probably fine\" or \"probably bad\", which is how real threats get cleared and benign admin scripts get escalated."
+        ]
+      },
+      {
+        "h2": "What OwlSOC checks",
+        "paragraphs": [
+          "OwlSOC investigates the execution rather than the encoding alone."
+        ],
+        "bullets": [
+          "The decoded command and what it attempts: downloads, in-memory execution, persistence, credential access.",
+          "The process tree: the parent process and how PowerShell was invoked, for example spawned by an Office app.",
+          "The host and account context: is this a known management pattern on this device, or out of character.",
+          "Network and follow-on activity: outbound connections, dropped files, or lateral movement."
+        ]
+      },
+      {
+        "h2": "The verdict, and the evidence behind it",
+        "paragraphs": [
+          "OwlSOC returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with calibrated confidence and an evidence-linked timeline. It decodes and explains the command in plain language rather than handing you a screen of raw payload, and every claim cites the source Defender record so your team can verify it. The behaviour is mapped to MITRE ATT&CK.",
+          "Where the script matches a known management pattern it will lean towards likely false positive and show why; where the decoded payload reaches out and executes in memory, it will lean the other way — with the reasoning attached either way."
+        ]
+      },
+      {
+        "h2": "Containment stays human-approved",
+        "paragraphs": [
+          "For a likely malicious execution, OwlSOC recommends an action — commonly isolating the device or blocking the indicator — but a human on your team approves the specific action before it runs, and only on the write scopes you have granted. Isolating a device is high blast-radius, so this is exactly the kind of action that stays human-approved. Read-only by default, every action logged, and reversible actions undoable.",
+          "This is a synthetic scenario for illustration; the host, command and indicators are not real customer data. On your tenant, the investigation runs on your own Defender for Endpoint signals."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is encoded PowerShell always malicious?",
+        "a": "No. Encoding is a common attacker technique but also used routinely by legitimate deployment, configuration and monitoring tools. The alert is a signal to investigate, not a verdict — deciding whether it matters requires decoding the command and understanding what it did."
+      },
+      {
+        "q": "How does OwlSOC investigate an encoded-PowerShell alert?",
+        "a": "It decodes the command, examines the process tree and host context, and checks for downloads, in-memory execution, persistence or follow-on network activity, then returns a hedged verdict with an evidence-linked timeline and MITRE ATT&CK mapping. Every claim traces back to the source Defender record."
+      },
+      {
+        "q": "Will OwlSOC isolate the device automatically?",
+        "a": "No. Isolating a device is a high blast-radius action, so it stays human-approved: OwlSOC recommends it, and a person on your team approves before it runs, only on the write scopes you have granted. OwlSOC is read-only by default and logs every action."
+      },
+      {
+        "q": "Which tool does this use?",
+        "a": "OwlSOC connects read-only to Microsoft Defender for Endpoint, where encoded-PowerShell and process-execution signals surface. It also connects to Microsoft Sentinel and AWS Security Hub, investigating the alerts those tools raise."
+      }
+    ],
+    "related": [
+      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" },
+      { "label": "Investigating AiTM token theft", "href": "/investigate-aitm-token-theft/" },
+      { "label": "Is an autonomous SOC safe?", "href": "/is-an-autonomous-soc-safe/" },
+      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" }
+    ]
+  },
+  "evaluation": {
+    "slug": "evaluation",
+    "eyebrow": "Evaluation",
+    "metaTitle": "How We Evaluate OwlSOC, Including Where It Falls Short",
+    "metaDescription": "How OwlSOC is evaluated before it touches your tenant: the scenario set, how we score, and current results including a false-positive bar we do not yet meet.",
+    "h1": "How we evaluate OwlSOC, including where it falls short",
+    "lede": "Most security vendors publish the numbers that flatter them. We would rather show you how we test OwlSOC, what it gets right, and where it currently falls short — because a tool you are about to give access to your tenant deserves that. This is the durable version; the running commentary lives on our blog.",
+    "sections": [
+      {
+        "h2": "Why we publish this",
+        "paragraphs": [
+          "Every AI SOC claims accuracy. Almost none show their working, and none we have seen publish a bar they fail. We think that is backwards. If you are evaluating a tool that will read your security data and recommend containment, you should be able to see how it is tested and where its limits are before you commit.",
+          "So we publish our evaluation method and our current results, including the parts that are not finished. It is the same standard we would want from a vendor asking for access to our environment."
+        ]
+      },
+      {
+        "h2": "The evaluation set",
+        "paragraphs": [
+          "Before any release, we validate OwlSOC against a fixed set of real-world attack scenarios built from the kinds of alerts our connectors actually surface. They are synthetic — no customer data — but modelled on real techniques across identity, endpoint and cloud."
+        ],
+        "bullets": [
+          "Adversary-in-the-middle (AiTM) token theft",
+          "Encoded and obfuscated PowerShell execution",
+          "Malicious OAuth consent grants",
+          "Mass exfiltration and unusual data access",
+          "Impossible-travel and anomalous sign-ins, including benign look-alikes",
+          "And other identity, endpoint and AWS scenarios"
+        ]
+      },
+      {
+        "h2": "How we score it",
+        "paragraphs": [
+          "For each scenario there is an expected outcome: the right hedged verdict — likely true positive, likely false positive, or uncertain and needs review — supported by a correctly sourced timeline. We check both. A right verdict for the wrong reasons, or with a timeline that does not trace back to real evidence, does not pass.",
+          "We also care about false positives specifically — flagging benign activity as malicious — because a tool that cries wolf is a tool teams learn to ignore. So the benign look-alikes in the set matter as much as the attacks."
+        ]
+      },
+      {
+        "h2": "The current results, including the bar we fail",
+        "paragraphs": [
+          "Most scenarios reach the expected verdict with a sourced timeline behind them. But we run OwlSOC in two tiers, and they do not perform equally. The AI investigation tier does the deeper reasoning; the standard deterministic tier scores every alert with repeatable rules and no calibrated confidence.",
+          "As of today, the deterministic tier does not yet meet our own false-positive target — it flags more benign cases than we are willing to accept as the finished bar. We are not rounding that up. It is on the roadmap, it is measured every release, and we would rather you knew it now than discovered it later."
+        ]
+      },
+      {
+        "h2": "What this does and does not tell you",
+        "paragraphs": [
+          "A fixed test set proves the reasoning works on known scenarios. It does not prove anything about your environment, your alerts, or your baseline — no benchmark can. That is not a hedge to duck the question; it is the reason the pilot exists.",
+          "The £495, 30-day, fully-refundable pilot is the real test: OwlSOC runs on your own alerts for a month, and if it does not earn its keep, you ask for the money back. The evaluation set is how we hold ourselves to a standard between releases; the pilot is how you hold us to one on your data."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How is OwlSOC evaluated before it connects to my environment?",
+        "a": "Each release is validated against a fixed set of synthetic, real-world attack scenarios across identity, endpoint and cloud. For each, OwlSOC must reach the expected hedged verdict with a correctly sourced timeline. It is a defined test set, not a guarantee about any specific environment, which is why the refundable pilot exists."
+      },
+      {
+        "q": "Does OwlSOC pass every scenario in the evaluation set?",
+        "a": "Most scenarios reach the expected verdict with a sourced timeline. But the standard deterministic tier does not yet meet our own false-positive target, and we publish that rather than hide it. The AI investigation tier does the deeper reasoning; the deterministic bar is measured every release and is on the roadmap."
+      },
+      {
+        "q": "Why publish a bar you currently fail?",
+        "a": "Because a tool you are about to give access to your tenant deserves an honest account of its limits, and because no other AI SOC we have seen publishes one. Showing where OwlSOC falls short is how we earn the trust to say where it does well."
+      },
+      {
+        "q": "What if OwlSOC gets an investigation wrong on my data?",
+        "a": "It will sometimes, the same way an analyst will, which is why every verdict is hedged and every claim is sourced. Your team can open the exact log line behind any conclusion and disagree with it. Ambiguous cases are flagged as needs review rather than miscalled, and the refundable pilot means the proof sits on your data before you commit."
+      }
+    ],
+    "related": [
+      { "label": "How we test OwlSOC (blog)", "href": "/blog/how-we-test-our-ai-soc/" },
+      { "label": "Is an autonomous SOC safe?", "href": "/is-an-autonomous-soc-safe/" },
+      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
+      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" }
+    ]
+  },
+  "is-an-autonomous-soc-safe": {
+    "slug": "is-an-autonomous-soc-safe",
+    "eyebrow": "Autonomy & safety",
+    "metaTitle": "Is an Autonomous SOC Safe? The Case for a Human | OwlSOC",
+    "metaDescription": "Autonomous and agentic SOC tools promise to investigate and act alone. The honest safety case for a human in the loop, and how OwlSOC draws the line.",
+    "h1": "Is an autonomous SOC safe?",
+    "lede": "Autonomous, or agentic, SOC tools promise to investigate alerts and take action without a human. The investigation part is a genuine step forward. The action part is where safety is won or lost. This is the honest case for keeping a human in the loop on anything that changes your environment, and how OwlSOC draws that line by default.",
+    "sections": [
+      {
+        "h2": "What people mean by an autonomous SOC",
+        "paragraphs": [
+          "\"Autonomous SOC\" and \"agentic SOC\" usually describe a tool that triages an alert, investigates it, decides what it is, and then acts on that decision — isolating a device, revoking a session, blocking an indicator — without waiting for a person. The pitch is speed and scale: no analyst bottleneck, no queue, response in seconds.",
+          "It is worth separating the two halves of that claim. Autonomous investigation — reading the logs, correlating signals, writing up a verdict — is low-risk and genuinely valuable, because getting it wrong costs you a second opinion, not an outage. Autonomous action is a different risk category, because getting it wrong can lock out a real user, isolate a production host, or break a business process at 3am with nobody watching."
+        ]
+      },
+      {
+        "h2": "Where autonomy helps, and where it bites",
+        "paragraphs": [
+          "The useful question is not \"autonomous or not\" but \"autonomous at which step\". Investigation is bounded: the worst case is a wrong verdict a human can overrule. Containment is unbounded: the worst case is real-world disruption that is hard to undo and happens while everyone is asleep.",
+          "That asymmetry is why a blanket \"it acts on its own\" is a red flag, not a feature. The blast radius of an automated action is the whole point to reason about: how reversible is it, who is affected if it fires on a false positive, and can you get it back."
+        ],
+        "bullets": [
+          "Low blast radius, safe to automate: reading logs, correlating, writing a verdict, opening a case.",
+          "High blast radius, needs a human: isolating a device, disabling an account, revoking sessions, blocking at the edge.",
+          "The test for any action: if it fired right now on a false positive, what breaks, and how fast can you reverse it?"
+        ]
+      },
+      {
+        "h2": "The safety case for a human in the loop",
+        "paragraphs": [
+          "Keeping a person on the approval step is not nostalgia for manual work. It is three concrete safeguards. Reversibility: a human can weigh whether an action can be undone before it runs. Least privilege: the tool can only do what you have explicitly granted, so an over-confident verdict cannot reach beyond its scope. Accountability: every recommended and approved action is logged, so there is an audit trail rather than a black-box decision.",
+          "Done well, the human step does not cost you much time. The investigation is already finished and written up; the person is approving a recommended action with the evidence in front of them, not redoing the work. The slow part of security is the investigation, and that is the part the AI removes."
+        ]
+      },
+      {
+        "h2": "How OwlSOC draws the line",
+        "paragraphs": [
+          "OwlSOC investigates autonomously and stops at the point of action. It connects read-only by default, so out of the box it cannot change anything in your environment at all. It produces a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with an evidence-linked timeline, and recommends a next action.",
+          "That action only runs after a human on your team approves the specific action, and only on the write scopes you have explicitly granted. The API enforces this, not the interface. Everything is logged. Reversible actions can be undone in one click; the few that cannot be reversed are flagged and need an explicit extra confirmation before approval. It is not autonomous at the point where autonomy would be dangerous."
+        ]
+      },
+      {
+        "h2": "Questions to ask any \"autonomous\" vendor",
+        "paragraphs": [
+          "If you are evaluating a tool that markets autonomy, these questions separate a safe design from a risky one. The answers matter more than the demo."
+        ],
+        "bullets": [
+          "By default, can the tool change my environment, or is it read-only until I grant more?",
+          "Which actions can it take without a human, and what is the blast radius of each?",
+          "Is every action scoped to permissions I explicitly grant, and enforced server-side?",
+          "Which actions are reversible, and how do I undo one?",
+          "Is there a complete, exportable audit trail of what it did and why?",
+          "When it is unsure, does it act anyway or flag for review?"
+        ]
+      },
+      {
+        "h2": "The honest limits",
+        "paragraphs": [
+          "A human-in-the-loop design does not make the investigation infallible. OwlSOC will get cases wrong, the same way an analyst will, which is why the verdict stays hedged and ambiguous cases are surfaced as needs review rather than miscalled. The safeguard is not that it is always right; it is that a person decides before anything changes, and can trace every claim back to the source log.",
+          "It also depends on that person acting. Keeping a human in the loop means the loop has to close — someone reviews the recommendation and approves or rejects it. OwlSOC shortens the path from alert to an informed decision; it does not, by design, make the containment decision for you."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is an autonomous SOC safe?",
+        "a": "Autonomous investigation is safe and useful — the worst case is a wrong verdict a human can overrule. Autonomous action is the risk: a tool that isolates devices or disables accounts on its own can disrupt real users on a false positive, at a time when nobody is watching. The safe pattern is autonomous investigation with a human approving anything that changes your environment. OwlSOC works this way and is read-only by default."
+      },
+      {
+        "q": "What is the difference between an autonomous and a human-in-the-loop SOC?",
+        "a": "An autonomous (or agentic) SOC investigates and then acts on its decision without a person. A human-in-the-loop SOC investigates autonomously but requires a human to approve any action that changes your environment. The investigation speed is the same; the difference is who authorises containment. OwlSOC is human-in-the-loop: it recommends, a person approves, and execution is limited to the write scopes you have granted."
+      },
+      {
+        "q": "Can OwlSOC take actions without my approval?",
+        "a": "No. OwlSOC connects read-only by default, so it cannot change anything until you grant write access. Even then, an action only runs after a human on your team approves that specific action, and only on the scopes you granted. Everything is logged, reversible actions can be undone, and non-reversible ones are flagged before approval."
+      },
+      {
+        "q": "Does keeping a human in the loop make response slower?",
+        "a": "Not meaningfully. The slow part of security is the investigation, and that is done autonomously in minutes. By the time a human is involved, the case is fully written up with a hedged verdict and a recommended action, so they are approving with the evidence in front of them rather than redoing the work."
+      },
+      {
+        "q": "Is OwlSOC an autonomous SOC?",
+        "a": "OwlSOC is autonomous at investigation and human-approved at action. It triages and investigates every alert on its own and returns a sourced verdict, but it does not contain threats by itself: a human approves any action, execution is write-grant-gated, and the default connection is read-only. It is deliberately not autonomous at the point where autonomy carries real-world risk."
+      }
+    ],
+    "related": [
+      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
+      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" },
+      { "label": "Why we gave our AI SOC no write access", "href": "/blog/autonomous-soc-human-approval/" },
+      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" }
+    ]
+  },
+  "ai-soc-pricing": {
+    "slug": "ai-soc-pricing",
+    "eyebrow": "Pricing",
+    "metaTitle": "How Much Does an AI SOC Cost? Pricing Guide | OwlSOC",
+    "metaDescription": "Most AI SOC vendors hide pricing behind a demo. An honest map of how AI SOC and MDR tools charge, and exactly what OwlSOC costs per environment.",
+    "h1": "How much does an AI SOC cost?",
+    "lede": "Most AI SOC vendors will not show you a price until you have sat through a demo. That makes the category hard to compare and easy to overspend in. Here is an honest map of how these tools actually charge, what drives the number, and exactly what OwlSOC costs — published, because we think you should be able to see it before you talk to us.",
+    "sections": [
+      {
+        "h2": "Why AI SOC pricing is hard to compare",
+        "paragraphs": [
+          "Two things make it difficult. First, most vendors do not publish a price at all — the pricing page says \"book a demo\", so you cannot compare without entering a sales process. Second, the ones that do publish price on different units: per investigation, per endpoint, per asset, per user, or per environment. A cheap-looking per-endpoint price and a cheap-looking per-investigation price can invert completely depending on your estate.",
+          "The result is that a like-for-like comparison is real work. The best you can do is understand the pricing models, work out which unit matches your environment, and push every shortlisted vendor for a real number against your actual volume."
+        ]
+      },
+      {
+        "h2": "The pricing models you will encounter",
+        "paragraphs": [
+          "Across AI SOC and adjacent MDR tools, most pricing falls into a handful of shapes. None is inherently better; each just rewards a different estate."
+        ],
+        "bullets": [
+          "Per investigation or usage-based: you pay per alert investigated. Predictable if your volume is steady, punishing on a noisy day.",
+          "Per endpoint or per asset: common in MDR and EDR-led tools. Scales with your fleet, not your alert volume.",
+          "Per user or per seat: scales with headcount, which may or may not track your risk.",
+          "Per monitored environment: a flat price per tenant or connected environment, regardless of alert volume.",
+          "\"Contact sales\": no published price, negotiated per deal — the most common, and the hardest to compare."
+        ]
+      },
+      {
+        "h2": "What actually drives the cost",
+        "paragraphs": [
+          "Whatever the unit, the number tends to move with a few things: how many environments or endpoints you are covering, how many alerts you generate, which integrations you need, and how much of the response workflow the tool is expected to own. Add-ons like long log retention, compliance reporting, or a managed human layer are where an advertised \"from\" price and the real invoice tend to diverge.",
+          "The honest advice is to price against your real volume, not a headline. Ask what a typical month looks like for an estate like yours, and what makes the number go up."
+        ]
+      },
+      {
+        "h2": "What OwlSOC costs",
+        "paragraphs": [
+          "OwlSOC is priced per monitored environment, per month, billed monthly with no minimum term. We publish it because hiding it does not help you.",
+          "Standalone is £495 a month per environment: AI investigation on every alert, evidence-linked timelines, MITRE ATT&CK mapping, and the read-only client portal. Core is £1,495 a month per environment: everything in Standalone plus multi-environment support, baseline-deviation signals, recommended actions with human approval, and a full audit trail with undo. Compliance is £2,995 a month per environment: everything in Core plus exportable case reports for your SOC 2, ISO 27001 or GDPR evidence, audit log export, a monthly executive review, and direct founder access.",
+          "Every tier starts with a £495, 30-day, fully-refundable pilot on one environment. That is not free — it is a real, refundable commitment — but if OwlSOC does not earn its keep in 30 days, you ask for the money back, by email, with no clause about why."
+        ]
+      },
+      {
+        "h2": "AI SOC cost versus the alternatives",
+        "paragraphs": [
+          "Two comparisons come up most. Against traditional MDR: MDR is commonly priced in five figures a year and structured around annual or multi-year contracts, in exchange for a managed human service. Against building an in-house 24/7 SOC: a genuine round-the-clock team runs north of £500k a year fully loaded and takes months to hire. An AI SOC sits between those on cost and commitment — monthly, no headcount, live in days.",
+          "These are cost comparisons, not savings promises. What OwlSOC is worth on your estate depends on your alert volume and what a missed or mishandled alert costs you, which is exactly what the refundable pilot is for."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much does an AI SOC cost?",
+        "a": "It varies widely by pricing model and vendor, and most do not publish a price. Published examples range from a few thousand pounds a month upward, charged per investigation, per endpoint, or per environment. OwlSOC is £495, £1,495 or £2,995 per monitored environment per month, billed monthly with no minimum term, starting with a £495 30-day refundable pilot."
+      },
+      {
+        "q": "Why don't most AI SOC vendors publish pricing?",
+        "a": "Usually because pricing is negotiated per deal and depends on volume, integrations and add-ons, so a single published number is hard to commit to. The downside for buyers is that you cannot compare without entering a sales process. OwlSOC publishes its prices so you can decide whether it is worth a conversation before having one."
+      },
+      {
+        "q": "Is an AI SOC cheaper than MDR?",
+        "a": "Often, on headline price and commitment: MDR is commonly five figures a year on an annual contract, while an AI SOC like OwlSOC starts at £495 a month with no minimum term. But they are not identical services — MDR includes a managed human team that owns response end to end. Which is better value depends on whether you want to outsource response or keep it in-house with faster investigation."
+      },
+      {
+        "q": "How does OwlSOC charge?",
+        "a": "Per monitored environment, per month, billed monthly with no minimum term. Standalone is £495, Core £1,495 and Compliance £2,995 per environment. There is no per-alert or per-endpoint metering, so a noisy day does not change your bill."
+      },
+      {
+        "q": "Is there a free trial?",
+        "a": "Not a free one, but a refundable one. OwlSOC starts with a £495, 30-day pilot on one environment. If it does not earn its keep, you ask for a full refund by email, with no clause about why. We chose a refundable paid pilot over a free trial so the engagement is real on both sides."
+      }
+    ],
+    "related": [
+      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" },
+      { "label": "AI SOC vs hiring a SOC team", "href": "/ai-soc-vs-soc-team/" },
+      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
+      { "label": "UK AI SOC & data residency", "href": "/uk-ai-soc/" }
+    ]
+  },
+  "uk-ai-soc": {
+    "slug": "uk-ai-soc",
+    "eyebrow": "UK & data residency",
+    "metaTitle": "UK AI SOC with UK/EU Data Residency | OwlSOC",
+    "metaDescription": "A UK-based AI SOC for Microsoft Sentinel, Defender and AWS, with UK/EU data residency and no model training. What that means for UK GDPR and procurement.",
+    "h1": "A UK-based AI SOC, with UK/EU data residency",
+    "lede": "OwlSOC is a UK-based, founder-led AI SOC that investigates alerts from Microsoft Sentinel, Microsoft Defender and AWS. Data stays in the UK or EU, access is read-only by default, and we do not train models on your data. If your security or procurement team cares where alerts are processed and by whom, here is exactly how OwlSOC handles it.",
+    "sections": [
+      {
+        "h2": "Why residency and location matter",
+        "paragraphs": [
+          "For a UK organisation, where security data is processed is not a detail — it shows up in your UK GDPR obligations, your procurement questionnaires, and often your own customers' requirements. Many of the AI SOC tools on the market are US-based and process data in US regions by default, which can turn a quick evaluation into a data-transfer and due-diligence exercise.",
+          "OwlSOC is built to make that part boring. UK-based team, UK/EU data residency, and a data-handling posture designed to answer a procurement questionnaire honestly rather than around it."
+        ]
+      },
+      {
+        "h2": "Where your data lives",
+        "paragraphs": [
+          "OwlSOC processes your alert data in the UK or EU, encrypted in transit and at rest. It connects to your Microsoft and AWS tooling read-only by default, reading only the security signal needed to investigate an alert — the alert, the surrounding logs, and the identity, device and network context — and nothing outside that scope.",
+          "There are no agents to install and nothing sits in your traffic path. What OwlSOC can access is exactly what you grant when you onboard, and it is auditable from your side."
+        ],
+        "bullets": [
+          "UK / EU data residency",
+          "Encrypted in transit and at rest",
+          "Read-only by default; write access is a separate, explicit grant",
+          "Access scoped to the security signal, auditable from your side"
+        ]
+      },
+      {
+        "h2": "We do not train models on your data",
+        "paragraphs": [
+          "OwlSOC does not train any model on customer data — ours or a third party's — and that is a contractual commitment that extends to every sub-processor in our pipeline. Investigation happens against your data without learning from it. This is the question that most often trips up AI tooling in procurement, and the answer here is a plain no.",
+          "We are happy to walk your security or procurement team through the architecture, the sub-processor list, and the data-processing agreement before you sign anything."
+        ]
+      },
+      {
+        "h2": "How this maps to UK GDPR and procurement",
+        "paragraphs": [
+          "Residency, read-only access, a no-training commitment, and a DPA cover most of what a UK data-protection review asks about a processor. If your organisation works to frameworks like Cyber Essentials, or falls under regimes such as NIS2 or DORA, OwlSOC's posture is designed to slot into that evidence rather than complicate it.",
+          "To be clear about what those frameworks are: they are your obligations and your context, not certifications OwlSOC is claiming on your behalf. We will support your evidence-gathering, and we are straight about our own certification status below."
+        ]
+      },
+      {
+        "h2": "What OwlSOC is, and is not, certified for",
+        "paragraphs": [
+          "Honesty matters more than a badge here. OwlSOC is not yet SOC 2 or ISO 27001 certified, and we will not imply otherwise. What we can do today is share our current security posture, our sub-processor list, and our data-processing agreement, and answer your questionnaire directly.",
+          "On the Compliance tier, OwlSOC also produces exportable case reports and audit-log exports you can fold into your own SOC 2, ISO 27001 or GDPR evidence — helping you meet your obligations, on the tools you already run."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is OwlSOC UK-based?",
+        "a": "Yes. OwlSOC is a UK-based, founder-led team, and it processes alert data in the UK or EU. It investigates alerts from Microsoft Sentinel, Microsoft Defender and AWS Security Hub for UK and EU organisations."
+      },
+      {
+        "q": "Where is my data stored?",
+        "a": "In the UK or EU, encrypted in transit and at rest. OwlSOC connects read-only by default and reads only the security signal needed to investigate an alert. Access is scoped to what you grant at onboarding and is auditable from your side."
+      },
+      {
+        "q": "Do you train AI models on our data?",
+        "a": "No. OwlSOC does not train any model on customer data, ours or a third party's, and that is a contractual commitment across every sub-processor in our pipeline. Your data is investigated, not learned from."
+      },
+      {
+        "q": "Is OwlSOC SOC 2 or ISO 27001 certified?",
+        "a": "Not yet, and we say so plainly rather than imply otherwise. We are glad to share our current security posture, sub-processor list and data-processing agreement before you sign. On the Compliance tier, OwlSOC also exports case reports and audit logs to support your own SOC 2, ISO 27001 or GDPR evidence."
+      },
+      {
+        "q": "Can you sign a DPA?",
+        "a": "Yes. A data-processing agreement is available on request, and we will walk your security or procurement team through it, along with the architecture and sub-processor list, before any paid pilot begins."
+      }
+    ],
+    "related": [
+      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
+      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" },
+      { "label": "Microsoft Sentinel alert triage", "href": "/microsoft-sentinel/" },
+      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" }
+    ]
+  },
   "ai-soc": {
     "slug": "ai-soc",
     "eyebrow": "AI SOC",
@@ -413,6 +1008,14 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/aws-security-hub/"
       },
       {
+        "label": "Investigating impossible-travel alerts",
+        "href": "/impossible-travel-alert/"
+      },
+      {
+        "label": "Investigating AiTM token theft",
+        "href": "/investigate-aitm-token-theft/"
+      },
+      {
         "label": "SOC 2: what your auditor actually samples",
         "href": "/blog/soc-2-alert-triage-evidence/"
       }
@@ -495,16 +1098,24 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     ],
     "related": [
       {
-        "label": "What is an AI SOC?",
-        "href": "/ai-soc/"
+        "label": "Investigating encoded PowerShell alerts",
+        "href": "/encoded-powershell-alert/"
+      },
+      {
+        "label": "Investigating AiTM token theft",
+        "href": "/investigate-aitm-token-theft/"
+      },
+      {
+        "label": "Investigating malicious OAuth consent grants",
+        "href": "/oauth-consent-grant-abuse/"
       },
       {
         "label": "Microsoft Sentinel alert triage",
         "href": "/microsoft-sentinel/"
       },
       {
-        "label": "AWS Security Hub triage",
-        "href": "/aws-security-hub/"
+        "label": "What is an AI SOC?",
+        "href": "/ai-soc/"
       },
       {
         "label": "How we test OwlSOC, including the bar we fail",
