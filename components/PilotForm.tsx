@@ -153,7 +153,9 @@ export function PilotForm() {
   // region exists before its text changes.
   const liveMessage =
     status === 'success'
-      ? 'Request received. We will reply within one business day.'
+      ? via === 'email'
+        ? 'Your email draft is ready. Hit send to reach us and we will reply within one business day.'
+        : 'Request received. We will reply within one business day.'
       : status === 'error'
         ? 'Something went wrong sending the form.'
         : status === 'loading'
@@ -182,13 +184,14 @@ export function PilotForm() {
           </svg>
         </div>
         <h3 className="font-display text-bone text-[28px] leading-tight">
-          {via === 'email' ? 'One last tap.' : 'You’re in.'}
+          {via === 'email' ? 'Almost there — one step left.' : 'You’re in.'}
         </h3>
         {via === 'email' ? (
           <p className="mt-3 text-bone-soft text-[15px] leading-relaxed max-w-[46ch] mx-auto text-pretty">
-            We&apos;ve opened an email to{' '}
-            <span className="text-amber-iris">{CONTACT_EMAIL}</span> with your details — just hit
-            send and we&apos;ll reply within one business day to scope your pilot. If nothing opened,
+            Your mail app should have opened a pre-filled email to{' '}
+            <span className="text-amber-iris">{CONTACT_EMAIL}</span> —{' '}
+            <strong className="text-bone">hit send</strong> and we&apos;ll reply within one business
+            day to scope your pilot. Your details only reach us once you send, so if nothing opened,
             email us at{' '}
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-amber-iris link-underline">
               {CONTACT_EMAIL}
