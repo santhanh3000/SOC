@@ -10,7 +10,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "slug": "ai-soc",
     "eyebrow": "AI SOC",
     "metaTitle": "What Is an AI SOC? Definition & How It Works | OwlSOC",
-    "metaDescription": "An AI SOC triages and investigates every security alert at machine speed, then a human approves any action. Here is what it is, how it differs from a traditional SOC, and where the limits are.",
+    "metaDescription": "An AI SOC triages and investigates every alert at machine speed; a human approves any action. What it is, how it differs from a traditional SOC, and its limits.",
     "h1": "What is an AI SOC?",
     "lede": "An AI SOC is a security operations capability that uses AI to triage and investigate every security alert at machine speed, then hands a human a clear verdict and a recommended action to approve. The AI does the investigation work; a person stays in control of anything that changes your environment.",
     "sections": [
@@ -120,7 +120,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "slug": "ai-soc-vs-mdr",
     "eyebrow": "Comparison",
     "metaTitle": "AI SOC vs MDR: A Fair Comparison | OwlSOC",
-    "metaDescription": "AI SOC vs MDR compared: coverage, latency, transparency, where it runs, who approves actions, and cost. An honest MDR alternative for Sentinel, Defender and AWS.",
+    "metaDescription": "AI SOC vs MDR: coverage, latency, transparency, where it runs, who approves actions, and cost. An honest MDR alternative for Sentinel, Defender and AWS.",
     "h1": "AI SOC vs MDR: how the two models actually differ",
     "lede": "An AI SOC investigates every alert in minutes on top of the security tools you already run; traditional MDR pairs human analysts with a managed platform, often triaging a sample under an SLA. The right choice depends on whether you want full coverage and visible reasoning on your existing Sentinel, Defender or AWS estate, or a mature, human-led service you outsource end to end.",
     "sections": [
@@ -422,7 +422,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "slug": "microsoft-defender",
     "eyebrow": "Use case",
     "metaTitle": "Automate Microsoft Defender Alert Triage | OwlSOC",
-    "metaDescription": "Investigate Microsoft Defender for Endpoint and Office alerts in minutes. OwlSOC connects read-only, builds an evidence-linked timeline, returns a hedged verdict.",
+    "metaDescription": "Investigate Microsoft Defender for Endpoint and Office alerts in minutes. OwlSOC connects read-only, builds a sourced timeline, returns a hedged verdict.",
     "h1": "Microsoft Defender alert investigation, automated",
     "lede": "OwlSOC investigates every Microsoft Defender alert — Endpoint and Office — and returns an evidence-linked timeline, a MITRE ATT&CK mapping and a plain-language verdict, typically in under two minutes, 24/7. It connects read-only, and a human on your team approves any containment before it runs.",
     "sections": [
