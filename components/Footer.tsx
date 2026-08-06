@@ -40,6 +40,9 @@ export function Footer() {
               <FooterLink href="/ai-soc/">What is an AI SOC?</FooterLink>
               <FooterLink href="/ai-soc-vs-mdr/">AI SOC vs MDR</FooterLink>
               <FooterLink href="/ai-soc-vs-soc-team/">AI SOC vs a SOC team</FooterLink>
+              <FooterLink href="/ai-soc-vs-soar/">AI SOC vs SOAR</FooterLink>
+              <FooterLink href="/ai-soc-vs-xdr/">AI SOC vs XDR</FooterLink>
+              <FooterLink href="/microsoft-security-copilot-alternative/">Security Copilot alternative</FooterLink>
               <FooterLink href="/is-an-autonomous-soc-safe/">Is an autonomous SOC safe?</FooterLink>
               <FooterLink href="/ai-soc-pricing/">How much does an AI SOC cost?</FooterLink>
               <FooterLink href="/uk-ai-soc/">UK AI SOC &amp; data residency</FooterLink>

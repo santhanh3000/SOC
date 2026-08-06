@@ -51,6 +51,12 @@
   to managed detection and response
 - [AI SOC vs hiring a SOC team](https://www.owlsoc.com/ai-soc-vs-soc-team/):
   build-vs-buy comparison against an in-house 24/7 SOC
+- [AI SOC vs SOAR](https://www.owlsoc.com/ai-soc-vs-soar/):
+  automation runs fixed playbooks; an AI SOC investigates and reasons — how they differ and combine
+- [AI SOC vs XDR](https://www.owlsoc.com/ai-soc-vs-xdr/):
+  XDR raises better alerts; an AI SOC investigates them — complementary, not competing
+- [Microsoft Security Copilot alternative](https://www.owlsoc.com/microsoft-security-copilot-alternative/):
+  Copilot assists an analyst; OwlSOC investigates every alert on its own (Copilot represented neutrally)
 - [Microsoft Sentinel alert triage](https://www.owlsoc.com/microsoft-sentinel/):
   automating Microsoft Sentinel alert investigation
 - [Microsoft Defender investigation](https://www.owlsoc.com/microsoft-defender/):

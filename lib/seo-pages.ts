@@ -6,6 +6,222 @@ import { BRAND } from './site'
 export type SeoPage = ArticleContent & { metaTitle: string; metaDescription: string }
 
 export const SEO_PAGES: Record<string, SeoPage> = {
+  "ai-soc-vs-soar": {
+    "slug": "ai-soc-vs-soar",
+    "eyebrow": "Comparison",
+    "metaTitle": "AI SOC vs SOAR: Automation or Investigation | OwlSOC",
+    "metaDescription": "AI SOC vs SOAR: automation runs fixed playbooks; an AI SOC reads the evidence and reasons about alerts nobody scripted. How they differ, and where each fits.",
+    "h1": "AI SOC vs SOAR: automation versus investigation",
+    "lede": "SOAR automates the steps you can script; an AI SOC does the investigation you cannot. SOAR runs fixed playbooks fast and consistently. An AI SOC reads the actual evidence behind an alert, reasons across sources, and writes up a verdict a human can check — including for alerts nobody wrote a playbook for. Here is how the two differ, and why most teams end up wanting both.",
+    "sections": [
+      {
+        "h2": "What SOAR does",
+        "paragraphs": [
+          "SOAR — security orchestration, automation and response — executes predefined workflows. You build a playbook: when this alert fires, enrich it with these lookups, open a ticket, post to a channel, and if a condition is met, take an action. Run well, it removes repetitive manual steps and enforces a consistent process.",
+          "Its strength is also its limit. A playbook only does what it was scripted to do. It cannot reason about an alert it has not seen, weigh ambiguous evidence, or explain why a signal matters. It follows the branch you wrote, or it stops."
+        ]
+      },
+      {
+        "h2": "What an AI SOC does",
+        "paragraphs": [
+          "An AI SOC investigates. When an alert fires, it pulls the relevant logs, correlates signals across sources, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a plain-language verdict with the evidence behind it — typically in under two minutes, on every alert. It reasons about the specific case in front of it rather than matching a fixed rule.",
+          "The output is a written investigation a human can audit line by line, not a workflow result. Where a playbook produces \"condition met, action taken\", an AI SOC produces \"here is what happened, here is the evidence, here is how sure I am, and here is what I would do\"."
+        ]
+      },
+      {
+        "h2": "The core difference: fixed rules versus reasoning",
+        "paragraphs": [
+          "This is the line that matters. Automation executes predefined steps; an AI SOC investigates and explains. A SOAR playbook is deterministic and blind to anything off its path. An AI SOC reads the evidence and reasons, which is exactly what triage of a novel or ambiguous alert requires."
+        ],
+        "bullets": [
+          "Coverage: SOAR handles the alerts you scripted for; an AI SOC investigates every alert, scripted or not.",
+          "Reasoning: SOAR matches conditions; an AI SOC correlates evidence and explains its verdict.",
+          "Output: SOAR produces a workflow result; an AI SOC produces an auditable, sourced investigation.",
+          "Change cost: SOAR needs a new playbook for each new case; an AI SOC generalises to cases it has not seen."
+        ]
+      },
+      {
+        "h2": "Where SOAR still wins, and how they work together",
+        "paragraphs": [
+          "SOAR is the better tool for deterministic, repeatable orchestration: standardised enrichment, ticket routing, notifications, and well-understood response steps that you genuinely want to run the same way every time. That is real value an AI SOC does not replace.",
+          "The two are complementary. An AI SOC does the investigation and hands a human a sourced verdict and a recommended action; SOAR can carry out the mechanical steps around that decision. A common shape is AI SOC for triage and investigation, SOAR for the orchestrated response once a human approves."
+        ]
+      },
+      {
+        "h2": "How OwlSOC fits",
+        "paragraphs": [
+          "OwlSOC is an AI SOC, not a SOAR platform. It connects read-only to Microsoft Sentinel, Microsoft Defender and AWS Security Hub, investigates every alert, and returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with an evidence-linked timeline. It recommends an action; a human on your team approves it before anything runs, and only on the write scopes you have granted.",
+          "It sits happily alongside a SOAR you already run. OwlSOC does the reasoning-heavy investigation SOAR cannot, and leaves the deterministic orchestration to the tool built for it. It starts with a £495, 30-day refundable pilot."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between an AI SOC and SOAR?",
+        "a": "SOAR executes predefined automation playbooks; an AI SOC investigates alerts by reading the evidence and reasoning across sources. Automation runs fixed steps and cannot handle a case it was not scripted for; an AI SOC investigates every alert, including novel or ambiguous ones, and returns a sourced verdict a human can check."
+      },
+      {
+        "q": "Does an AI SOC replace SOAR?",
+        "a": "No. They do different jobs and work well together. SOAR is best for deterministic orchestration and repeatable response steps; an AI SOC is best for the investigation and triage that automation cannot reason through. Many teams run an AI SOC for triage and keep SOAR for the orchestrated response once a human approves."
+      },
+      {
+        "q": "Can OwlSOC run alongside my existing SOAR?",
+        "a": "Yes. OwlSOC connects read-only to Microsoft Sentinel, Defender and AWS Security Hub and does the investigation, returning a hedged verdict and a recommended action for a human to approve. It does not replace your SOAR; it does the reasoning-heavy triage SOAR cannot, and leaves orchestration to it."
+      },
+      {
+        "q": "Why can't a SOAR playbook just do the investigation?",
+        "a": "Because a playbook executes fixed, predefined steps and cannot reason about an alert it was not scripted for or weigh ambiguous evidence. Investigation of a novel or unclear alert needs reasoning over the actual logs, which is what an AI SOC does and a deterministic playbook cannot."
+      }
+    ],
+    "related": [
+      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
+      { "label": "AI SOC vs XDR", "href": "/ai-soc-vs-xdr/" },
+      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" },
+      { "label": "Is an autonomous SOC safe?", "href": "/is-an-autonomous-soc-safe/" }
+    ]
+  },
+  "ai-soc-vs-xdr": {
+    "slug": "ai-soc-vs-xdr",
+    "eyebrow": "Comparison",
+    "metaTitle": "AI SOC vs XDR: How They Differ | OwlSOC",
+    "metaDescription": "AI SOC vs XDR: XDR detects and correlates across layers to raise better alerts; an AI SOC investigates those alerts to a verdict. Why you often want both.",
+    "h1": "AI SOC vs XDR: detection platform versus investigation layer",
+    "lede": "XDR and an AI SOC solve adjacent problems. XDR detects and correlates threats across endpoint, identity, email and cloud to raise higher-quality alerts. An AI SOC takes the alerts your tools raise — XDR included — and investigates each one to a sourced verdict. One improves the signal; the other works the signal. Here is how they differ and why they fit together.",
+    "sections": [
+      {
+        "h2": "What XDR does",
+        "paragraphs": [
+          "XDR — extended detection and response — is a detection platform. It ingests telemetry across layers such as endpoint, identity, email and cloud, correlates it, and raises alerts and incidents that are richer than any single-layer tool would produce. Microsoft Defender XDR is a common example. The job XDR is built for is producing better detections.",
+          "What XDR does not do is fully investigate each alert the way an analyst would. It surfaces and correlates; a human — or another layer — still has to work out whether a given incident is real, why, and what to do about it."
+        ]
+      },
+      {
+        "h2": "What an AI SOC does",
+        "paragraphs": [
+          "An AI SOC is an investigation layer. It takes the alerts and incidents your detection tools raise and investigates each one: pulling the relevant logs, correlating across sources, resolving entities, mapping MITRE ATT&CK, and returning a hedged verdict with an evidence-linked timeline, typically in under two minutes. It does not replace your detection stack; it works the output of it.",
+          "The distinction is detection versus investigation. XDR decides what to alert on. An AI SOC decides what each alert means, and shows its working so a human can check it."
+        ]
+      },
+      {
+        "h2": "Why they are complementary, not competing",
+        "paragraphs": [
+          "Better detection and better investigation compound. A strong XDR raises higher-quality alerts; an AI SOC then investigates every one of them consistently, at any hour, without the analyst-hours constraint that leaves lower-priority alerts in a queue. You get XDR's signal quality and an investigation on every alert it raises."
+        ],
+        "bullets": [
+          "XDR improves what gets alerted on; an AI SOC investigates what was alerted.",
+          "XDR spans detection layers; an AI SOC spans the investigation of each resulting alert.",
+          "Together: high-quality detections, each fully investigated and explained.",
+          "Neither removes the human decision on containment."
+        ]
+      },
+      {
+        "h2": "How OwlSOC fits",
+        "paragraphs": [
+          "OwlSOC is the investigation layer, and it sits on top of the detection you already run. It connects read-only to Microsoft Sentinel and Microsoft Defender — including Defender signals across Endpoint and Office — and to AWS Security Hub, then investigates the alerts they raise. There is no rip-and-replace of your detection stack and no agents to install.",
+          "For each alert OwlSOC returns a hedged verdict, an evidence-linked timeline where every claim cites its source, and a recommended action a human approves. It starts with a £495, 30-day refundable pilot, so you can see it working on your own alerts before committing."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between an AI SOC and XDR?",
+        "a": "XDR is a detection platform that correlates telemetry across layers to raise better alerts. An AI SOC is an investigation layer that takes those alerts and investigates each one to a sourced verdict. XDR decides what to alert on; an AI SOC decides what each alert means."
+      },
+      {
+        "q": "Does an AI SOC replace XDR?",
+        "a": "No. They are complementary. XDR produces higher-quality detections; an AI SOC investigates every alert those detections raise, consistently and around the clock. OwlSOC sits on top of your existing detection stack, including Microsoft Defender, rather than replacing it."
+      },
+      {
+        "q": "Does OwlSOC work with Microsoft Defender XDR?",
+        "a": "Yes. OwlSOC connects read-only to Microsoft Defender (Endpoint and Office) and Microsoft Sentinel, investigating the alerts those tools raise, and also to AWS Security Hub. It is an investigation layer on top of your detection stack, with no agents to install."
+      },
+      {
+        "q": "If I have XDR, do I still need an AI SOC?",
+        "a": "XDR raises the alerts; someone still has to investigate each one. If your team cannot fully investigate every alert XDR raises, around the clock, an AI SOC fills that gap by investigating each one to a sourced verdict. The two work together rather than one replacing the other."
+      }
+    ],
+    "related": [
+      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
+      { "label": "AI SOC vs SOAR", "href": "/ai-soc-vs-soar/" },
+      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" },
+      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" }
+    ]
+  },
+  "microsoft-security-copilot-alternative": {
+    "slug": "microsoft-security-copilot-alternative",
+    "eyebrow": "Comparison",
+    "metaTitle": "A Microsoft Security Copilot Alternative | OwlSOC",
+    "metaDescription": "A Microsoft Security Copilot alternative: OwlSOC investigates every alert on its own, with published pricing, UK/EU data residency and read-only access.",
+    "h1": "Looking for a Microsoft Security Copilot alternative?",
+    "lede": "Microsoft Security Copilot and OwlSOC both bring AI to security operations, but they are different shapes. Copilot is an assistant an analyst prompts for help across Microsoft's security products. OwlSOC is an AI SOC that investigates every alert on its own and hands you a sourced verdict. If you want investigation that happens without prompting, with published pricing and UK/EU data residency, here is an honest comparison.",
+    "sections": [
+      {
+        "h2": "What Microsoft Security Copilot is",
+        "paragraphs": [
+          "Microsoft Security Copilot is a generative-AI assistant embedded across Microsoft's security products. An analyst prompts it to summarise an incident, draft a query, or get guided next steps, and it draws on Microsoft's security signal to help. It is a capable assistant, tightly integrated with the Microsoft ecosystem, and backed by Microsoft.",
+          "The model is analyst-led: Copilot helps a person work faster. Its value shows up when someone is already sitting with an incident and wants assistance. This is a genuinely useful shape, and for Microsoft-centric teams with analysts to drive it, it can be the right tool."
+        ]
+      },
+      {
+        "h2": "What OwlSOC is",
+        "paragraphs": [
+          "OwlSOC is an AI SOC. Rather than waiting to be prompted, it investigates every alert as it fires — pulling the relevant logs, correlating across sources, mapping MITRE ATT&CK, and returning a hedged verdict with an evidence-linked timeline, typically in under two minutes, 24/7. The first-pass investigation is done by the time a human looks, not driven by one.",
+          "That is the core difference in shape: an assistant helps an analyst investigate; an AI SOC does the first-pass investigation and hands the analyst a sourced verdict and a recommended action to approve."
+        ]
+      },
+      {
+        "h2": "How the two differ",
+        "paragraphs": [
+          "Neither is simply better; they are built around different assumptions. The honest way to choose is to be clear about what each assumes and what you actually need."
+        ],
+        "bullets": [
+          "Interaction: Copilot is prompted by an analyst; OwlSOC investigates every alert without being asked.",
+          "Coverage: Copilot helps with the incident in front of a person; OwlSOC investigates all of them, including the 3am alert nobody is awake for.",
+          "Scope: Copilot is Microsoft-centric; OwlSOC investigates Microsoft Sentinel and Defender and AWS Security Hub.",
+          "Pricing: OwlSOC publishes its prices, from £495 per environment per month; evaluate Copilot on its current Microsoft licensing terms.",
+          "Data: OwlSOC connects read-only by default, offers UK/EU data residency, and does not train models on your data."
+        ]
+      },
+      {
+        "h2": "Where Microsoft Security Copilot may be the better fit",
+        "paragraphs": [
+          "It would be dishonest to pretend OwlSOC is the right answer for everyone. If your team is entirely inside the Microsoft ecosystem, has analysts who want an assistant to work faster within Microsoft's tools, and prefers to consolidate on Microsoft licensing, Security Copilot is a strong, deeply integrated option with Microsoft behind it.",
+          "OwlSOC is the better fit if you want the investigation done for you rather than assisted, want every alert worked without an analyst prompting it, need AWS covered alongside Microsoft, or value published pricing, a read-only default and UK/EU residency. Some teams even run both: Copilot to assist analysts, an AI SOC to clear the first-pass triage before it reaches them."
+        ]
+      },
+      {
+        "h2": "Trying OwlSOC",
+        "paragraphs": [
+          "OwlSOC connects read-only to Microsoft Sentinel, Microsoft Defender (Endpoint and Office) and AWS Security Hub, with no agents to install, and is usually investigating live alerts within about 48 hours of access. Every verdict is hedged and every claim is sourced, so your team keeps full ownership of the decision, and containment stays human-approved.",
+          "It starts with a £495, 30-day fully-refundable pilot on one environment, so you can compare it against your current approach on your own alerts before committing."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How is OwlSOC different from Microsoft Security Copilot?",
+        "a": "Microsoft Security Copilot is an AI assistant an analyst prompts for help across Microsoft's security products. OwlSOC is an AI SOC that investigates every alert on its own and returns a hedged verdict with an evidence-linked timeline. Copilot assists a person investigating; OwlSOC does the first-pass investigation itself and hands over a sourced result."
+      },
+      {
+        "q": "Does OwlSOC only work with Microsoft, like Security Copilot?",
+        "a": "No. OwlSOC connects read-only to Microsoft Sentinel and Microsoft Defender (Endpoint and Office) and to AWS Security Hub, so it investigates alerts across Microsoft and AWS. It sits on top of the tools you already run rather than being tied to a single ecosystem."
+      },
+      {
+        "q": "Is OwlSOC cheaper than Microsoft Security Copilot?",
+        "a": "OwlSOC publishes its pricing — from £495 per monitored environment per month, billed monthly with no minimum term — so you can compare directly. Microsoft Security Copilot should be evaluated on its current Microsoft licensing terms. Which is better value depends on your ecosystem and whether you want investigation done for you or an assistant for your analysts."
+      },
+      {
+        "q": "Can I use OwlSOC and Microsoft Security Copilot together?",
+        "a": "Yes. They are different shapes and can coexist: Copilot assists your analysts within Microsoft's tools, while OwlSOC does the first-pass investigation on every alert before it reaches them. OwlSOC connects read-only and keeps containment human-approved."
+      }
+    ],
+    "related": [
+      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
+      { "label": "Microsoft Sentinel alert triage", "href": "/microsoft-sentinel/" },
+      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" },
+      { "label": "UK AI SOC & data residency", "href": "/uk-ai-soc/" }
+    ]
+  },
   "investigate-aitm-token-theft": {
     "slug": "investigate-aitm-token-theft",
     "eyebrow": "Alert playbook",
@@ -708,6 +924,14 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "label": "Why we gave our AI SOC no write access",
         "href": "/blog/autonomous-soc-human-approval/"
+      },
+      {
+        "label": "AI SOC vs SOAR",
+        "href": "/ai-soc-vs-soar/"
+      },
+      {
+        "label": "AI SOC vs XDR",
+        "href": "/ai-soc-vs-xdr/"
       }
     ]
   },
