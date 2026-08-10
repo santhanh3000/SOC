@@ -2,10 +2,12 @@
 // the visible page content (Google requires FAQPage parity; honesty requires
 // the rest). No ratings, no reviews, no fabricated profiles.
 //
-// NOTE on sameAs: intentionally absent. OwlSOC has no live external profiles
-// yet (LinkedIn / Crunchbase / GitHub). Add them here the day they exist —
-// sameAs is how AI systems disambiguate the entity. Do NOT add placeholder
-// URLs.
+// NOTE on sameAs: holds only VERIFIED-LIVE profiles that link back to
+// owlsoc.com. LinkedIn is wired; add Crunchbase / a GitHub org as they go
+// live. sameAs is how search and AI systems disambiguate the entity — which
+// matters here because "OwlSOC" is one letter from several established
+// security brands. Never add a placeholder or unverified URL: a dead sameAs
+// is worse than an empty one.
 
 import { SITE_URL, CONTACT_EMAIL } from './site'
 import { FAQS } from './faq-data'
@@ -33,6 +35,10 @@ export const ORGANIZATION_JSONLD = {
   // Country + contact only. Deliberately NO legalName / foundingDate / founder:
   // those assert registration/entity facts (and name a person) we are not making
   // pre-launch. addressCountry GB is the same "UK-based" fact stated site-wide.
+  // Matches the founding year published on the LinkedIn profile below. Keeping
+  // these consistent across sources is what lets search engines resolve the
+  // entity. NOT a registration/legal-entity claim: no legalName, no company number.
+  foundingDate: '2026',
   address: {
     '@type': 'PostalAddress',
     addressCountry: 'GB',
@@ -44,6 +50,10 @@ export const ORGANIZATION_JSONLD = {
     areaServed: ['GB', 'EU'],
     availableLanguage: ['en-GB'],
   },
+  // Verified live and pointing back to owlsoc.com. This two-way link is the
+  // signal that separates OwlSOC from similarly-named security brands.
+  // Append Crunchbase / GitHub org here as those profiles go live.
+  sameAs: ['https://www.linkedin.com/company/owlsoc'],
 }
 
 // WebSite node — ties the pages to the Organization and helps search/AI engines
