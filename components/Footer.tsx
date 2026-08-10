@@ -12,7 +12,8 @@ export function Footer() {
           <div className="lg:col-span-2 max-w-md">
             <BrandLockup height={32} className="mb-6" />
             <p className="text-bone-soft text-[14.5px] leading-relaxed text-pretty">
-              OwlSOC is an AI Security Operations Center. It plugs into the security
+              OwlSOC &mdash; owl plus SOC, for Security Operations Centre &mdash; is a UK-based
+              AI Security Operations Center. It plugs into the security
               tools you already run, Microsoft Sentinel, Defender and AWS, triages
               every alert and investigates each one, typically in under
               two minutes. 24/7.
@@ -56,7 +57,7 @@ export function Footer() {
           <nav aria-label="Footer company links">
             <h2 className="h-eyebrow mb-4">Company</h2>
             <ul className="space-y-2.5">
-              <FooterLink href="/#about">About OwlSOC</FooterLink>
+              <FooterLink href="/about/">About OwlSOC</FooterLink>
               <FooterLink href={`mailto:${CONTACT_EMAIL}`}>Contact</FooterLink>
               <FooterLink href="/#contact">Start your pilot</FooterLink>
               <FooterLink href="/privacy/">Privacy policy</FooterLink>

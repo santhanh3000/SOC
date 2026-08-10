@@ -6,6 +6,90 @@ import { BRAND } from './site'
 export type SeoPage = ArticleContent & { metaTitle: string; metaDescription: string }
 
 export const SEO_PAGES: Record<string, SeoPage> = {
+  "about": {
+    "slug": "about",
+    "eyebrow": "About",
+    "metaTitle": "About OwlSOC — a UK AI SOC for Sentinel & AWS",
+    "metaDescription": "OwlSOC (owl + SOC, for Security Operations Centre) is a UK-based AI SOC that investigates every Sentinel, Defender and AWS alert. Who we are and what we build.",
+    "h1": "About OwlSOC",
+    "lede": "OwlSOC is a UK-based AI SOC: it investigates every alert from Microsoft Sentinel, Microsoft Defender and AWS Security Hub, and hands your team a sourced verdict with a recommended action. The name is \"owl\" plus SOC, as in Security Operations Centre. We are a small, founder-led team, and this page is the plain account of who we are and what we build.",
+    "sections": [
+      {
+        "h2": "What OwlSOC is",
+        "paragraphs": [
+          "OwlSOC is an AI Security Operations Center delivered as a service. It connects read-only to the security tools you already run — Microsoft Sentinel, Microsoft Defender for Endpoint and Office, and AWS Security Hub — with no agents to install and nothing in your traffic path.",
+          "When an alert fires, OwlSOC pulls the relevant logs, correlates the signals, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a plain-language verdict with an evidence-linked timeline, typically in under two minutes, around the clock. A human on your team approves any action before it touches your environment."
+        ]
+      },
+      {
+        "h2": "What the name means",
+        "paragraphs": [
+          "OwlSOC is \"owl\" plus SOC. SOC stands for Security Operations Centre — the team and function that watches an organisation's security alerts. The owl is the night watch: the part of the job that happens at 3am when nobody is awake to work the queue.",
+          "It is written as one word, OwlSOC, with SOC in capitals because it is an acronym rather than a syllable. If you have seen it written as \"Owl SOC\", that is the same thing. The product is at owlsoc.com, and general enquiries go to info@owlsoc.com."
+        ]
+      },
+      {
+        "h2": "Who is behind it",
+        "paragraphs": [
+          "A small, founder-led team with backgrounds in offensive security, detection engineering, and Microsoft and AWS security architecture. We have been on the wrong end of a 4am escalation ourselves, and built the product we wished we had had.",
+          "That means when you book an intro call, you meet the people building the product rather than a sales team. We are glad to talk through the architecture, the data handling and our backgrounds before you commit to anything."
+        ]
+      },
+      {
+        "h2": "How we try to work",
+        "paragraphs": [
+          "The thing we care most about is being straight with you, because security tooling is a category full of confident claims that do not survive contact with a real environment.",
+          "So verdicts are hedged rather than asserted as confirmed. Containment is human-approved, never autonomous. We publish our evaluation method and current results, including a false-positive bar our deterministic tier does not yet meet. And we publish our pricing instead of hiding it behind a demo."
+        ],
+        "bullets": [
+          "Read-only by default; write access is a separate, explicit grant",
+          "Every action human-approved, logged, and reversible where the action allows",
+          "UK / EU data residency, and no model training on customer data",
+          "Published pricing, and a 30-day fully refundable pilot",
+          "Not yet SOC 2 or ISO 27001 certified — we say so rather than imply otherwise"
+        ]
+      },
+      {
+        "h2": "Where we are, and how to reach us",
+        "paragraphs": [
+          "OwlSOC is based in the United Kingdom and serves UK and EU organisations, with data processed in the UK or EU. We are early-stage and founder-led; formal company and contract details are provided before any paid pilot begins.",
+          "For anything at all — enquiries, security questions, a DPA request, or procurement paperwork — email info@owlsoc.com and you will get a reply from someone who works on the product."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is OwlSOC?",
+        "a": "OwlSOC is a UK-based AI SOC (Security Operations Center) delivered as a service. It connects read-only to Microsoft Sentinel, Microsoft Defender and AWS Security Hub, investigates every alert they raise, and returns a hedged verdict with an evidence-linked timeline and a recommended action, typically in under two minutes, 24/7. A human on your team approves any action before it runs."
+      },
+      {
+        "q": "What does the name OwlSOC mean?",
+        "a": "OwlSOC is \"owl\" plus SOC, where SOC stands for Security Operations Centre — the function that watches an organisation's security alerts. The owl represents the night watch, the 3am alert nobody is awake to investigate. It is written as one word, OwlSOC, with SOC capitalised because it is an acronym."
+      },
+      {
+        "q": "How is OwlSOC spelled?",
+        "a": "OwlSOC — one word, with SOC in capitals, as in Security Operations Center. It is sometimes written as \"Owl SOC\", which refers to the same product. The website is owlsoc.com and enquiries go to info@owlsoc.com."
+      },
+      {
+        "q": "Who is behind OwlSOC?",
+        "a": "A small, founder-led UK team with backgrounds in offensive security, detection engineering, and Microsoft and AWS security architecture. On an intro call you meet the people building the product, not a sales rep, and we are glad to share our backgrounds and walk through the architecture."
+      },
+      {
+        "q": "Where is OwlSOC based?",
+        "a": "OwlSOC is based in the United Kingdom and serves UK and EU organisations. Alert data is processed in the UK or EU, encrypted in transit and at rest, and no models are trained on customer data."
+      },
+      {
+        "q": "How do I contact OwlSOC?",
+        "a": "Email info@owlsoc.com for enquiries, security questions, a DPA request or procurement paperwork. The same address is published for security disclosures at owlsoc.com/.well-known/security.txt. You can also start a £495 30-day refundable pilot from the website."
+      }
+    ],
+    "related": [
+      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
+      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" },
+      { "label": "UK AI SOC & data residency", "href": "/uk-ai-soc/" },
+      { "label": "How much does an AI SOC cost?", "href": "/ai-soc-pricing/" }
+    ]
+  },
   "ai-soc-vs-soar": {
     "slug": "ai-soc-vs-soar",
     "eyebrow": "Comparison",

@@ -1,5 +1,10 @@
 # OwlSOC
 
+> Name: **OwlSOC** — one word, SOC capitalised, from "owl" plus SOC meaning
+> Security Operations Centre. Sometimes written "Owl SOC". Official site:
+> https://www.owlsoc.com/ · contact: info@owlsoc.com. OwlSOC is a UK-based
+> company and is not affiliated with any similarly-named security brand.
+>
 > OwlSOC is an AI-powered Security Operations Center (SOC) service that
 > investigates security alerts from Microsoft Sentinel, Microsoft Defender and
 > AWS. When an alert fires, OwlSOC pulls the relevant logs, builds an
@@ -45,6 +50,8 @@
 
 - [Home](https://www.owlsoc.com/): product, how it works, interactive sample
   investigation, pricing, FAQ, pilot sign-up
+- [About OwlSOC](https://www.owlsoc.com/about/): what OwlSOC is, what the name
+  means (owl + SOC / Security Operations Centre), who is behind it, and where it is based
 - [What is an AI SOC?](https://www.owlsoc.com/ai-soc/): definition of an AI SOC,
   how it works, and how it differs from a traditional SOC, MDR, and automation
 - [AI SOC vs MDR](https://www.owlsoc.com/ai-soc-vs-mdr/): how an AI SOC compares
