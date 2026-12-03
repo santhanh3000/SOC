@@ -1,0 +1,13 @@
+Priority,Where,URL,Why for OwlSOC,Needs,Status,Submitted on,Live URL,Link checked,Notes
+1,Google Search Console,https://search.google.com/search-console,Google has 0 pages indexed. Verify the domain and submit the sitemap; request indexing for the homepage and key pages.,Your Google account + DNS TXT record,To do,,,,
+2,Bing Webmaster Tools,https://www.bing.com/webmasters,Already verified. Bing shows 0 pages and feeds ChatGPT search and Copilot. Submit the sitemap and run npm run indexnow after deploy.,Your Microsoft account,To do,,,,
+3,Brave Search,https://search.brave.com/submit-url,Already indexed (about 20 pages). Resubmit the homepage so the new title replaces the old one.,Nothing,To do,,,,
+4,LinkedIn company page,https://www.linkedin.com/company/owlsoc,Exists. Post the tour video natively and make sure the founder profile lists OwlSOC as current company.,Your LinkedIn,In progress,,https://www.linkedin.com/company/owlsoc,,
+5,Crunchbase,https://www.crunchbase.com/add-new,Free profile; widely scraped into entity databases that AI assistants use. Add the URL to sameAs in lib/schema.ts once live.,Crunchbase account,To do,,,,
+6,YouTube,https://studio.youtube.com,Upload the product tour with an accurate title and transcript; YouTube is heavily cited by Google AI Overviews.,Google account,To do,,,,
+7,SourceForge (AI SOC category),https://sourceforge.net/software/vendors/,SourceForge and Slashdot both run 'AI SOC' category pages that rank for the category. One vendor listing usually covers both.,Vendor account,To do,,,,
+8,AlternativeTo,https://alternativeto.net/,List OwlSOC as an alternative to Microsoft Security Copilot and the AI SOC platforms buyers compare.,Account,To do,,,,
+9,SaaSHub,https://www.saashub.com/submit,Free listing; alternative-to pages rank for vendor names.,Account,To do,,,,
+10,GitHub organisation,https://github.com/organizations/new,One useful public repo (for example Sentinel KQL hunting queries for the four alert types in the guides) earns links from the Sentinel community. Add to sameAs once live.,GitHub account,To do,,,,
+11,Microsoft commercial marketplace,https://partner.microsoft.com/,Strongest 'works with Sentinel/Defender' signal for buyers and assistants; also a procurement route.,Partner Center account and company details,Later,,,,
+12,G2 and Capterra,https://sell.g2.com/,Worth it once pilot users can leave real reviews (aim for 10). Never buy or swap reviews.,First pilot customers,Later,,,,

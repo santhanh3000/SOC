@@ -36,3 +36,7 @@ next-env.d.ts
 
 # internal parity working notes (reference the private product repo — keep local)
 /docs/parity-reference/
+
+# Local marketing context for the Claude marketing skills. Holds internal notes;
+# keep it out of this public repository.
+/.agents/
