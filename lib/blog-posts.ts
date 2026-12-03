@@ -62,7 +62,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       {
         h2: 'What does OwlSOC do instead?',
         paragraphs: [
-          'OwlSOC connects read-only to Microsoft Sentinel, Microsoft Defender and AWS Security Hub, and investigates each alert automatically. It produces an evidence-linked timeline where every claim carries a source or pivot ID back to the origin log, a MITRE ATT&CK mapping, the resolved entities, and a plain-language verdict, typically in under two minutes.',
+          'OwlSOC connects read-only to Microsoft Sentinel, Microsoft Defender and AWS Security Hub, and investigates each alert automatically. It produces an evidence-linked timeline where every claim carries a source or pivot ID back to the origin log, a MITRE ATT&CK mapping, the resolved entities, and a plain-language verdict, typically in minutes.',
           'The verdict is deliberately hedged: "likely true positive", "likely false positive", or "uncertain — needs review". It recommends containment actions but does not perform them. Execution only happens through a write connector after a human approves, and only if the tenant granted that specific write scope. Reversible actions can be undone; the few that cannot be reversed are flagged and require an explicit extra confirmation before they run.',
           'That is a design choice, not a missing feature. We would rather be the tool that hands a security lead a defensible decision at 3am than the tool that made an undefensible one on their behalf.',
         ],
@@ -170,7 +170,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         h2: 'Option 4: automate the investigation, keep the human decision',
         paragraphs: [
           'The fourth option separates two things that are usually bundled: working out what happened, and deciding what to do about it. The first can run at 3am without you. The second, arguably, should not.',
-          'This is what OwlSOC does. It connects read-only to Sentinel, Defender or AWS Security Hub, and when an alert fires at 3am it investigates immediately: pulls the related logs, correlates across sources, resolves the entities, maps the technique to MITRE ATT&CK, and produces an evidence-linked timeline with a hedged verdict, typically in under two minutes. It emails the result, with digest batching so a storm does not become a hundred emails.',
+          'This is what OwlSOC does. It connects read-only to Sentinel, Defender or AWS Security Hub, and when an alert fires at 3am it investigates immediately: pulls the related logs, correlates across sources, resolves the entities, maps the technique to MITRE ATT&CK, and produces an evidence-linked timeline with a hedged verdict, typically in minutes. It emails the result, with digest batching so a storm does not become a hundred emails.',
           'Be clear about what that does and does not buy you. It does not contain the threat at 3am, and it does not wake anybody up on your behalf. What it does is change the question you face in the morning, or on the phone, from "here are 40 raw alerts" to "here is what happened, here is the evidence, here is what we suggest you approve". If you do choose to get up, you get up to a decision rather than to an investigation.',
         ],
       },
@@ -199,7 +199,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'Does OwlSOC respond to threats overnight?',
-        a: 'OwlSOC investigates overnight but does not respond on your behalf. When an alert fires it runs a full investigation automatically and emails an evidence-linked timeline with a hedged verdict and recommended actions, typically in under two minutes. Any action that would change your environment still requires a human on your team to approve it, and only runs on write scopes you have granted. It tells you whether something is worth getting up for; it does not get up for you.',
+        a: 'OwlSOC investigates overnight but does not respond on your behalf. When an alert fires it runs a full investigation automatically and emails an evidence-linked timeline with a hedged verdict and recommended actions, typically in minutes. Any action that would change your environment still requires a human on your team to approve it, and only runs on write scopes you have granted. It tells you whether something is worth getting up for; it does not get up for you.',
       },
       {
         q: 'Is an AI SOC a replacement for MDR for out-of-hours cover?',
@@ -370,7 +370,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
           'False-positive rate on confirmed false positives: 2 of 10, or 20%, against a bar of 15%. Failed.',
           'Ambiguous cases correctly not escalated: 5 of 5. Passed.',
           'MITRE ATT&CK family recall on true positives: 15 of 15, against a bar of 90%. Passed.',
-          'Time to a deterministic verdict: 43ms median, 56ms at the 95th percentile. The AI investigation is a separate, slower step that adds provider latency and typically completes in under two minutes.',
+          'Time to a deterministic verdict: 43ms median, 56ms at the 95th percentile. The AI investigation is a separate, slower step that adds provider latency and typically completes in minutes.',
           'Degraded-mode parity: 30 of 30, with no drops and nothing auto-closed as benign.',
         ],
       },
@@ -420,7 +420,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'How fast is a verdict?',
-        a: 'The deterministic triage verdict is effectively instant: 43ms median and 56ms at the 95th percentile on the evaluation set. That is the layer that runs on every alert. The AI investigation, which produces the calibrated confidence and the written narrative, is a separate and slower step that adds provider latency and typically completes in under two minutes. The two should not be conflated.',
+        a: 'The deterministic triage verdict is effectively instant: 43ms median and 56ms at the 95th percentile on the evaluation set. That is the layer that runs on every alert. The AI investigation, which produces the calibrated confidence and the written narrative, is a separate and slower step that adds provider latency and typically completes in minutes. The two should not be conflated.',
       },
       {
         q: 'Do these results predict how OwlSOC will perform in my environment?',

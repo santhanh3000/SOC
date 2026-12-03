@@ -18,7 +18,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "What OwlSOC is",
         "paragraphs": [
           "OwlSOC is an AI Security Operations Center delivered as a service. It connects read-only to the security tools you already run — Microsoft Sentinel, Microsoft Defender for Endpoint and Office, and AWS Security Hub — with no agents to install and nothing in your traffic path.",
-          "When an alert fires, OwlSOC pulls the relevant logs, correlates the signals, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a plain-language verdict with an evidence-linked timeline, typically in under two minutes, around the clock. A human on your team approves any action before it touches your environment."
+          "When an alert fires, OwlSOC pulls the relevant logs, correlates the signals, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a plain-language verdict with an evidence-linked timeline, typically in minutes, around the clock. A human on your team approves any action before it touches your environment."
         ]
       },
       {
@@ -60,7 +60,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "faqs": [
       {
         "q": "What is OwlSOC?",
-        "a": "OwlSOC is a UK-based AI SOC (Security Operations Center) delivered as a service. It connects read-only to Microsoft Sentinel, Microsoft Defender and AWS Security Hub, investigates every alert they raise, and returns a hedged verdict with an evidence-linked timeline and a recommended action, typically in under two minutes, 24/7. A human on your team approves any action before it runs."
+        "a": "OwlSOC is a UK-based AI SOC (Security Operations Center) delivered as a service. It connects read-only to Microsoft Sentinel, Microsoft Defender and AWS Security Hub, investigates every alert they raise, and returns a hedged verdict with an evidence-linked timeline and a recommended action, typically in minutes, 24/7. A human on your team approves any action before it runs."
       },
       {
         "q": "What does the name OwlSOC mean?",
@@ -108,7 +108,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What an AI SOC does",
         "paragraphs": [
-          "An AI SOC investigates. When an alert fires, it pulls the relevant logs, correlates signals across sources, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a plain-language verdict with the evidence behind it — typically in under two minutes, on every alert. It reasons about the specific case in front of it rather than matching a fixed rule.",
+          "An AI SOC investigates. When an alert fires, it pulls the relevant logs, correlates signals across sources, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a plain-language verdict with the evidence behind it — typically in minutes, on every alert. It reasons about the specific case in front of it rather than matching a fixed rule.",
           "The output is a written investigation a human can audit line by line, not a workflow result. Where a playbook produces \"condition met, action taken\", an AI SOC produces \"here is what happened, here is the evidence, here is how sure I am, and here is what I would do\"."
         ]
       },
@@ -182,7 +182,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What an AI SOC does",
         "paragraphs": [
-          "An AI SOC is an investigation layer. It takes the alerts and incidents your detection tools raise and investigates each one: pulling the relevant logs, correlating across sources, resolving entities, mapping MITRE ATT&CK, and returning a hedged verdict with an evidence-linked timeline, typically in under two minutes. It does not replace your detection stack; it works the output of it.",
+          "An AI SOC is an investigation layer. It takes the alerts and incidents your detection tools raise and investigates each one: pulling the relevant logs, correlating across sources, resolving entities, mapping MITRE ATT&CK, and returning a hedged verdict with an evidence-linked timeline, typically in minutes. It does not replace your detection stack; it works the output of it.",
           "The distinction is detection versus investigation. XDR decides what to alert on. An AI SOC decides what each alert means, and shows its working so a human can check it."
         ]
       },
@@ -249,7 +249,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What OwlSOC is",
         "paragraphs": [
-          "OwlSOC is an AI SOC. Rather than waiting to be prompted, it investigates every alert as it fires — pulling the relevant logs, correlating across sources, mapping MITRE ATT&CK, and returning a hedged verdict with an evidence-linked timeline, typically in under two minutes, 24/7. The first-pass investigation is done by the time a human looks, not driven by one.",
+          "OwlSOC is an AI SOC. Rather than waiting to be prompted, it investigates every alert as it fires — pulling the relevant logs, correlating across sources, mapping MITRE ATT&CK, and returning a hedged verdict with an evidence-linked timeline, typically in minutes, 24/7. The first-pass investigation is done by the time a human looks, not driven by one.",
           "That is the core difference in shape: an assistant helps an analyst investigate; an AI SOC does the first-pass investigation and hands the analyst a sourced verdict and a recommended action to approve."
         ]
       },
@@ -961,7 +961,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "How OwlSOC does it",
         "paragraphs": [
           "OwlSOC is an AI SOC that sits read-only on top of the tools you already run — Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub — with no agents to install. (AWS GuardDuty and Entra ID are scoped on request, not shipped today.) It works in two tiers. Standard deterministic triage runs on every alert and returns a score. The AI investigation — calibrated confidence, a root-cause narrative, and the hedged true-positive/false-positive verdict — is the deeper step included in the paid tiers.",
-          "Each AI investigation produces an evidence-linked timeline, MITRE ATT&CK mapping, resolved entities, a plain-language verdict, and a recommended action, typically in under two minutes, 24/7. A human on your team approves any containment before it runs; execution is write-grant-gated. You can review every case in the client portal, where each claim pivots back to its source log, and export case reports (incl. PDF) to support your own SOC 2, ISO 27001, or GDPR reporting.",
+          "Each AI investigation produces an evidence-linked timeline, MITRE ATT&CK mapping, resolved entities, a plain-language verdict, and a recommended action, typically in minutes, 24/7. A human on your team approves any containment before it runs; execution is write-grant-gated. You can review every case in the client portal, where each claim pivots back to its source log, and export case reports (incl. PDF) to support your own SOC 2, ISO 27001, or GDPR reporting.",
           "It starts with a £495, 30-day fully refundable pilot, then from £495 a month per monitored environment — monthly, no minimum term, read-only by default, and live within roughly 48 hours of access."
         ]
       }
@@ -989,7 +989,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "How fast is an AI SOC?",
-        "a": "A good AI SOC investigates each alert typically in under two minutes, 24/7, rather than leaving it in a queue for an analyst. Speed is not the only point — coverage is. Because there is no analyst-hours constraint on triage, every alert gets the same full investigation regardless of the time of day or how busy the queue is."
+        "a": "A good AI SOC investigates each alert typically in minutes, 24/7, rather than leaving it in a queue for an analyst. Speed is not the only point — coverage is. Because there is no analyst-hours constraint on triage, every alert gets the same full investigation regardless of the time of day or how busy the queue is."
       }
     ],
     "related": [
@@ -1031,7 +1031,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "What each model is",
         "paragraphs": [
           "MDR (Managed Detection and Response) is a mature, human-led service. A provider runs a SOC for you: analysts, often a managed detection platform, defined SLAs, and a contract. It is broad, proven, and has been the default outsourced-security answer for years.",
-          "An AI SOC is a different shape. OwlSOC connects read-only to the tooling you already run and investigates the alerts it produces. When an alert fires, it pulls the relevant logs, builds an evidence-linked timeline, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in under two minutes, 24/7. It investigates and recommends; a human on your team approves any action before it runs."
+          "An AI SOC is a different shape. OwlSOC connects read-only to the tooling you already run and investigates the alerts it produces. When an alert fires, it pulls the relevant logs, builds an evidence-linked timeline, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in minutes, 24/7. It investigates and recommends; a human on your team approves any action before it runs."
         ]
       },
       {
@@ -1044,12 +1044,12 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Latency and transparency",
         "paragraphs": [
-          "On latency, an AI SOC returns a full investigation typically in under two minutes, at any hour, because it does not wait for an analyst to pick the ticket up. MDR latency varies by tier and SLA, and human review adds judgement that automation cannot fully replace.",
+          "On latency, an AI SOC returns a full investigation typically in minutes, at any hour, because it does not wait for an analyst to pick the ticket up. MDR latency varies by tier and SLA, and human review adds judgement that automation cannot fully replace.",
           "Transparency is where the gap is widest. With MDR you usually receive a summary-level finding from the provider's platform. With OwlSOC you see the reasoning and the source logs: every claim in the timeline cites a source log line or pivot ID, so your team can open any step, check it, and disagree with the verdict. Verdicts stay hedged, likely true positive, likely false positive, or uncertain and needs review, rather than asserting a confirmed threat."
         ],
         "bullets": [
           "Coverage: every alert investigated vs sampled or SLA-queued",
-          "Latency: typically under two minutes, 24/7 vs varies by SLA and analyst availability",
+          "Latency: typically in minutes, 24/7 vs varies by SLA and analyst availability",
           "Transparency: source-linked reasoning you can audit vs summary-level findings"
         ]
       },
@@ -1147,7 +1147,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What an AI SOC does instead",
         "paragraphs": [
-          "An AI SOC does the first-pass triage and investigation work at machine speed, on top of the tooling you already run. OwlSOC connects to Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub, read-only by default, with no agents to install. When an alert fires, standard deterministic triage scores every alert, and the AI investigation step pulls the relevant logs, builds an evidence-linked timeline where every claim cites a source log or pivot ID, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in under two minutes, 24/7.",
+          "An AI SOC does the first-pass triage and investigation work at machine speed, on top of the tooling you already run. OwlSOC connects to Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub, read-only by default, with no agents to install. When an alert fires, standard deterministic triage scores every alert, and the AI investigation step pulls the relevant logs, builds an evidence-linked timeline where every claim cites a source log or pivot ID, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in minutes, 24/7.",
           "Verdicts are hedged on purpose: likely true positive, likely false positive, or uncertain and needs review. The AI investigation, which carries the calibrated confidence and the root-cause narrative, is a separate step included in the paid tiers, not the base output. OwlSOC investigates and recommends; a human on your team approves any action before it runs, and execution is write-grant-gated through a write connector. It is not autonomous."
         ]
       },
@@ -1226,7 +1226,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "metaTitle": "Automate Microsoft Sentinel Alert Triage | OwlSOC",
     "metaDescription": "AI triage and investigation for Microsoft Sentinel incidents. Read-only OAuth, MITRE ATT&CK mapping, evidence-linked verdicts, human-approved containment.",
     "h1": "Automate Microsoft Sentinel alert triage with OwlSOC",
-    "lede": "OwlSOC connects to Microsoft Sentinel read-only over OAuth, then triages and investigates every incident it raises. For each one it pulls the relevant logs, correlates across your sources, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a hedged verdict with a recommended action, typically in under two minutes. A human on your team approves any containment before it runs.",
+    "lede": "OwlSOC connects to Microsoft Sentinel read-only over OAuth, then triages and investigates every incident it raises. For each one it pulls the relevant logs, correlates across your sources, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a hedged verdict with a recommended action, typically in minutes. A human on your team approves any containment before it runs.",
     "sections": [
       {
         "h2": "How OwlSOC connects to Microsoft Sentinel",
@@ -1251,7 +1251,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
           "Pulls and correlates the logs behind the incident, across sources",
           "Resolves affected users, devices, and network entities",
           "Maps observed activity to MITRE ATT&CK techniques",
-          "Hedged verdict plus a recommended action, typically under two minutes",
+          "Hedged verdict plus a recommended action, typically in minutes",
           "Runs 24/7, including the 3am alert nobody is awake for"
         ]
       },
@@ -1291,7 +1291,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Does OwlSOC investigate every Sentinel incident or just a sample?",
-        "a": "Every incident. Standard deterministic triage scores every alert, and the AI investigation, included in the paid tiers, runs a full investigation on each one: pulling the relevant logs, correlating across sources, resolving entities, mapping MITRE ATT&CK, and returning a hedged verdict, typically in under two minutes, 24/7."
+        "a": "Every incident. Standard deterministic triage scores every alert, and the AI investigation, included in the paid tiers, runs a full investigation on each one: pulling the relevant logs, correlating across sources, resolving entities, mapping MITRE ATT&CK, and returning a hedged verdict, typically in minutes, 24/7."
       },
       {
         "q": "Can OwlSOC contain a threat in Sentinel automatically?",
@@ -1335,7 +1335,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "metaTitle": "Automate Microsoft Defender Alert Triage | OwlSOC",
     "metaDescription": "Investigate Microsoft Defender for Endpoint and Office alerts in minutes. OwlSOC connects read-only, builds a sourced timeline, returns a hedged verdict.",
     "h1": "Microsoft Defender alert investigation, automated",
-    "lede": "OwlSOC investigates every Microsoft Defender alert — Endpoint and Office — and returns an evidence-linked timeline, a MITRE ATT&CK mapping and a plain-language verdict, typically in under two minutes, 24/7. It connects read-only, and a human on your team approves any containment before it runs.",
+    "lede": "OwlSOC investigates every Microsoft Defender alert — Endpoint and Office — and returns an evidence-linked timeline, a MITRE ATT&CK mapping and a plain-language verdict, typically in minutes, 24/7. It connects read-only, and a human on your team approves any containment before it runs.",
     "sections": [
       {
         "h2": "The problem with Defender alerts",
@@ -1401,7 +1401,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "How fast does an investigation complete?",
-        "a": "Typically in under two minutes per alert, running 24/7. Every alert is investigated rather than sampled, so a 3am Defender alert is worked through at 3am instead of waiting in a queue until morning."
+        "a": "Typically in minutes per alert, running 24/7. Every alert is investigated rather than sampled, so a 3am Defender alert is worked through at 3am instead of waiting in a queue until morning."
       }
     ],
     "related": [
@@ -1437,7 +1437,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "metaTitle": "AWS Security Hub Alert Triage with AI | OwlSOC",
     "metaDescription": "OwlSOC connects read-only to AWS Security Hub, investigates findings, maps MITRE ATT&CK, and returns a hedged verdict plus a human-approved action.",
     "h1": "AI triage and investigation for AWS Security Hub",
-    "lede": "OwlSOC connects read-only to AWS Security Hub, investigates each finding, and returns a hedged verdict with a recommended action, typically in under two minutes, 24/7. A human on your team approves any containment before it runs.",
+    "lede": "OwlSOC connects read-only to AWS Security Hub, investigates each finding, and returns a hedged verdict with a recommended action, typically in minutes, 24/7. A human on your team approves any containment before it runs.",
     "sections": [
       {
         "h2": "What OwlSOC does with an AWS Security Hub finding",

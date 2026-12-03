@@ -30,12 +30,12 @@ const mono = JetBrains_Mono({
   preload: false,
 })
 
-const TITLE = 'OwlSOC — AI SOC that investigates every alert in under 2 min'
+const TITLE = 'OwlSOC — AI SOC that investigates every alert in minutes'
 const DESCRIPTION =
-  'An AI SOC that investigates every Sentinel, Defender and AWS alert in under two minutes, 24/7. You approve every action. Start a 30-day refundable pilot.'
+  'An AI SOC that investigates every Sentinel, Defender and AWS alert in minutes, 24/7. You approve every action. Start a 30-day refundable pilot.'
 // Punchy social variant — shares on LinkedIn etc. are the channel. Outcome + control + pilot.
 const SOCIAL_DESCRIPTION =
-  'Every alert from your Sentinel, Defender and AWS — investigated in under two minutes, 24/7, with a human approving every action. Start a 30-day refundable pilot.'
+  'Every alert from your Sentinel, Defender and AWS — investigated in minutes, 24/7, with a human approving every action. Start a 30-day refundable pilot.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

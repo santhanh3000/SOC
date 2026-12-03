@@ -9,7 +9,7 @@ export type FAQItem = { q: string; a: string; anchor?: string }
 export const FAQS: FAQItem[] = [
   {
     q: 'What is OwlSOC?',
-    a: 'OwlSOC is an AI-powered Security Operations Center (SOC) service that investigates security alerts from Microsoft Sentinel, Microsoft Defender and AWS. When an alert fires, OwlSOC pulls the relevant logs, builds an evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a plain-language verdict with a recommended action, typically in under two minutes, 24/7. A human on your team approves any action before it runs. It connects read-only with no agents to install, and starts with a £495 30-day refundable pilot. In practice it automates alert triage for Microsoft Sentinel, Defender and AWS: every alert is triaged and fully investigated rather than sampled.',
+    a: 'OwlSOC is an AI-powered Security Operations Center (SOC) service that investigates security alerts from Microsoft Sentinel, Microsoft Defender and AWS. When an alert fires, OwlSOC pulls the relevant logs, builds an evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a plain-language verdict with a recommended action, typically in minutes, 24/7. A human on your team approves any action before it runs. It connects read-only with no agents to install, and starts with a £495 30-day refundable pilot. In practice it automates alert triage for Microsoft Sentinel, Defender and AWS: every alert is triaged and fully investigated rather than sampled.',
   },
   {
     q: 'What is an AI SOC?',

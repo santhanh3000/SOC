@@ -9,7 +9,7 @@
 > investigates security alerts from Microsoft Sentinel, Microsoft Defender and
 > AWS. When an alert fires, OwlSOC pulls the relevant logs, builds an
 > evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a
-> plain-language verdict with a recommended action, typically in under two
+> plain-language verdict with a recommended action, typically in
 > minutes, 24/7. A human on the customer's team approves any action before it
 > runs. In practice it automates alert triage for Microsoft Sentinel, Defender
 > and AWS: every alert is triaged and fully investigated rather than sampled.
@@ -21,7 +21,7 @@
   on request. Read-only by default; no agents to install; nothing in the traffic
   path.
 - Speed: every alert is triaged automatically, and AI investigation typically
-  completes in under two minutes, around the clock.
+  completes in minutes, around the clock.
 - Human-in-the-loop: OwlSOC investigates and recommends; a human approves every
   action, and execution is gated by the write scopes the customer grants. All
   actions are logged; reversible actions can be undone, and the few that cannot

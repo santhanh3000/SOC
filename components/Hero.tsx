@@ -60,7 +60,7 @@ export function Hero() {
             Every alert,{' '}
             <span className="text-amber-iris italic font-display">investigated.</span>
             <br />
-            <span className="text-bone-soft">Typically in under two minutes.</span>
+            <span className="text-bone-soft">Typically in minutes.</span>
           </h1>
 
           {/* Sub */}

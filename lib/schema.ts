@@ -80,7 +80,7 @@ export const SERVICE_JSONLD = {
   url: `${SITE_URL}/`,
   provider: { '@id': ORG_ID },
   description:
-    'OwlSOC investigates security alerts from Microsoft Sentinel, Microsoft Defender and AWS: it builds an evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a plain-language verdict with a recommended action, typically in under two minutes, 24/7. A human approves every action before it runs. Connects read-only; no agents to install. Starts with a £495 30-day refundable pilot.',
+    'OwlSOC investigates security alerts from Microsoft Sentinel, Microsoft Defender and AWS: it builds an evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a plain-language verdict with a recommended action, typically in minutes, 24/7. A human approves every action before it runs. Connects read-only; no agents to install. Starts with a £495 30-day refundable pilot.',
   audience: {
     '@type': 'BusinessAudience',
     audienceType:

@@ -238,7 +238,7 @@ Ranked by how badly they end.
 > OwlSOC is an AI SOC for small teams already on Sentinel, Defender or AWS Security Hub. It
 > connects read-only, no agents. On each alert it produces an evidence-linked timeline where
 > every claim carries a pivot ID back to the origin log, a MITRE mapping, and a plain-language
-> verdict — typically in under two minutes. The verdict is hedged on purpose: "likely true
+> verdict — typically in minutes. The verdict is hedged on purpose: "likely true
 > positive", "likely false positive", or "uncertain — needs review". It does not contain
 > anything by itself. It recommends; you approve; it only ever executes on write scopes you
 > explicitly granted. £495/month per environment, starting with a £495 30-day fully refundable

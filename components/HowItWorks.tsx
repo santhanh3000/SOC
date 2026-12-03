@@ -18,7 +18,7 @@ const STEPS = [
     title: 'Investigate',
     headline: 'Every alert. Automatically.',
     body:
-      'The moment an alert fires, OwlSOC triages it automatically and, on every alert, runs the AI investigation a human analyst would: pulls the relevant logs, correlates the signals, resolves the entities. Typically under two minutes, around the clock.',
+      'The moment an alert fires, OwlSOC triages it automatically and, on every alert, runs the AI investigation a human analyst would: pulls the relevant logs, correlates the signals, resolves the entities. Typically in minutes, around the clock.',
     detail: ['Triggered on every alert', 'Cross-source correlation', 'Baseline-deviation signals'],
     icon: EyeIcon,
   },

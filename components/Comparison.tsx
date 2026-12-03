@@ -19,7 +19,7 @@ const ROWS: Row[] = [
   },
   {
     dim: 'Alert coverage',
-    cells: ['Not every alert is investigated; depth and consistency vary by shift', 'Alerts triaged in seconds, or never', 'Covered, but triage SLAs often 30–60 min', 'Every alert triaged automatically; AI investigation on each, typically under 2 min'],
+    cells: ['Not every alert is investigated; depth and consistency vary by shift', 'Alerts triaged in seconds, or never', 'Covered, but triage SLAs often 30–60 min', 'Every alert triaged automatically; AI investigation on each, typically in minutes'],
   },
   {
     dim: 'Works with your existing stack',
@@ -141,7 +141,7 @@ export function Comparison() {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <Stat n="< 2 min" label="Typical investigation latency" />
+            <Stat n="Minutes" label="Typical investigation latency" />
             <Stat n="48 h" label="From access granted to live" />
             <Stat n="£495" label="Pilot, fully refundable" />
             <Stat n="Every alert" label="Triaged, not sampled" />

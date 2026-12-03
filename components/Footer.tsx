@@ -15,8 +15,8 @@ export function Footer() {
               OwlSOC &mdash; owl plus SOC, for Security Operations Centre &mdash; is a UK-based
               AI Security Operations Center. It plugs into the security
               tools you already run, Microsoft Sentinel, Defender and AWS, triages
-              every alert and investigates each one, typically in under
-              two minutes. 24/7.
+              every alert and investigates each one, typically in
+              minutes. 24/7.
             </p>
             <p className="mt-6 font-mono text-[11px] uppercase tracking-widest-sm text-bone-faint">
               Watching, while you sleep.
