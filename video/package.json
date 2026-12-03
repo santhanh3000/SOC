@@ -1,0 +1,32 @@
+{
+  "name": "owlsoc-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OwlSOC — branded product demo video (Remotion). Honest depiction of the real app flow on synthetic data.",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render Demo out/owlsoc-demo.mp4 --codec=h264 --jpeg-quality=90",
+    "render:clean": "remotion render DemoClean out/owlsoc-demo-clean.mp4 --codec=h264 --jpeg-quality=90",
+    "poster": "remotion still Demo out/owlsoc-poster.png --frame=560",
+    "render:linkedin": "remotion render LinkedInPromo out/owlsoc-linkedin-promo.mp4 --codec=h264 --jpeg-quality=90",
+    "render:tour":"remotion render Tour out/owlsoc-tour.mp4 --codec=h264 --jpeg-quality=90",
+    "render:tour:clean": "remotion render TourClean out/owlsoc-tour-clean.mp4 --codec=h264 --jpeg-quality=90",
+    "poster:tour": "remotion still TourClean out/owlsoc-tour-poster.png --frame=500",
+    "frames:tour": "node ../portal/scripts/capture-tour-frames.mjs",
+    "still": "remotion still",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "@remotion/transitions": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.4.0"
+  }
+}
