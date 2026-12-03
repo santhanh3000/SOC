@@ -105,7 +105,8 @@ export function Pricing() {
               <div className="mt-1 text-[13.5px] text-bone-soft max-w-[70ch] text-pretty">
                 A one-off £495 for 30 days on one environment — it runs on Standalone, not a
                 second monthly charge. Every alert investigated, a full report at week 4.
-                If it doesn&apos;t earn its keep, ask for a refund. No questions, no clauses.
+                If it doesn&apos;t earn its keep, ask for a refund and you&apos;ll get it, no
+                questions asked.
               </div>
               <div className="mt-2 font-mono text-[10.5px] uppercase tracking-widest-sm text-teal-bright">
                 Pilots kick off on Mondays · book by Thursday to start next week

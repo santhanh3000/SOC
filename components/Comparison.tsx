@@ -138,9 +138,10 @@ export function Comparison() {
               OwlSOC. <span className="italic text-amber-iris">On top of</span> the stack you already pay for.
             </h3>
             <p className="mt-5 text-bone-soft text-[15.5px] leading-relaxed max-w-[60ch] text-pretty">
-              No migration. No headcount. No multi-year contract. A 30-day refundable
-              pilot, with first investigations running on your alerts within 48 hours
-              of access at kickoff. If it doesn&apos;t earn its keep, you get your money back.
+              Keep your current stack and your current team, and pay month to month. Start
+              with a 30-day refundable pilot, with first investigations running on your
+              alerts within 48 hours of access at kickoff. If it doesn&apos;t earn its keep,
+              you get your money back.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="#contact" variant="primary" size="lg" arrow>

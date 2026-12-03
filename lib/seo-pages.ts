@@ -456,7 +456,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "Why impossible travel is so noisy",
         "paragraphs": [
           "The alert is a good idea with a high false-positive rate. A VPN or corporate proxy can place a user in another country; a phone switching from Wi-Fi to a mobile network can look like a second location; cloud services sign in on the user's behalf from data-centre IPs. Each of these trips the rule without any compromise.",
-          "The cost of that noise is real: teams start ignoring impossible-travel alerts, and the one that actually matters — a token replayed from an attacker's location — gets lost among the benign ones. The fix is not a better threshold; it is investigating each alert in context."
+          "The cost of that noise is real: teams start ignoring impossible-travel alerts, and the one that actually matters — a token replayed from an attacker's location — gets lost among the benign ones. The fix is to investigate each alert in context, because a new threshold only moves where the noise starts."
         ]
       },
       {
@@ -624,7 +624,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What this does and does not tell you",
         "paragraphs": [
-          "A fixed test set proves the reasoning works on known scenarios. It does not prove anything about your environment, your alerts, or your baseline — no benchmark can. That is not a hedge to duck the question; it is the reason the pilot exists.",
+          "A fixed test set proves the reasoning works on known scenarios. It does not prove anything about your environment, your alerts, or your baseline — no benchmark can. That is why the pilot exists, so you can test the reasoning on your own alerts.",
           "The £495, 30-day, fully-refundable pilot is the real test: OwlSOC runs on your own alerts for a month, and if it does not earn its keep, you ask for the money back. The evaluation set is how we hold ourselves to a standard between releases; the pilot is how you hold us to one on your data."
         ]
       }
@@ -684,7 +684,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "The safety case for a human in the loop",
         "paragraphs": [
-          "Keeping a person on the approval step is not nostalgia for manual work. It is three concrete safeguards. Reversibility: a human can weigh whether an action can be undone before it runs. Least privilege: the tool can only do what you have explicitly granted, so an over-confident verdict cannot reach beyond its scope. Accountability: every recommended and approved action is logged, so there is an audit trail rather than a black-box decision.",
+          "Keeping a person on the approval step provides three concrete safeguards. Reversibility: a human can weigh whether an action can be undone before it runs. Least privilege: the tool can only do what you have explicitly granted, so an over-confident verdict cannot reach beyond its scope. Accountability: every recommended and approved action is logged, so there is an audit trail rather than a black-box decision.",
           "Done well, the human step does not cost you much time. The investigation is already finished and written up; the person is approving a recommended action with the evidence in front of them, not redoing the work. The slow part of security is the investigation, and that is the part the AI removes."
         ]
       },
@@ -712,7 +712,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "The honest limits",
         "paragraphs": [
-          "A human-in-the-loop design does not make the investigation infallible. OwlSOC will get cases wrong, the same way an analyst will, which is why the verdict stays hedged and ambiguous cases are surfaced as needs review rather than miscalled. The safeguard is not that it is always right; it is that a person decides before anything changes, and can trace every claim back to the source log.",
+          "A human-in-the-loop design does not make the investigation infallible. OwlSOC will get cases wrong, the same way an analyst will, which is why the verdict stays hedged and ambiguous cases are surfaced as needs review rather than miscalled. The safeguard is that a person decides before anything changes, and can trace every claim back to the source log.",
           "It also depends on that person acting. Keeping a human in the loop means the loop has to close — someone reviews the recommendation and approves or rejects it. OwlSOC shortens the path from alert to an informed decision; it does not, by design, make the containment decision for you."
         ]
       }
@@ -918,7 +918,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "AI SOC, defined",
         "paragraphs": [
           "An AI SOC (AI security operations centre) is an AI-driven layer over your existing security tools that does the first-pass work of a security operations centre: it triages alerts, correlates the surrounding logs, builds a timeline, and writes up what it found. A traditional SOC does this with analysts on shift. An AI SOC does it on every alert, in minutes, around the clock.",
-          "The point is not to remove people. It is to change what the queue looks like by the time a person reads it. Instead of a raw alert with no context, an analyst gets a sourced investigation and a recommended next step, and decides from there."
+          "The aim is to change what the queue looks like by the time a person reads it. Instead of a raw alert with no context, an analyst gets a sourced investigation and a recommended next step, and decides from there."
         ]
       },
       {
@@ -1161,7 +1161,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Build vs buy, side by side",
         "paragraphs": [
-          "The honest comparison is not feature-for-feature, it is what you are committing to and how fast you get coverage. A team gives you deep human judgement and the ability to handle anything, at a high fixed cost and a long lead time. An AI SOC gives you consistent 24/7 triage and investigation across every alert, live in days, billed monthly with no minimum term."
+          "The honest comparison is what you are committing to and how fast you get coverage. A team gives you deep human judgement and the ability to handle anything, at a high fixed cost and a long lead time. An AI SOC gives you consistent 24/7 triage and investigation across every alert, live in days, billed monthly with no minimum term."
         ],
         "bullets": [
           "Cost: £500k+/year for a team vs from £495/month per monitored environment",

@@ -34,7 +34,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         h2: 'What does "autonomous SOC" actually mean in a product demo?',
         paragraphs: [
           'In most demos, "autonomous" means the tool reaches a verdict on an alert without a human, and then takes an action, such as isolating a device, disabling an account or closing the case. The demo works because the scenario is chosen. The alert is unambiguous, the telemetry is complete, and the right answer is known in advance.',
-          'The interesting question is not what the tool does when it is right. It is what happens when it is wrong, on an alert nobody rehearsed, at 3am, with a gap in the logs. That case is where the cost of autonomy actually lands, and it is the case a demo never shows you.',
+          'The interesting question is what happens when the tool is wrong, on an alert nobody rehearsed, at 3am, with a gap in the logs. That case is where the cost of autonomy actually lands, and it is the case a demo never shows you.',
           'This matters because the category is crowded and the language has drifted. "Autonomous", "agentic" and "AI analyst" are used to describe everything from a genuinely capable investigation engine to a scripted playbook with a language model bolted to the summary field. The word tells you almost nothing about the design underneath.',
         ],
       },
@@ -56,7 +56,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
           'Safe to automate: reading logs, correlating events across sources, resolving entities, mapping to MITRE ATT&CK, drafting a timeline, proposing a verdict. Nothing changes; a human can check the work.',
           'Reasonable to automate with a granted scope and an audit trail: reversible containment such as revoking a session or blocking an indicator, where undo is one click and the record shows who approved it.',
           'Not safe to automate: anything irreversible or high blast radius, such as disabling a privileged account, isolating a critical host, or deleting data. The cost of being wrong is an outage, and the tool cannot judge your business context.',
-          'Never safe to automate: closing a case as benign with no human ever seeing it. That is not efficiency, it is a silent unreviewed decision, and it is exactly the failure an auditor will find later.',
+          'Never safe to automate: closing a case as benign with no human ever seeing it. That is a silent, unreviewed decision, and it is exactly the failure an auditor will find later.',
         ],
       },
       {
@@ -85,7 +85,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         h2: 'Is restraint just a slower product?',
         paragraphs: [
           'It is slower in exactly one place: the moment a human reads the recommendation and clicks approve. Everything before that, which is the part that actually consumes analyst hours, is already automatic.',
-          'Alert triage is not slow because approving an action is slow. It is slow because someone has to pull the logs, work out what happened, decide whether it matters, and write it down. That is the work worth automating, and it is the work that is safe to automate, because a person still reads the answer before anything changes.',
+          'Alert triage is slow because someone has to pull the logs, work out what happened, decide whether it matters, and write it down. Approving the action at the end is the quick part. That is the work worth automating, and it is the work that is safe to automate, because a person still reads the answer before anything changes.',
           'The industry is currently selling the opposite trade: automate the decision, keep the human for the reading. We think that has it backwards, and we would rather say so plainly than ship an autonomy toggle we would not switch on in our own estate.',
         ],
       },
@@ -153,8 +153,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       {
         h2: 'Option 2: put your own people on call',
         paragraphs: [
-          'You can rota your existing team. It works, briefly. The cost is not the on-call allowance, it is attrition. A rota of two or three people, woken by a queue that is mostly false positives, degrades quickly, and the good ones leave first.',
-          'If you do this, the single highest-leverage change is not the rota, it is the paging threshold. Most teams page on severity, which is a property of the detection rule rather than of the situation. Paging on a high-severity alert that turns out to be a scheduled backup is how you train a team to ignore the pager.',
+          'You can rota your existing team. It works, briefly. The cost that matters is attrition. A rota of two or three people, woken by a queue that is mostly false positives, degrades quickly, and the good ones leave first.',
+          'If you do this, the most useful single change is the paging threshold. Most teams page on severity, which is a property of the detection rule rather than of the situation. Paging on a high-severity alert that turns out to be a scheduled backup is how you train a team to ignore the pager.',
           'Genuine 24/7 in-house cover, with no single point of failure, needs roughly five analysts plus a lead. That is a headcount conversation, not a rota conversation, and for most small and mid-sized teams it is not affordable.',
         ],
       },
@@ -244,7 +244,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         h2: 'Why does every alert need a disposition?',
         paragraphs: [
           'Not every alert becomes an incident. But every alert needs an outcome that someone recorded, because an alert with no recorded outcome is indistinguishable from an alert nobody looked at.',
-          'This is where the sample bites. If the auditor picks an alert from a Tuesday in March and your answer is "that one was a false positive", the follow-up is immediate: show me. If there is no record, the finding is not that you were wrong, it is that the control is not operating.',
+          'This is where the sample bites. If the auditor picks an alert from a Tuesday in March and your answer is "that one was a false positive", the follow-up is immediate: show me. If there is no record, the finding is that the control is not operating, whether or not the call was right.',
           'The trap is the closed-as-benign pile. It is by far the largest category, it is the one nobody documents, and it is the one an auditor is most likely to sample, precisely because it is the largest. A high-severity alert that turned into a real incident usually has a paper trail. The 400 alerts you dismissed do not.',
         ],
       },
@@ -379,7 +379,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         paragraphs: [
           'The two cases it gets wrong are named in the results, because "we have some false positives" is not a useful disclosure. They are a domain admin performing an approved bulk user-provisioning operation, and an admin signing in normally from a country already in their baseline.',
           'In both, the same rule fires: a privileged identity is involved, which raises the blast radius and escalates the priority. The rule is correct in general. Privileged identities genuinely do warrant more scrutiny. It is wrong in these two specific cases because it has no way to know that this particular bulk operation was scheduled and approved, or that this particular admin logs in from that country every week.',
-          'That is the honest limitation of deterministic rules without organisational context, and it is not fixable by writing a cleverer rule. It is fixable by context: an investigation tier that can weigh the surrounding evidence, and a feedback loop where confirming a pattern as benign once changes how it is triaged next time. That is exactly why those layers exist in the product, and it is why we would rather show you the gap than hide it.',
+          'That is the honest limitation of deterministic rules without organisational context, and a cleverer rule will not fix it. Context does, which is why the product has two more layers: an investigation tier that can weigh the surrounding evidence, and a feedback loop where confirming a pattern as benign once changes how it is triaged next time. It is also why we would rather show you the gap than hide it.',
         ],
       },
       {

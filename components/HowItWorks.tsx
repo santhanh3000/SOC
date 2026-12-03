@@ -9,7 +9,7 @@ const STEPS = [
     title: 'Connect',
     headline: 'Read-only, in minutes.',
     body:
-      'OAuth into Microsoft Sentinel, Defender, or your AWS security stack. No agents to push. No endpoints to install. Nothing in your traffic path.',
+      'OAuth into Microsoft Sentinel, Defender, or your AWS security stack. OwlSOC reads through the tools’ own APIs, so there are no agents to deploy and nothing sits in your traffic path.',
     detail: ['Sentinel · Defender · AWS', 'Read-only by default', '~30 min onboarding'],
     icon: PlugIcon,
   },
