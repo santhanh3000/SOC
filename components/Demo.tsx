@@ -139,6 +139,18 @@ export function Demo() {
               </div>
             </div>
           </div>
+
+          <nav aria-label="Alert investigation guides" className="mt-4 panel p-4">
+            <div className="font-mono text-[11px] uppercase tracking-widest-sm text-bone-muted mb-3">
+              How these alerts are investigated
+            </div>
+            <ul className="space-y-2 text-[13px] leading-snug">
+              <li><a href="/impossible-travel-alert/" className="text-bone-soft hover:text-amber-iris link-underline">Impossible-travel sign-in alerts</a></li>
+              <li><a href="/encoded-powershell-alert/" className="text-bone-soft hover:text-amber-iris link-underline">Encoded PowerShell execution alerts</a></li>
+              <li><a href="/oauth-consent-grant-abuse/" className="text-bone-soft hover:text-amber-iris link-underline">Malicious OAuth consent grants</a></li>
+              <li><a href="/investigate-aitm-token-theft/" className="text-bone-soft hover:text-amber-iris link-underline">AiTM token theft</a></li>
+            </ul>
+          </nav>
         </div>
 
         {/* Investigation viewer */}

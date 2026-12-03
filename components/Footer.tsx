@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="relative border-t border-ink-border">
       <div className="container-x py-14">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-10 lg:gap-12">
           <div className="lg:col-span-2 max-w-md">
             <BrandLockup height={32} className="mb-6" />
             <p className="text-bone-soft text-[14.5px] leading-relaxed text-pretty">
@@ -48,9 +48,19 @@ export function Footer() {
               <FooterLink href="/ai-soc-pricing/">How much does an AI SOC cost?</FooterLink>
               <FooterLink href="/uk-ai-soc/">UK AI SOC &amp; data residency</FooterLink>
               <FooterLink href="/evaluation/">How we evaluate OwlSOC</FooterLink>
-              <FooterLink href="/microsoft-sentinel/">Microsoft Sentinel</FooterLink>
-              <FooterLink href="/microsoft-defender/">Microsoft Defender</FooterLink>
-              <FooterLink href="/aws-security-hub/">AWS Security Hub</FooterLink>
+            </ul>
+          </nav>
+
+          <nav aria-label="Footer guide links">
+            <h2 className="h-eyebrow mb-4">Guides</h2>
+            <ul className="space-y-2.5">
+              <FooterLink href="/microsoft-sentinel/">Microsoft Sentinel alert triage</FooterLink>
+              <FooterLink href="/microsoft-defender/">Microsoft Defender investigation</FooterLink>
+              <FooterLink href="/aws-security-hub/">AWS Security Hub triage</FooterLink>
+              <FooterLink href="/impossible-travel-alert/">Impossible-travel alerts</FooterLink>
+              <FooterLink href="/encoded-powershell-alert/">Encoded PowerShell alerts</FooterLink>
+              <FooterLink href="/oauth-consent-grant-abuse/">OAuth consent grant abuse</FooterLink>
+              <FooterLink href="/investigate-aitm-token-theft/">AiTM token theft</FooterLink>
             </ul>
           </nav>
 

@@ -10,7 +10,9 @@ export const dynamic = 'force-static'
 // constant, NOT new Date(): a build-time "now" shifts every deploy even when
 // nothing changed, which trains crawlers to ignore the field. Bump it only when
 // the homepage / SEO pages / legal copy actually change.
-const CONTENT_UPDATED = '2026-07-31'
+const CONTENT_UPDATED = '2026-12-03'
+// Legal copy has its own date: it did not change when the marketing copy did.
+const LEGAL_UPDATED = '2026-07-31'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const content: MetadataRoute.Sitemap = SEO_SLUGS.map((slug) => ({
@@ -30,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...content,
     { url: `${SITE_URL}/blog/`, lastModified: CONTENT_UPDATED, changeFrequency: 'weekly', priority: 0.7 },
     ...blog,
-    { url: `${SITE_URL}/privacy/`, lastModified: CONTENT_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${SITE_URL}/terms/`, lastModified: CONTENT_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE_URL}/privacy/`, lastModified: LEGAL_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE_URL}/terms/`, lastModified: LEGAL_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
   ]
 }
