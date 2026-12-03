@@ -78,6 +78,8 @@ export function ArticlePage({
         description: lede,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         inLanguage: 'en-GB',
+        // Evergreen pages carry only the date of their last real content change.
+        ...(dateModified ? { dateModified } : {}),
       }
 
   const dateLabel = (iso: string) =>
@@ -127,6 +129,11 @@ export function ArticlePage({
               {dateModified && dateModified !== datePublished && (
                 <> · Updated <time dateTime={dateModified}>{dateLabel(dateModified)}</time></>
               )}
+            </p>
+          )}
+          {!datePublished && dateModified && (
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-widest-sm text-bone-faint">
+              Updated <time dateTime={dateModified}>{dateLabel(dateModified)}</time>
             </p>
           )}
           <p className="mt-6 text-bone-soft text-[18px] sm:text-[20px] leading-relaxed text-pretty max-w-[64ch]">

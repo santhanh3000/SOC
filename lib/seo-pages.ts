@@ -8,6 +8,7 @@ export type SeoPage = ArticleContent & { metaTitle: string; metaDescription: str
 export const SEO_PAGES: Record<string, SeoPage> = {
   "about": {
     "slug": "about",
+    "dateModified": "2026-12-03",
     "eyebrow": "About",
     "metaTitle": "About OwlSOC — a UK AI SOC for Sentinel & AWS",
     "metaDescription": "OwlSOC (owl + SOC, for Security Operations Centre) is a UK-based AI SOC that investigates every Sentinel, Defender and AWS alert. Who we are and what we build.",
@@ -92,6 +93,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   },
   "ai-soc-vs-soar": {
     "slug": "ai-soc-vs-soar",
+    "dateModified": "2026-12-03",
     "eyebrow": "Comparison",
     "metaTitle": "AI SOC vs SOAR: Automation or Investigation | OwlSOC",
     "metaDescription": "AI SOC vs SOAR: automation runs fixed playbooks; an AI SOC reads the evidence and reasons about alerts nobody scripted. How they differ, and where each fits.",
@@ -166,6 +168,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   },
   "ai-soc-vs-xdr": {
     "slug": "ai-soc-vs-xdr",
+    "dateModified": "2026-12-03",
     "eyebrow": "Comparison",
     "metaTitle": "AI SOC vs XDR: How They Differ | OwlSOC",
     "metaDescription": "AI SOC vs XDR: XDR detects and correlates across layers to raise better alerts; an AI SOC investigates those alerts to a verdict. Why you often want both.",
@@ -233,6 +236,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   },
   "microsoft-security-copilot-alternative": {
     "slug": "microsoft-security-copilot-alternative",
+    "dateModified": "2026-12-03",
     "eyebrow": "Comparison",
     "metaTitle": "A Microsoft Security Copilot Alternative | OwlSOC",
     "metaDescription": "A Microsoft Security Copilot alternative: OwlSOC investigates every alert on its own, with published pricing, UK/EU data residency and read-only access.",
@@ -903,6 +907,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   },
   "ai-soc": {
     "slug": "ai-soc",
+    "dateModified": "2026-12-03",
     "eyebrow": "AI SOC",
     "metaTitle": "What Is an AI SOC? Definition & How It Works | OwlSOC",
     "metaDescription": "An AI SOC triages and investigates every alert at machine speed; a human approves any action. What it is, how it differs from a traditional SOC, and its limits.",
@@ -1021,6 +1026,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   },
   "ai-soc-vs-mdr": {
     "slug": "ai-soc-vs-mdr",
+    "dateModified": "2026-12-03",
     "eyebrow": "Comparison",
     "metaTitle": "AI SOC vs MDR: A Fair Comparison | OwlSOC",
     "metaDescription": "AI SOC vs MDR: coverage, latency, transparency, where it runs, who approves actions, and cost. An honest MDR alternative for Sentinel, Defender and AWS.",
@@ -1124,6 +1130,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   },
   "ai-soc-vs-soc-team": {
     "slug": "ai-soc-vs-soc-team",
+    "dateModified": "2026-12-03",
     "eyebrow": "Comparison",
     "metaTitle": "AI SOC vs Hiring a SOC Team | OwlSOC",
     "metaDescription": "AI SOC vs building an in-house 24/7 SOC team: compare cost, time to live, and coverage. £500k+/year vs from £495/month, live in days.",
@@ -1222,6 +1229,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   },
   "microsoft-sentinel": {
     "slug": "microsoft-sentinel",
+    "dateModified": "2026-12-03",
     "eyebrow": "Use case",
     "metaTitle": "Automate Microsoft Sentinel Alert Triage | OwlSOC",
     "metaDescription": "AI triage and investigation for Microsoft Sentinel incidents. Read-only OAuth, MITRE ATT&CK mapping, evidence-linked verdicts, human-approved containment.",
@@ -1331,6 +1339,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   },
   "microsoft-defender": {
     "slug": "microsoft-defender",
+    "dateModified": "2026-12-03",
     "eyebrow": "Use case",
     "metaTitle": "Automate Microsoft Defender Alert Triage | OwlSOC",
     "metaDescription": "Investigate Microsoft Defender for Endpoint and Office alerts in minutes. OwlSOC connects read-only, builds a sourced timeline, returns a hedged verdict.",
@@ -1433,6 +1442,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   },
   "aws-security-hub": {
     "slug": "aws-security-hub",
+    "dateModified": "2026-12-03",
     "eyebrow": "Use case",
     "metaTitle": "AWS Security Hub Alert Triage with AI | OwlSOC",
     "metaDescription": "OwlSOC connects read-only to AWS Security Hub, investigates findings, maps MITRE ATT&CK, and returns a hedged verdict plus a human-approved action.",
