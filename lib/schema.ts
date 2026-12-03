@@ -27,6 +27,16 @@ export const ORGANIZATION_JSONLD = {
   alternateName: 'Owl SOC',
   disambiguatingDescription:
     'OwlSOC — from "owl" and SOC, meaning Security Operations Center (Centre) — is a UK-based AI SOC service for Microsoft Sentinel, Microsoft Defender and AWS Security Hub. Spelled OwlSOC, with SOC as in Security Operations Center.',
+  // Topics the entity is known for. Ties the brand to the category queries it should win
+  // ("AI SOC for Sentinel") rather than leaving the name to be read in isolation.
+  knowsAbout: [
+    'Microsoft Sentinel',
+    'Microsoft Defender for Endpoint',
+    'AWS Security Hub',
+    'AI SOC',
+    'Security Operations Center',
+    'MITRE ATT&CK',
+  ],
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/icon-512.png`,
   email: CONTACT_EMAIL,

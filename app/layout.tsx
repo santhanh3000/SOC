@@ -30,7 +30,7 @@ const mono = JetBrains_Mono({
   preload: false,
 })
 
-const TITLE = 'OwlSOC — AI SOC that investigates every alert in minutes'
+const TITLE = 'OwlSOC — AI SOC for Microsoft Sentinel, Defender & AWS'
 const DESCRIPTION =
   'An AI SOC that investigates every Sentinel, Defender and AWS alert in minutes, 24/7. You approve every action. Start a 30-day refundable pilot.'
 // Punchy social variant — shares on LinkedIn etc. are the channel. Outcome + control + pilot.
