@@ -199,6 +199,12 @@ export function Pricing() {
         {' '}
         and we&apos;ll scope the pilot in a 20-minute call.
       </div>
+      <div className="mt-3 text-center text-[13px] text-bone-muted">
+        Comparing vendors?{' '}
+        <a href="/ai-soc-pricing/" className="link-underline text-bone-soft hover:text-amber-iris">
+          How AI SOC pricing models compare
+        </a>
+      </div>
     </Section>
   )
 }

@@ -114,6 +114,15 @@ export function HowItWorks() {
         <span className="text-ink-divider">·</span>
         <span>kickoff Monday, first investigations Tuesday, end-of-week summary report</span>
       </div>
+
+      <p className="mt-4 text-center text-[13px] text-bone-muted text-pretty">
+        How it works with your stack:{' '}
+        <a href="/microsoft-sentinel/" className="link-underline text-bone-soft hover:text-amber-iris">Microsoft Sentinel</a>
+        {' · '}
+        <a href="/microsoft-defender/" className="link-underline text-bone-soft hover:text-amber-iris">Microsoft Defender</a>
+        {' · '}
+        <a href="/aws-security-hub/" className="link-underline text-bone-soft hover:text-amber-iris">AWS Security Hub</a>
+      </p>
     </Section>
   )
 }

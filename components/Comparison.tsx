@@ -106,6 +106,18 @@ export function Comparison() {
         </table>
       </motion.div>
       <p className="mt-3 px-1 text-[12px] text-bone-muted sm:hidden">Scroll the table sideways for all four options.</p>
+      <p className="mt-4 px-1 text-[13px] text-bone-muted text-pretty">
+        Full comparisons:{' '}
+        <a href="/ai-soc-vs-mdr/" className="link-underline text-bone-soft hover:text-amber-iris">AI SOC vs MDR</a>
+        {' · '}
+        <a href="/ai-soc-vs-soc-team/" className="link-underline text-bone-soft hover:text-amber-iris">AI SOC vs hiring a SOC team</a>
+        {' · '}
+        <a href="/ai-soc-vs-soar/" className="link-underline text-bone-soft hover:text-amber-iris">AI SOC vs SOAR</a>
+        {' · '}
+        <a href="/ai-soc-vs-xdr/" className="link-underline text-bone-soft hover:text-amber-iris">AI SOC vs XDR</a>
+        {' · '}
+        <a href="/microsoft-security-copilot-alternative/" className="link-underline text-bone-soft hover:text-amber-iris">Security Copilot alternative</a>
+      </p>
 
       {/* OwlSOC highlight */}
       <motion.div
