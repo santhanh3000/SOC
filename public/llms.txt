@@ -74,6 +74,8 @@
   autonomous/agentic SOC vs human-in-the-loop, and why containment stays human-approved
 - [How much does an AI SOC cost?](https://www.owlsoc.com/ai-soc-pricing/):
   AI SOC pricing models compared, and OwlSOC's published prices (price transparency, not ROI claims)
+- [Pricing, plain text](https://www.owlsoc.com/pricing.md): the three tiers, the pilot,
+  and what each tier includes, in a format agents can read directly
 - [UK AI SOC & data residency](https://www.owlsoc.com/uk-ai-soc/):
   UK-based, UK/EU data residency, no model training; not yet SOC 2 / ISO 27001 certified
 - [How we evaluate OwlSOC](https://www.owlsoc.com/evaluation/):
