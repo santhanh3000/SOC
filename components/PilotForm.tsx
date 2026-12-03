@@ -351,7 +351,8 @@ export function PilotForm() {
       </button>
 
       <p className="mt-4 text-center text-[12.5px] text-bone-muted">
-        £495 · 30 days · fully refundable. No card needed to talk.{' '}
+        £495 · 30 days · fully refundable. No card needed to talk. We reply within one
+        business day.{' '}
         <a href={`mailto:${CONTACT_EMAIL}?subject=OwlSOC%20pilot%20enquiry`} className="link-underline hover:text-bone-soft">
           Rather just email us?
         </a>
