@@ -4,7 +4,7 @@ import { AbsoluteFill } from "remotion";
 
 import { bodyFont } from "../fonts";
 import { C } from "../theme";
-import { CTA, Approve, Case, Flow, Hook, Proof } from "./scenes";
+import { Approve, CTA, Hook, Problem, Proof, Solution } from "./scenes";
 import { LI_SCENES, LI_TRANSITION } from "./timeline";
 
 const xfade = (
@@ -14,8 +14,8 @@ const xfade = (
   />
 );
 
-/** LinkedIn feed promo (4:5, 1080×1350). Six scenes crossfaded; no burned captions needed because
- *  every scene carries its own on-screen line. */
+/** LinkedIn feed promo (4:5, 1080×1350). Six short scenes. Every scene carries its own large
+ *  on-screen line, so it reads with sound off. */
 export const LinkedInPromo: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: C.bg, fontFamily: bodyFont }}>
     <TransitionSeries>
@@ -23,12 +23,12 @@ export const LinkedInPromo: React.FC = () => (
         <Hook />
       </TransitionSeries.Sequence>
       {xfade}
-      <TransitionSeries.Sequence durationInFrames={LI_SCENES.flow}>
-        <Flow />
+      <TransitionSeries.Sequence durationInFrames={LI_SCENES.problem}>
+        <Problem />
       </TransitionSeries.Sequence>
       {xfade}
-      <TransitionSeries.Sequence durationInFrames={LI_SCENES.case}>
-        <Case />
+      <TransitionSeries.Sequence durationInFrames={LI_SCENES.solution}>
+        <Solution />
       </TransitionSeries.Sequence>
       {xfade}
       <TransitionSeries.Sequence durationInFrames={LI_SCENES.approve}>

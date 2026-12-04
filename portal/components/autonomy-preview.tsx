@@ -85,7 +85,7 @@ export function AutonomyPreview() {
       <div className="rounded-md border border-border bg-surface p-3 text-xs text-ink-faint">
         <p className="font-medium text-ink-muted">Safety rails that gate any future autonomy</p>
         <ul className="mt-1 list-disc space-y-0.5 pl-4">
-          <li>Master switch (off until eval calibration is verified) and a tenant kill-switch.</li>
+          <li>Master switch (off until eval calibration is verified) and an organisation-wide kill-switch.</li>
           <li>Per-action client pre-authorisation — reversible, low-blast actions only.</li>
           <li>Confirmed true-positive + a confidence floor before anything runs.</li>
           <li>Critical-asset exclusion list and a rate limit per time window.</li>

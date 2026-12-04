@@ -117,7 +117,7 @@ pivot straight back into their own tool to verify.
 
 A case shows:
 
-- **In plain language** — what happened, why it matters, and how sure OwlSOC is.
+- **Plain-language summary** — what happened, why it matters, and how sure OwlSOC is.
 - **Triage verdict** — severity, priority, a transparent score with the exact signals that
   contributed (for example, *"privileged identity involved (+20)"*), and confidence.
 - **Investigation** — the chronological timeline, root-cause hypothesis, and MITRE ATT&CK mapping

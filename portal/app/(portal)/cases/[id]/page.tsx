@@ -35,7 +35,7 @@ export default async function CaseDetailPage({
   } catch (err) {
     if (err instanceof ApiError && err.status === 401) redirect("/logout");
     if (err instanceof ApiError && err.status === 404) {
-      return <ErrorState title="Case not found" detail="It may belong to another tenant." />;
+      return <ErrorState title="Case not found" detail="It may not exist, or you may not have access to it." />;
     }
     const detailMsg = err instanceof ApiError ? err.message : "Unexpected error.";
     return <ErrorState title="Could not load case" detail={detailMsg} />;

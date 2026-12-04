@@ -270,6 +270,13 @@ def default_jobs(settings: Settings | None = None) -> list[ScheduledJob]:
 
         refresh_microsoft_assets(tenant)
 
+    def enforce_retention(tenant: str) -> None:
+        # Purge operational data past the tenant's retention window (no-op if none set). The audit
+        # log is never touched. DELETES data, so the job is off by default (opt-in per deployment).
+        from db.repository import enforce_retention as _enforce
+
+        _enforce(tenant)
+
     return [
         ScheduledJob(
             "ingest",
@@ -288,6 +295,12 @@ def default_jobs(settings: Settings | None = None) -> list[ScheduledJob]:
             refresh_assets,
             settings.asset_interval_seconds,
             settings.scheduler_assets_enabled,
+        ),
+        ScheduledJob(
+            "retention",
+            enforce_retention,
+            settings.retention_interval_seconds,
+            settings.scheduler_retention_enabled,
         ),
     ]
 

@@ -60,7 +60,7 @@ yourself.
 
 Read it top to bottom:
 
-1. **In plain language** — *what happened*, *why it matters*, and *how sure we are*. Start here.
+1. **Plain-language summary** — *what happened*, *why it matters*, and *how sure we are*. Start here.
 2. **Triage verdict** — severity, priority, a **score with its exact breakdown** (the signals that
    raised it, e.g. *"source severity is high (+50)"*, *"a privileged identity is involved (+20)"*),
    and confidence. The score is fully explainable — no black box.
@@ -165,7 +165,7 @@ Open **Settings**.
 
 ## What do I do when I'm unsure?
 
-- **Read "In plain language" first**, then the **score breakdown** — it tells you exactly why OwlSOC
+- **Read the "Plain-language summary" first**, then the **score breakdown** — it tells you exactly why OwlSOC
   rated the case as it did.
 - **Verify against your own tool** using the source finding IDs.
 - **Mark true/false positive** to record your judgement and improve future triage.

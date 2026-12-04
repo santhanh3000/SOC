@@ -14,7 +14,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-from api.errors import install_error_handlers, install_security_headers
+from api.errors import (
+    install_body_size_limit,
+    install_error_handlers,
+    install_security_headers,
+)
+from api.lockout import LoginThrottle
 from api.ratelimit import RateLimiter
 from api.routes import router
 from core.brand import SERVICE_NAME, SERVICE_VERSION
@@ -96,8 +101,16 @@ def create_app() -> FastAPI:
     )
     app = FastAPI(title=SERVICE_NAME, version=SERVICE_VERSION, lifespan=_lifespan, **_docs)
     app.state.rate_limiter = RateLimiter(limit_per_minute=settings.rate_limit_per_minute)
+    # Per-ACCOUNT failed-auth budget. Complements the per-IP limiter above: that one stops a noisy
+    # source, this one stops a distributed guess against a single account (CE user access control).
+    app.state.login_throttle = LoginThrottle(
+        max_failures=settings.auth_max_failed_attempts,
+        window_seconds=settings.auth_failed_attempt_window_seconds,
+        lockout_seconds=settings.auth_lockout_seconds,
+    )
 
     install_security_headers(app)
+    install_body_size_limit(app, settings.max_request_body_bytes)
     install_error_handlers(app)
 
     @app.get("/health")

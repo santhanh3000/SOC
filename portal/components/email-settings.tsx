@@ -135,7 +135,7 @@ export function EmailSettings({
     <div className="space-y-5">
       <p className="text-sm text-ink-muted">
         When an investigation completes and a case meets your severity threshold, {PRODUCT_NAME} can
-        email the finding to your own intake addresses so it lands in your existing workflow. Nothing
+        email the case to your own intake addresses so it lands in your existing workflow. Nothing
         is sent unless you turn a channel on below.
       </p>
 
@@ -275,7 +275,7 @@ export function EmailSettings({
         </div>
         {anyEnabled && !residencyPermitted ? (
           <p className="mt-2 rounded-md bg-warn/10 px-3 py-2 text-xs text-warn ring-1 ring-warn/20">
-            A channel is on, but this tenant&apos;s residency does not permit external email — sends
+            A channel is on, but your residency policy does not permit external email — sends
             will be blocked until an operator grants egress. Nothing leaves in the meantime.
           </p>
         ) : null}

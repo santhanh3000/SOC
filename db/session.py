@@ -208,6 +208,8 @@ def tenant_transaction(tenant_id: str) -> Iterator[psycopg.Cursor]:
             # Explicitly clear the operator bypass: a tenant-scoped transaction is never operator
             # context, so the operator RLS policy (migration 0008) must not engage (CLAUDE.md §7).
             cur.execute("select set_config('app.is_operator', 'off', true)")
+            # Likewise the pre-auth sign-in grant (migration 0022) — never active in normal access.
+            cur.execute("select set_config('app.auth_lookup', 'off', true)")
             yield cur
         conn.commit()
     except BaseException:
@@ -236,6 +238,45 @@ def operator_transaction() -> Iterator[psycopg.Cursor]:
                     sql.SQL("set local role {}").format(sql.Identifier(settings.db_session_role))
                 )
             cur.execute("select set_config('app.is_operator', 'on', true)")
+            # The pre-auth sign-in grant (migration 0022) is a separate, narrower path — never
+            # combined with operator context.
+            cur.execute("select set_config('app.auth_lookup', 'off', true)")
+            yield cur
+        conn.commit()
+    except BaseException:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+@contextmanager
+def auth_lookup_transaction() -> Iterator[psycopg.Cursor]:
+    """Yield a cursor that may ONLY resolve an identity from the membership registry, pre-auth.
+
+    Sign-in has to answer "which tenant and role does this email belong to?" *before* a tenant
+    context exists — so it cannot use :func:`tenant_transaction`, and it must NOT use
+    :func:`operator_transaction` (that grant is for verified operators only and confers cross-tenant
+    SELECT on everything).
+
+    This sets one single-purpose GUC, ``app.auth_lookup``, which migration 0022 recognises on
+    ``tenant_users`` and nowhere else. Because an RLS policy is per-table, this context can read the
+    membership registry to resolve an identity and has no visibility of cases, alerts, reports,
+    credentials, or any other tenant data. Tenant + operator contexts are explicitly cleared.
+
+    Used by exactly one repository function (``find_tenant_user``). Do not widen this.
+    """
+    settings = get_settings()
+    conn = connect()
+    try:
+        with conn.cursor() as cur:
+            if settings.db_session_role:
+                cur.execute(
+                    sql.SQL("set local role {}").format(sql.Identifier(settings.db_session_role))
+                )
+            cur.execute("select set_config('app.auth_lookup', 'on', true)")
+            cur.execute("select set_config('app.is_operator', 'off', true)")
+            cur.execute("select set_config('app.current_tenant', '', true)")
             yield cur
         conn.commit()
     except BaseException:

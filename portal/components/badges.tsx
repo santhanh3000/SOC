@@ -136,7 +136,7 @@ export function ReportSourceBadge({ source }: { source: "deterministic" | "llm_e
       label="standard triage"
       icon="○"
       className="bg-sev-info/10 text-ink-muted ring-border-strong"
-      title="Produced by deterministic triage (AI investigation is off for this tenant)."
+      title="Produced by deterministic triage (AI investigation is not enabled)."
     />
   );
 }

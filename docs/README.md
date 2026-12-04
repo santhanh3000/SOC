@@ -12,8 +12,17 @@ reports with recommended actions — always behind a human-approval gate for any
 | **[Getting started with OwlSOC](onboarding.md)** | You're onboarding: what to connect (read-only), who does what, signing in (SSO/MFA), the settings to review, and what to expect in the first hours and days. |
 | **[Using OwlSOC day-to-day](user-guide.md)** | You're set up and want task-by-task "How do I…?" help: reading the dashboard, working cases, pivoting to your own tool, approvals, reports, feedback, and settings. |
 | **[Technical Q&A / Security & Operations FAQ](technical-qa.md)** | You're in (or preparing for) a technical/security review meeting: how OwlSOC connects, acts, and responds; the AI and data-residency story; data handling; accuracy and reliability; compliance posture; and the common objections, answered straight. |
+| **[Glossary](GLOSSARY.md)** | You want the canonical vocabulary — what OwlSOC means by *case*, *alert*, *source finding*, *triage verdict*, *containment action*, and the rest — used consistently across the interface, reports, and emails. |
 
 Start with the overview if you're new, then the onboarding guide, then keep the user guide handy.
+
+## Operator documentation (internal)
+
+| Document | Read it when |
+| --- | --- |
+| **[System guide & client onboarding runbook](SYSTEM_AND_ONBOARDING.md)** | You need the whole picture: the architecture and every subsystem, the two-axis design, isolation, the AI layer and its failure behaviour — plus the step-by-step runbook for taking a client from signed contract to live service, and offboarding them again. |
+| **[AI system card](AI_SYSTEM_CARD.md)** | AI governance: purpose, inputs/outputs, human-oversight points, failure modes, validation approach and known limits (the ISO 42001 artefact). |
+| **[Deployment](DEPLOYMENT.md)** · **[Backup & restore](BACKUP_RESTORE.md)** · **[Dependency policy](DEPENDENCY_POLICY.md)** | Standing the platform up, recovering it (incl. the restore-drill evidence record), and keeping dependencies current. |
 
 ## About the screenshots
 

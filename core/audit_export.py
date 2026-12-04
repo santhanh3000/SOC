@@ -18,6 +18,17 @@ from collections.abc import Iterable, Iterator
 # outcome/metadata (already secret-free). The internal primary-key `id` is never exported.
 EXPORT_FIELDS = ("occurred_at", "actor", "action", "target", "detail")
 
+# A spreadsheet may run a cell beginning with one of these characters as a formula. The audit
+# `target` can carry an UNTRUSTED alert id (CLAUDE.md §7), so `=cmd|'/c calc'!A1` must not reach
+# a downloaded .csv raw. A leading single quote makes it literal text, never executed
+# (OWASP CSV-injection guidance); normal values are unchanged.
+_CSV_FORMULA_LEAD = "=+-@\t\r\n"
+
+
+def _csv_safe(value: str) -> str:
+    """Neutralise a leading spreadsheet-formula trigger (no-op for normal text)."""
+    return f"'{value}" if value and value[0] in _CSV_FORMULA_LEAD else value
+
 
 def _normalise(row: dict) -> dict:
     occurred = row.get("occurred_at")
@@ -49,9 +60,10 @@ def to_csv(rows: Iterable[dict]) -> Iterator[str]:
         writer.writerow(
             [
                 value["occurred_at"],
-                value["actor"],
-                value["action"],
-                value["target"],
+                _csv_safe(value["actor"]),
+                _csv_safe(value["action"]),
+                _csv_safe(value["target"]),
+                # `detail` is a JSON object string (always starts with `{`) — never a formula.
                 json.dumps(value["detail"], sort_keys=True, separators=(",", ":")),
             ]
         )

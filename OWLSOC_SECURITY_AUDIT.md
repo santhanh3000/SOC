@@ -17,14 +17,32 @@ claim. Nothing here asserts OwlSOC is "compliant" or "certified" against SOC 2 /
 Essentials (see §7).
 
 **Currency.** Refreshed against the current code, which now includes the **outbound email-alerts**
-feature and the gap-hunt fixes applied this session (open-redirect, production docs-gating, denial
+feature and the gap-hunt fixes applied earlier (open-redirect, production docs-gating, denial
 logging, report-only CSP, backup runbook). It supersedes the earlier draft of this file.
+
+**Hardening pass (2026-07-02).** A focused security-improvement pass re-audited dependencies and ran
+a fresh adversarial review of the newest surfaces (audit-log export, email egress, config-table
+isolation, auth/session). Applied + verified this pass — **four items closed**:
+1. **Dependency CVEs (patched):** `pip-audit` had regressed since the last run — `cryptography`
+   48.0.0→**49.0.0**, `pydantic-settings` 2.14.1→**2.14.2**, and `starlette` 1.0.1→**1.3.1** (four
+   CVEs). Re-locked via `uv` (hashes regenerated); `pip-audit` is **clean** again.
+2. **`CSV-INJECTION-01` (Medium, NEW → fixed):** the audit-log CSV export emitted an untrusted
+   `source_alert_id` (→ audit `target`) verbatim, so a value like `=cmd|'/c calc'!A1` could execute
+   as a formula when an analyst opened the .csv. Now neutralised in [core/audit_export.py](core/audit_export.py:26); JSON export unchanged; regression-tested.
+3. **`EXPORT-FILENAME-01` (Low, NEW → fixed):** an operator `tenant_id` was interpolated into the
+   `Content-Disposition` filename unescaped (operator-only; CRLF already blocked by h11). Sanitised at
+   the sink **and** `resolve_tenant` now charset-validates any operator-supplied `tenant_id`
+   ([api/auth.py](api/auth.py:140)), hardening every operator-tenant sink.
+4. **`AUTHZ-CONFIG-RLS-01` (Medium → RESOLVED):** the four config tables now have ENABLE+FORCE RLS
+   ([0020_config_table_rls.sql](db/migrations/0020_config_table_rls.sql)) and their 12 repository
+   accessors are routed through `tenant_transaction`. The last tenant-isolation defence-in-depth gap
+   is closed. `tenant_sso_config` remains deliberately excluded (pre-auth SSO discovery).
 
 ---
 
 ## 1. Executive verdict
 
-### Posture: **AT INDUSTRY STANDARD — with two medium defence-in-depth items to close (proposed) and a short fast-follow list**
+### Posture: **AT INDUSTRY STANDARD — dependencies patched and the config-table RLS gap closed this pass; one medium item (tenant-deletion) remains proposed, plus a short fast-follow list**
 
 The load-bearing guarantees are strong and were re-verified independently (not taken on the
 reviewers' word), against the current code:
@@ -44,25 +62,22 @@ session**, with a regression test. There is **no Critical or High open finding**
 tenant-isolation break, and no auth bypass.** What remains between "at standard" and "fully
 hardened" is a small set of defence-in-depth / maturity items.
 
-| Severity | Open | Resolved this session |
+| Severity | Open | Resolved (cumulative) |
 |---|---|---|
 | Critical | 0 | — |
 | High | 0 | 1 (open-redirect) |
-| Medium | 2 *(both proposed-with-diff)* | 3 (denial logging, portal headers/CSP, docs exposure) |
-| Low / Info | fast-follow list (§6) | 1 (docs exposure) |
+| Medium | 1 *(DATA-RETENTION-01, proposed)* | 5 (denial logging, headers/CSP, docs exposure, **config-table RLS**, **CSV-injection**) |
+| Low / Info | fast-follow list (§6) | 2 (docs exposure, **export-filename**) |
+| Dependencies | 0 | **3 CVE fixes this pass** (cryptography, pydantic-settings, starlette) |
 | UNVERIFIED | 3 | — |
 
-**Top open risks (both Medium; neither currently exploitable — defence-in-depth):**
+**Top open risk (one Medium, proposed — not currently exploitable; defence-in-depth):**
 
-1. **`AUTHZ-CONFIG-RLS-01`** — the per-tenant **config** tables (`response_grants`, `autonomy_grants`,
-   `critical_assets`, `tenant_provider_config`) have **no RLS** and are read via a raw `connect()`;
-   isolation rests **solely** on the app layer. These govern *when OwlSOC may act* and *which assets
-   are protected* — safety-sensitive config, asymmetric to the FORCE-protected data tables.
-   **PROPOSED with diff** (not applied): naive per-tenant RLS would break the **pre-auth**
-   `find_sso_by_domain` SSO discovery and every `connect()`-based config read, so it needs a
-   repository-routing change + full-suite validation. `tenant_sso_config` is deliberately excluded.
-2. **`DATA-RETENTION-01`** — no tenant-deletion / data-purge path (GDPR Art. 17 / CCPA). **PROPOSED
+1. **`DATA-RETENTION-01`** — no tenant-deletion / data-purge path (GDPR Art. 17 / CCPA). **PROPOSED
    with diff** (not applied): a hard-delete endpoint is destructive and needs explicit sign-off.
+
+*(`AUTHZ-CONFIG-RLS-01` — the config-table RLS gap — was **resolved this pass**: migration 0020 +
+repository routing; see the hardening-pass note above and §5.)*
 
 ---
 
@@ -75,7 +90,7 @@ hardened" is a small set of defence-in-depth / maturity items.
 | A03 Injection | **Strong** | SQL fully parameterised; the only f-string interpolation is a hardcoded column allowlist ([repository.py:136](db/repository.py:136)); `SET LOCAL ROLE` via `sql.Identifier`; HTML escaped; prompt fencing. |
 | A04 Insecure Design | **Strong** | Default-deny rails (kill-switch, write-grants, autonomy, email egress all off by default); AI≠approver ([gate.py:89](core/respond/gate.py:89)). |
 | A05 Security Misconfiguration | **Strong** *(was Adequate)* | Opaque 500s; validation drops raw input; prod fail-closed boot guards; API+portal headers. **Fixed:** interactive docs (`/docs`,`/redoc`,`/openapi.json`) now production-gated; portal CSP shipped report-only. |
-| A06 Vulnerable Components | **Strong** | `pip-audit` clean (hash-pinned, `--require-hashes`); `npm audit` clean. |
+| A06 Vulnerable Components | **Strong** | `pip-audit` clean (hash-pinned, `--require-hashes`); `npm audit` clean. **3 CVEs patched 2026-07-02** (cryptography 49.0.0, pydantic-settings 2.14.2, starlette 1.3.1). |
 | A07 Identification & Auth Failures | **Strong** | JWT alg pinned HS256, `exp` required, fail-closed 503 when secret unset ([auth.py:55](api/auth.py:55)); generic 401s; pre-auth rate-limited; demo-auth `hmac.compare_digest`, 404 in prod; MFA+SSO via Supabase. |
 | A08 Software & Data Integrity | **Strong** | Hash-pinned installs; audit log immutable (REVOKE + BEFORE UPDATE/DELETE trigger, [0018](db/migrations/0018_audit_append_only.sql)); reports append-only. |
 | A09 Logging & Monitoring | **Strong** *(was Adequate)* | Immutable audit + actor attribution; secret/PII redaction; operator alerts; Sentry scrubbing. **Fixed:** access-control denials (401/403/429) now logged ([errors.py:38](api/errors.py:38)). Burst-alerting = fast-follow. |
@@ -108,7 +123,7 @@ hardened" is a small set of defence-in-depth / maturity items.
 | Least privilege (DB role) | **In place** | App runs as NOSUPERUSER/NOBYPASSRLS; production **refuses to boot** under a privileged role ([main.py:70](api/main.py:70)). |
 | Encryption in transit | **In place** | HSTS on API + portal; TLS terminated at the edge; HSTS makes ownership explicit. |
 | Secrets at rest | **In place** | Fernet/MultiFernet; fail-closed without `CONNECTOR_SECRET_KEY`; only ciphertext + fingerprint stored. |
-| Tenant isolation | **In place (data) / partial (config)** | RLS ENABLE+FORCE on all data + email tables; **5 config tables lack RLS** (`AUTHZ-CONFIG-RLS-01`, proposed). |
+| Tenant isolation | **In place (data + config)** | RLS ENABLE+FORCE on all data + email tables **and the 4 operator-config tables (0020, this pass)**; accessors routed through `tenant_transaction`. Only `tenant_sso_config` stays un-RLS'd by design (pre-auth SSO discovery). |
 | Immutable audit | **In place** | Append-only via REVOKE + trigger (0018); `test_audit_log_cannot_be_mutated_via_api`. |
 | Secrets / key management | **In place / partial** | Env/secrets-manager only; MultiFernet key rotation supported; JWT-secret + Supabase-key rotation runbook = process effort (§7). |
 | Dependency hygiene | **In place** | `pip-audit` + `npm audit` clean; hash-pinned `--require-hashes`; lockfiles committed. |
@@ -131,11 +146,19 @@ hardened" is a small set of defence-in-depth / maturity items.
 (`test_access_denials_are_logged`); portal security headers + report-only CSP; backup/restore runbook.
 Full detail + diffs in [`OWLSOC_GAP_HUNT.md`](OWLSOC_GAP_HUNT.md) §3–4.
 
-**Open (verified) — both Medium, both PROPOSED-with-diff (not applied):**
+**Resolved this hardening pass (2026-07-02) — fixed + verified:**
+
+| ID | Sev | Fix | Proof |
+|---|---|---|---|
+| DEPENDENCY-CVE (×3) | — | `cryptography`→49.0.0, `pydantic-settings`→2.14.2, `starlette`→1.3.1 (re-locked via `uv`, hashes regenerated). | `pip-audit -r requirements.txt` → **No known vulnerabilities**; app imports + full suite pass on the new versions. |
+| CSV-INJECTION-01 | Medium | `_csv_safe` neutralises a leading `= + - @ TAB CR LF` on the `actor`/`action`/`target` CSV cells ([core/audit_export.py:26](core/audit_export.py:26)); JSON export untouched. | `test_csv_export_neutralises_spreadsheet_formula_injection` (a `=cmd|'/c calc'!A1` target emits as `'=cmd…` in CSV, unchanged in JSON). |
+| EXPORT-FILENAME-01 | Low | Filename `tenant` component sanitised at the sink ([api/routes.py:1303](api/routes.py:1303)); `resolve_tenant` charset-validates any operator `tenant_id` (`^[A-Za-z0-9._-]{1,64}$`, [api/auth.py](api/auth.py:140)). | `test_api_auth` + export tests pass; operator-only, CRLF already blocked by h11. |
+| AUTHZ-CONFIG-RLS-01 | Medium | ENABLE+FORCE RLS + `tenant_isolation`/`operator_read` policies on `response_grants`, `autonomy_grants`, `critical_assets`, `tenant_provider_config` ([0020_config_table_rls.sql](db/migrations/0020_config_table_rls.sql)); 12 repository accessors routed `connect()` → `tenant_transaction(tenant_id)`. `tenant_sso_config` excluded (pre-auth). | `test_rls_isolation`, `test_api_isolation`, `test_autonomy*`, `test_respond*`, `test_api_provider_admin`, `test_providers_residency` all pass (457 total). Tenant isolation is now **dual-enforced on config too**. |
+
+**Open (verified) — one Medium, PROPOSED-with-diff (not applied):**
 
 | ID | Sev | File:line | Proof | Remediation |
 |---|---|---|---|---|
-| AUTHZ-CONFIG-RLS-01 | Medium | [0011_autonomy.sql:17](db/migrations/0011_autonomy.sql:17), [0009_response.sql](db/migrations/0009_response.sql), [0003_judgement_layer.sql](db/migrations/0003_judgement_layer.sql) | These per-tenant config tables have no `enable/force row level security`; read via raw `connect()`. No present exploit (app layer scopes by `tenant_id`); the gap is the missing DB backstop. | Migration 0020 adds RLS to the 4 tables + routes their repository reads through `tenant_transaction`/`operator_transaction`; **excludes `tenant_sso_config`** (pre-auth `find_sso_by_domain`). Diff in GAP_HUNT §4; validate against full suite before merge. |
 | DATA-RETENTION-01 | Medium | n/a (no endpoint) | No code path deletes a tenant's data on churn / GDPR request. | `DELETE /v1/tenants/{id}` (operator-only, typed confirmation, audit-before-delete, FK CASCADE). Diff in GAP_HUNT §4. Destructive → explicit sign-off. |
 
 **UNVERIFIED (plausible, not proven with file+line/test — reported, not treated as fact):**
@@ -149,15 +172,20 @@ no app-level request-body-size cap; `asset_type` filter leaning on Pydantic enum
 **Must-fix before first client**
 1. ~~Open-redirect on login~~ — **done.**
 2. ~~Denial logging~~ — **done** (logging); add burst-alerting (fast-follow).
-3. **`AUTHZ-CONFIG-RLS-01`** — apply the proposed migration + repository routing; validate full suite.
-4. **`DATA-RETENTION-01`** — implement the proposed tenant-deletion endpoint *if* holding EU/CA data at
+3. ~~**`AUTHZ-CONFIG-RLS-01`** — migration + repository routing~~ — **done this pass** (0020 + 12
+   accessors on `tenant_transaction`; full suite validated).
+4. ~~Dependency CVEs~~ — **done this pass** (cryptography/pydantic-settings/starlette re-locked;
+   `pip-audit` clean).
+5. **`DATA-RETENTION-01`** — implement the proposed tenant-deletion endpoint *if* holding EU/CA data at
    launch; else document + schedule a manual process.
-5. ~~Backup/restore runbook~~ — **done**; now *test* a restore before go-live.
+6. ~~Backup/restore runbook~~ — **done**; now *test* a restore before go-live.
 
 **Fast-follow**
 - Flip portal CSP from report-only to enforcing after staging telemetry.
-- Auth-anomaly (spike) alerting on 401/403/429; startup table-ownership guard; app-level body-size cap
-  (sized to real connector payloads).
+- Auth-anomaly (spike) alerting on 401/403/429; startup table-ownership guard.
+- **App-level request-body cap** — *deliberately not applied this pass*: `/v1/ingest/sentinel` and
+  `/v1/ingest/aws` accept alert/finding **batches**, so a cap must be sized against real Sentinel/ASFF
+  payloads first (a blind cap risks rejecting a legitimate large batch on the ingest path).
 
 **Nice-to-have**
 - Per-account lockout (if not fronted by an edge/WAF); SIEM/webhook export of OwlSOC's own audit log;
@@ -193,7 +221,7 @@ All guarantees confirmed against the current code after this session's fixes —
 
 | Guarantee | Status | Proof |
 |---|---|---|
-| Tenant isolation | ✅ | `test_rls_isolation` + `test_api_isolation` pass; isolation code unchanged. |
+| Tenant isolation | ✅ | `test_rls_isolation` + `test_api_isolation` pass; **config tables now RLS-backed (0020)** with accessors on `tenant_transaction` — the config-path tests (autonomy/respond/provider/residency) pass under RLS. |
 | Residency | ✅ | email egress default-deny; `test_email_alerts` / `test_providers_residency` pass. |
 | Audit immutability | ✅ | `test_audit_log_cannot_be_mutated_via_api` passes; denial logging is additive, not a mutation. |
 | Human-approval gate | ✅ | `test_no_path_exists_to_execute_an_action_without_human_approval` + gate tests pass. |
@@ -203,9 +231,10 @@ All guarantees confirmed against the current code after this session's fixes —
 | No secret leakage | ✅ | `test_validation_422_does_not_echo_submitted_secret` passes; denial log uses the generic `exc.detail`. |
 | Auth-required | ✅ | every `/v1` endpoint 401 unauthenticated; only `/health` public by design. |
 
-**Suites & deps (fresh this pass):** **447 Python** + **95 portal vitest** pass; `pip-audit` and
-`npm audit` report **no known vulnerabilities**; ruff/black/tsc clean. **Zero Anthropic API calls /
-zero spend.**
+**Suites & deps (fresh this pass):** **457 Python** (incl. the new CSV-injection regression) + **95
+portal vitest** pass; `pip-audit` clean **after re-locking 3 CVE'd deps this pass** and `npm audit`
+clean; ruff/black clean. Portal code was **not** touched this pass. **Zero Anthropic API calls / zero
+spend.**
 
 ---
 
@@ -213,8 +242,9 @@ zero spend.**
 
 - **No live LLM execution** (credit rule): triage/investigation/report quality and the LLM degrade
   path are assessed by code-trace + replay tests, not a live model run.
-- **The two open Medium findings are deliberately *proposed*, not applied** — one (config RLS)
-  because a naive change breaks pre-auth SSO discovery; one (tenant deletion) because it is
-  destructive. Both ship as reviewed diffs in [`OWLSOC_GAP_HUNT.md`](OWLSOC_GAP_HUNT.md) §4.
+- **The one open Medium finding (tenant deletion) is deliberately *proposed*, not applied** — it is
+  destructive and needs explicit sign-off; the reviewed diff is in
+  [`OWLSOC_GAP_HUNT.md`](OWLSOC_GAP_HUNT.md) §4. The config-table RLS backstop, previously proposed
+  for the same reason of caution, **was applied and validated this pass** (migration 0020).
 - **Three input-boundary items remain UNVERIFIED** and are reported as such, never as fact.
 - This document is a **posture assessment**, not a certification or a guarantee of security.

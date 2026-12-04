@@ -89,3 +89,42 @@ AWS. This meaningfully softens the practical RPO.
 - Deployment + environment: [`DEPLOYMENT.md`](DEPLOYMENT.md)
 - Encryption-at-rest + key rotation: `core/secrets/crypto.py`
 - Append-only audit guarantee: `db/migrations/0018_audit_append_only.sql`
+
+## Restore drill — evidence template (do this; a backup is unproven until restored)
+
+For CE / ISO 27001 A.5.30 / A.8.13, the auditable control is a **tested** restore, not the mere
+existence of backups. Run this drill on a cadence (recommended: before go-live, then quarterly) and
+keep the completed record.
+
+**Procedure**
+
+1. Provision a throwaway target (a scratch Supabase project or a local Postgres).
+2. Restore the most recent backup into it (Supabase PITR / `pg_restore` of the dump).
+3. Verify integrity, not just "it restored":
+   - `select count(*) from cases;` / `alerts;` / `audit_log;` — non-zero and plausible vs source.
+   - `select max(occurred_at) from audit_log;` — within the RPO window of the failure time.
+   - Apply pending migrations: `uv run python -m db.migrate` → reports **0 pending** (schema current).
+   - Confirm RLS is intact on the restored DB (a cross-tenant query returns no rows) and the
+     append-only audit trigger still rejects an `update audit_log`.
+   - Decrypt one connector-credential row with the **separately-stored** `CONNECTOR_SECRET_KEY` to
+     prove the key-vs-data separation holds (a DB restore alone must NOT expose plaintext secrets).
+4. Record the result below and destroy the scratch target.
+
+**Evidence record (fill in per drill)**
+
+| Field | Value |
+| --- | --- |
+| Drill date / operator | |
+| Backup timestamp restored | |
+| Measured RPO (data-loss window) | |
+| Measured RTO (time to usable restore) | |
+| Row-count / integrity checks | pass / fail (+ notes) |
+| Migrations pending after restore | should be 0 |
+| RLS + audit-immutability re-verified | pass / fail |
+| Secret decrypt with separate key | pass / fail |
+| Sign-off | |
+
+> **Provider-managed vs ours.** Supabase manages the physical backups + PITR (their SOC 2 covers the
+> backup infrastructure). **Ours** is this drill — proving *we* can actually recover a usable,
+> isolated, secret-safe system from them — plus keeping `CONNECTOR_SECRET_KEY` in a separate secrets
+> manager so a database restore never reconstitutes plaintext credentials on its own.

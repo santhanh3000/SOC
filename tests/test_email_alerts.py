@@ -410,7 +410,7 @@ def test_storm_collapses_into_a_single_digest(db: str, seed_tenants: list[str], 
     result = dispatch_for_cases("tenant-a", cases, transport=transport, sleep=NO_SLEEP)
     assert result.digested == 1 and result.sent == 0
     assert len(transport.sent) == 1  # one digest, not five emails
-    assert "5 new security findings" in transport.sent[0].subject
+    assert "5 new cases" in transport.sent[0].subject
     ledger = repository.list_email_ledger("tenant-a")
     assert ledger[0]["status"] == "digested" and ledger[0]["case_count"] == 5
 

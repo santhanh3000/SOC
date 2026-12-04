@@ -108,3 +108,48 @@ def install_security_headers(app: FastAPI) -> None:
         for header, value in _SECURITY_HEADERS.items():
             response.headers.setdefault(header, value)
         return response
+
+
+def install_body_size_limit(app: FastAPI, max_bytes: int) -> None:
+    """Reject an oversized request body before it is buffered (GAP-HUNT BODY-CAP-01).
+
+    Defence-in-depth against a memory-exhaustion attempt: every OwlSOC API body is small
+    control-plane JSON (ingestion is a PULL from the connectors, never pushed through the request
+    body), so a generous cap costs nothing legitimate. The declared ``Content-Length`` is checked
+    first — that rejects the common case without reading a byte. A chunked request omits it, so the
+    body is then read in bounded slices and aborted the moment it exceeds the cap, rather than
+    trusting the header.
+    """
+
+    @app.middleware("http")
+    async def _cap_body(request: Request, call_next):
+        declared = request.headers.get("content-length")
+        if declared is not None and declared.isdigit() and int(declared) > max_bytes:
+            return _too_large()
+
+        if request.headers.get("transfer-encoding", "").lower().find("chunked") != -1:
+            # No trustworthy Content-Length: measure as we read, capped.
+            total = 0
+            chunks: list[bytes] = []
+            async for chunk in request.stream():
+                total += len(chunk)
+                if total > max_bytes:
+                    return _too_large()
+                chunks.append(chunk)
+            body = b"".join(chunks)
+
+            # Re-serve the buffered body to the route (the stream is single-use).
+            async def _receive() -> dict:
+                return {"type": "http.request", "body": body, "more_body": False}
+
+            request._receive = _receive  # noqa: SLF001 - the documented way to replay a body
+
+        return await call_next(request)
+
+
+def _too_large() -> JSONResponse:
+    return JSONResponse(
+        status_code=413,
+        content=_envelope("payload_too_large", "Request body too large."),
+        headers=dict(_SECURITY_HEADERS),
+    )

@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch: # manual pre-release run of the LLM-eval calibration gate
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC — weekly LLM-eval calibration gate
 
 jobs:
   test:
@@ -97,3 +100,42 @@ jobs:
       - name: npm audit (portal production deps)
         working-directory: portal
         run: npm audit --omit=dev --audit-level=high
+
+  llm-eval-gate:
+    name: LLM eval — calibration regression gate (scheduled / manual)
+    runs-on: ubuntu-latest
+    # The live eval costs money + needs a key, so it is NEVER on the per-PR path — only the weekly
+    # schedule or a manual pre-release run. The paid step additionally no-ops without the secret, so
+    # forks and secret-less runs skip it cleanly rather than failing.
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      REPLAY_MODE: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+      - name: Create Python 3.12 environment
+        run: uv venv --python 3.12
+      - name: Install dependencies
+        run: uv pip install -e ".[dev]"
+      # Deterministic baseline (free, no key) — writes eval/eval_results.json, which the LLM run
+      # needs on disk to compute the worse/better-than-deterministic comparison. Also exercises the
+      # harness on every scheduled run regardless of the key.
+      - name: Deterministic eval (free)
+        run: uv run python -m eval.harness --provider none
+      # Snapshot the committed baseline BEFORE the LLM run overwrites llm_eval_regression.json.
+      - name: Snapshot committed regression baseline
+        if: ${{ env.ANTHROPIC_API_KEY != '' }}
+        run: cp eval/llm_eval_regression.json "${RUNNER_TEMP}/baseline.json"
+      # Paid LLM-tier eval — regenerates eval/llm_eval_regression.json under a hard spend cap.
+      - name: LLM-tier eval (paid) + calibration gate
+        if: ${{ env.ANTHROPIC_API_KEY != '' }}
+        run: |
+          uv run python -m eval.harness --provider claude --cap-gbp 1.00
+          uv run python -m eval.check_regression \
+            --report eval/llm_eval_regression.json \
+            --baseline "${RUNNER_TEMP}/baseline.json"
+      - name: Note when the paid gate was skipped
+        if: ${{ env.ANTHROPIC_API_KEY == '' }}
+        run: echo "ANTHROPIC_API_KEY not configured — deterministic harness ran; paid calibration gate skipped."

@@ -287,9 +287,9 @@ def compose_digest_email(
 ) -> EmailMessage:
     """Compose ONE digest summarising several cases — storm protection, never a flood."""
     count = len(cases)
-    subject = f"[{PRODUCT_NAME}] {count} new security findings need attention"
+    subject = f"[{PRODUCT_NAME}] {count} new cases need attention"
     esc = html.escape
-    text_lines = [f"{PRODUCT_NAME} — {count} new security findings", ""]
+    text_lines = [f"{PRODUCT_NAME} — {count} new cases", ""]
     html_rows: list[str] = []
     for case in cases:
         tag = f"[{_severity_label(case)}/{_priority_label(case)}]"
@@ -312,7 +312,7 @@ def compose_digest_email(
         f"<style>{_HTML_STYLE}</style></head><body><div class='wrap'>",
         _brand_header(),
         '<div class="body">',
-        f"<h1>{count} new security findings need attention</h1>",
+        f"<h1>{count} new cases need attention</h1>",
         "<ul>",
         *html_rows,
         "</ul>",

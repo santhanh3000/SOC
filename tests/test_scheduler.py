@@ -109,10 +109,11 @@ def test_scheduler_survives_inability_to_list_tenants():
 
 def test_default_jobs_use_configured_cadences():
     jobs = {j.name: j for j in default_jobs()}
-    assert set(jobs) == {"ingest", "baseline", "assets"}
+    assert set(jobs) == {"ingest", "baseline", "assets", "retention"}
     assert jobs["ingest"].interval_seconds == 300.0
     assert jobs["baseline"].interval_seconds == 3600.0
     assert jobs["assets"].enabled is False  # assets off by default (needs a Defender licence)
+    assert jobs["retention"].enabled is False  # retention DELETES data — opt-in per deployment
 
 
 # --- DB-backed: persistence + operator alerting ------------------------------------------------

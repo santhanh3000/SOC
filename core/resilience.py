@@ -33,6 +33,13 @@ def call_with_timeout[T](fn: Callable[[], T], timeout: float | None) -> T:
 
     Used so a single slow dependency (DB connect, connector fetch, provider call) cannot hang the
     pipeline. Raises :class:`TimeoutExceeded` if the budget is blown.
+
+    CONTRACT — the timeout unblocks the CALLER, not ``fn``. Python cannot kill a thread, so on a
+    timeout the worker keeps running until ``fn`` returns on its own; ``shutdown(wait=False)`` just
+    stops waiting for it. This is safe ONLY because every guarded callable carries its OWN inner
+    deadline (the Anthropic SDK's ``timeout``, ``connect_timeout``, connector HTTP timeouts), so the
+    parked thread always drains shortly after. Any new caller MUST guard a self-bounding callable —
+    do not wrap a truly-uncancellable blocking call here, or it will leak a thread per timeout.
     """
     if not timeout or timeout <= 0:
         return fn()

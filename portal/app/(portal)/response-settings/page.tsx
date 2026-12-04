@@ -96,7 +96,7 @@ export default async function ResponseSettingsPage({ searchParams }: { searchPar
             ? tenant
               ? `Tenant: ${tenant}`
               : "Pick a tenant to manage its AI and autonomy settings."
-            : "AI investigation and how containment is handled for your tenant."}
+            : "AI investigation and how containment is handled for your organisation."}
         </p>
       </div>
 

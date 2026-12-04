@@ -68,7 +68,7 @@ describe("Recommendations (honest, health-derived only)", () => {
 describe("CaseExplainer (plain language, honest about uncertainty)", () => {
   it("renders what/why/how and a degraded badge for a deterministic case", () => {
     render(<CaseExplainer caseDetail={sampleCase} />);
-    expect(screen.getByText(/In plain language/i)).toBeInTheDocument();
+    expect(screen.getByText(/Plain-language summary/i)).toBeInTheDocument();
     expect(screen.getByText("exec")).toBeInTheDocument(); // what happened (report summary)
     expect(screen.getByText(/Rated high severity \/ P2 priority/)).toBeInTheDocument();
     // Deterministic tier must NOT claim a calibrated verdict.

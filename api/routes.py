@@ -14,7 +14,7 @@ import re
 from datetime import UTC, datetime
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import HTMLResponse, PlainTextResponse, Response, StreamingResponse
 
 from api.auth import Principal, Role, mint_token, resolve_tenant
@@ -26,6 +26,7 @@ from api.deps import (
     rate_limited_principal,
 )
 from api.schemas import (
+    AccessReviewEntry,
     AiModeOut,
     AiModeUpdate,
     ApproveRequest,
@@ -59,11 +60,15 @@ from api.schemas import (
     ProviderConfigUpdate,
     RejectRequest,
     ResolveAlertRequest,
+    RetentionPolicyOut,
+    RetentionPolicyRequest,
     SsoConfigOut,
     SsoConfigUpdate,
     SsoDiscovery,
     SystemHealthResponse,
     TenantCreateRequest,
+    TenantDeleteRequest,
+    TenantDeleteResponse,
     TenantOut,
     TenantUserIn,
     TenantUserOut,
@@ -1300,7 +1305,10 @@ def export_audit(
 
     rows = repository.iter_audit_for_export(tenant, start=start, end=upper)
     stream = audit_export.to_csv(rows) if fmt == "csv" else audit_export.to_json(rows)
-    filename = f"owlsoc-audit-{tenant}-{upper.strftime('%Y%m%d')}.{fmt}"
+    # `tenant` is already charset-validated in resolve_tenant; sanitise again here so a stray char
+    # can never break out of the quoted Content-Disposition filename (defence-in-depth).
+    safe_tenant = re.sub(r"[^A-Za-z0-9._-]", "_", tenant)
+    filename = f"owlsoc-audit-{safe_tenant}-{upper.strftime('%Y%m%d')}.{fmt}"
     return StreamingResponse(
         stream,
         media_type=_EXPORT_MEDIA[fmt],
@@ -1309,6 +1317,145 @@ def export_audit(
             "Cache-Control": "no-store",
         },
     )
+
+
+# --- Data governance: retention, access review, AI decision records, offboarding ----------------
+# The compliance surface (ISO 27001 A.5.18 / A.5.34 / A.8.10, ISO 42001 traceability). Every route
+# is tenant-scoped by resolve_tenant, role-gated, and audited — the exports mirror /audit/export.
+
+
+@router.get("/tenants/{tenant_id}/retention", response_model=RetentionPolicyOut)
+def get_retention_policy(
+    tenant_id: str,
+    principal: Principal = Depends(rate_limited_principal),
+) -> RetentionPolicyOut:
+    """The tenant's operational-data retention window (None = retain indefinitely)."""
+    tenant = resolve_tenant(principal, tenant_id)
+    return RetentionPolicyOut(
+        tenant_id=tenant, retention_days=repository.get_retention_policy(tenant)
+    )
+
+
+@router.put("/tenants/{tenant_id}/retention", response_model=RetentionPolicyOut)
+def set_retention_policy(
+    tenant_id: str,
+    body: RetentionPolicyRequest,
+    principal: Principal = Depends(operator_principal),
+) -> RetentionPolicyOut:
+    """Set the retention window. Operator-managed: it causes deletion, so it is not client-settable.
+
+    Enforcement is the scheduled retention job; this only records the policy.
+    """
+    tenant = resolve_tenant(principal, tenant_id)
+    repository.set_retention_policy(
+        tenant, body.retention_days, updated_by=f"{principal.role.value}:{principal.subject}"
+    )
+    _audit(
+        principal, tenant, "retention_policy_set", detail={"retention_days": body.retention_days}
+    )
+    return RetentionPolicyOut(tenant_id=tenant, retention_days=body.retention_days)
+
+
+@router.get("/tenants/{tenant_id}/access-review", response_model=list[AccessReviewEntry])
+def access_review(
+    tenant_id: str,
+    principal: Principal = Depends(audit_export_principal),
+) -> list[AccessReviewEntry]:
+    """Access-review evidence: who may act in this tenant, at what role, and when they were last
+    active (derived from the immutable audit log). Role-gated like the audit export, and itself
+    audited — an access review is a security-relevant read."""
+    tenant = resolve_tenant(principal, tenant_id)
+    rows = repository.list_access_review(tenant)
+    _audit(principal, tenant, "access_review_exported", detail={"users": len(rows)})
+    return [AccessReviewEntry(**row) for row in rows]
+
+
+@router.get("/tenants/{tenant_id}/ai-decisions/export")
+def export_ai_decisions(
+    tenant_id: str,
+    principal: Principal = Depends(audit_export_principal),
+    fmt: str = Query(default="json", alias="format"),
+    start: datetime | None = Query(default=None),
+    end: datetime | None = Query(default=None),
+) -> StreamingResponse:
+    """Stream the tenant's AI decision records for ISO 42001 validation evidence.
+
+    Each record carries the AI verdict (source, true/false-positive, confidence), the HUMAN
+    actions (approve/reject, who and when — never the AI), and the analyst feedback/override. Same
+    shape as the audit export: tenant-scoped, role-gated, self-audited before any data leaves, and
+    keyset-streamed so a large range never buffers in memory.
+    """
+    tenant = resolve_tenant(principal, tenant_id)
+    if fmt not in _EXPORT_MEDIA:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="format must be 'csv' or 'json'."
+        )
+    start = _coerce_utc(start)
+    upper = _coerce_utc(end) or utcnow()
+    if start is not None and start > upper:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="start must be before end."
+        )
+
+    row_count = repository.count_ai_decision_records(tenant, start=start, end=upper)
+    _audit(
+        principal,
+        tenant,
+        "ai_decisions_exported",
+        detail={
+            "format": fmt,
+            "start": start.isoformat() if start else None,
+            "end": upper.isoformat(),
+            "rows": row_count,
+        },
+    )
+
+    rows = repository.iter_ai_decision_records(tenant, start=start, end=upper)
+    stream = audit_export.to_csv(rows) if fmt == "csv" else audit_export.to_json(rows)
+    safe_tenant = re.sub(r"[^A-Za-z0-9._-]", "_", tenant)
+    filename = f"owlsoc-ai-decisions-{safe_tenant}-{upper.strftime('%Y%m%d')}.{fmt}"
+    return StreamingResponse(
+        stream,
+        media_type=_EXPORT_MEDIA[fmt],
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@router.delete("/tenants/{tenant_id}", response_model=TenantDeleteResponse)
+def offboard_tenant(
+    tenant_id: str,
+    body: TenantDeleteRequest,
+    principal: Principal = Depends(operator_principal),
+) -> TenantDeleteResponse:
+    """DESTRUCTIVE — offboard a tenant: delete its data, RETAIN its immutable audit trail.
+
+    Guards, mirroring the containment approval gate because this is equally irreversible:
+      * operator-only (a client can never delete its own — or anyone's — data through the API);
+      * a typed second confirmation (`confirm_tenant_id` must match the path);
+      * audited BEFORE the purge, so the record survives even if the purge is interrupted.
+
+    What is retained is deliberate: the `audit_log` (including this offboarding event) is the
+    evidence the deletion happened — it is what a GDPR/ISO auditor asks to see — and it is
+    secret-free by construction. The tenants row is tombstoned, not removed, so those retained audit
+    rows keep their foreign key. See db.repository.purge_tenant.
+    """
+    if repository.get_tenant(tenant_id) is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Tenant not found.")
+    if body.confirm_tenant_id != tenant_id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Confirmation does not match the tenant id.",
+        )
+    result = repository.purge_tenant(
+        tenant_id,
+        actor=f"{principal.role.value}:{principal.subject}",
+        reason=body.reason,
+    )
+    logger.warning("tenant offboarded: %s (data purged, audit retained)", tenant_id)
+    return TenantDeleteResponse(**result)
 
 
 # --- Response / SOAR: containment actions (recommend-only until a human approves) -------------
@@ -1641,12 +1788,38 @@ def _provisioned_demo_account(email: str):
     )
 
 
+def _record_failed_signin(throttle, email: str, *, reason: str) -> None:
+    """Count a failed attempt and, when it trips the lockout, make it VISIBLE to an operator.
+
+    Credential-stuffing that nobody sees is the failure mode this guards against. Alerting is
+    strictly best-effort: a monitoring problem must never turn a failed login into a 500.
+    """
+    if throttle is None:
+        return
+    if not throttle.record_failure(email):
+        return
+    logger.warning("sign-in lockout triggered (reason=%s)", reason)  # never log the address
+    try:
+        repository.raise_operator_alert(
+            "signin_lockout",
+            severity="warning",
+            source="auth",
+            summary=(
+                "An account hit the failed sign-in limit and is temporarily locked out — "
+                "possible credential stuffing or password guessing."
+            ),
+            detail={"reason": reason},
+        )
+    except Exception:  # pragma: no cover - best-effort by design
+        logger.warning("could not record operator alert for the sign-in lockout")
+
+
 @router.post(
     "/auth/demo-login",
     response_model=DemoLoginResponse,
     dependencies=[Depends(rate_limited_anonymous)],  # pre-auth: per-IP throttle (SEC-RL-01)
 )
-def demo_login(body: DemoLoginRequest) -> DemoLoginResponse:
+def demo_login(request: Request, body: DemoLoginRequest) -> DemoLoginResponse:
     from api import demo_auth
 
     settings = get_settings()
@@ -1655,11 +1828,23 @@ def demo_login(body: DemoLoginRequest) -> DemoLoginResponse:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found.")
 
     generic = "Incorrect email or password."  # never reveal which part was wrong
+    # Per-ACCOUNT failed-attempt budget, on top of the per-IP throttle above: a distributed guess
+    # spread across many IPs stays under every per-IP budget but not under this one. Tracked for
+    # ANY submitted email, existent or not, so the response can never be used to enumerate accounts.
+    throttle = getattr(request.app.state, "login_throttle", None)
+    if throttle is not None and throttle.is_locked(body.email):
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many failed sign-in attempts. Try again later.",
+            headers={"Retry-After": str(throttle.retry_after_seconds(body.email))},
+        )
+
     account = demo_auth.lookup(body.email)
     if account is None:
         # Fall back to an operator-provisioned tenant user (demo-only, best-effort).
         account = _provisioned_demo_account(body.email)
     if account is None or not demo_auth.password_ok(body.password):
+        _record_failed_signin(throttle, body.email, reason="password")
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=generic)
 
     # MFA step: an account that requires MFA gets no token until a valid code is presented.
@@ -1667,10 +1852,15 @@ def demo_login(body: DemoLoginRequest) -> DemoLoginResponse:
         if not body.code:
             return DemoLoginResponse(mfa_required=True)
         if not demo_auth.mfa_ok(body.code):
+            # A wrong MFA code counts too — otherwise the second factor is brute-forceable once the
+            # password is known.
+            _record_failed_signin(throttle, body.email, reason="mfa")
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED, detail="Incorrect 6-digit code."
             )
 
+    if throttle is not None:
+        throttle.record_success(body.email)  # genuine sign-in clears the counter
     token = mint_token(subject=account.email, role=account.role, tenant_id=account.tenant_id)
     return DemoLoginResponse(
         access_token=token, role=account.role.value, tenant_id=account.tenant_id

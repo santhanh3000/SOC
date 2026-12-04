@@ -47,7 +47,7 @@ export default async function PosturePage({ searchParams }: { searchParams: Prom
         <h1 className="text-xl font-semibold text-ink">Posture recommendations</h1>
         <p className="text-sm text-ink-faint">
           Evidence-grounded suggestions derived from your own cases and assets — each cites the
-          finding behind it. Advisory only; nothing here is executed.
+          case behind it. Advisory only; nothing here is executed.
         </p>
       </div>
 

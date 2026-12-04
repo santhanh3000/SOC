@@ -12,6 +12,7 @@ policies independently prevent cross-tenant reads even if a route check were bug
 
 from __future__ import annotations
 
+import re
 from enum import StrEnum
 from time import time
 
@@ -92,6 +93,14 @@ def decode_principal(token: str, *, settings: Settings | None = None) -> Princip
     is_scoped = role in CLIENT_SCOPED_ROLES
     if is_scoped and not tenant_id:
         raise _unauthenticated("Client token missing tenant_id.")
+    # Validate the CLAIM itself, not just its presence. A client-scoped principal's tenant_id is
+    # returned straight out of resolve_tenant (it is already "its own" tenant, so the operator
+    # charset check never runs on it) and then flows into the RLS GUC, export filenames and audit
+    # records. Those uses are individually safe — parameterised and re-sanitised — but an identifier
+    # must still be proven well-formed at the boundary rather than inherited on trust from an
+    # upstream signer (ECC agent-security-hardening §2).
+    if is_scoped and not _TENANT_ID_RE.match(str(tenant_id)):
+        raise _unauthenticated("Invalid tenant_id claim.")
     # An operator is cross-tenant; ignore any tenant_id it may carry to avoid accidental scoping.
     scoped_tenant = tenant_id if is_scoped else None
     return Principal(subject=str(subject), role=role, tenant_id=scoped_tenant)
@@ -137,6 +146,13 @@ def current_principal(authorization: str | None = Header(default=None)) -> Princ
     return _principal_from_header(authorization)
 
 
+# A tenant id is an operator-assigned slug. Constraining an OPERATOR-supplied `tenant_id` to this
+# charset keeps a hostile/typo value out of every downstream sink that interpolates it (SQL GUCs,
+# audit rows, export filenames) — defence-in-depth on top of parameterised queries + RLS. Client
+# roles never reach this check (they are pinned to their own JWT tenant).
+_TENANT_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
+
+
 def resolve_tenant(principal: Principal, requested_tenant: str | None) -> str:
     """Return the tenant a request may act on, enforcing scope server-side.
 
@@ -155,5 +171,10 @@ def resolve_tenant(principal: Principal, requested_tenant: str | None) -> str:
         raise AuthError(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Operator must specify tenant_id.",
+        )
+    if not _TENANT_ID_RE.match(requested_tenant):
+        raise AuthError(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid tenant_id.",
         )
     return requested_tenant

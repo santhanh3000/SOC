@@ -527,3 +527,41 @@ class IngestResponse(BaseModel):
 class TriageRunResponse(BaseModel):
     tenant_id: str
     cases: int
+
+
+# --- Data governance: retention, offboarding, access review (0021 / 0022) ------------------------
+
+
+class RetentionPolicyOut(BaseModel):
+    """A tenant's operational-data retention window. ``None`` = retain indefinitely."""
+
+    tenant_id: str
+    retention_days: int | None = None
+
+
+class RetentionPolicyRequest(BaseModel):
+    # Bounded: at least a day (below that is almost certainly a mistake), at most ~10 years.
+    retention_days: int = Field(ge=1, le=3650)
+
+
+class TenantDeleteRequest(BaseModel):
+    """Second confirmation for a destructive offboarding — the caller must retype the tenant id."""
+
+    confirm_tenant_id: str = Field(min_length=1, max_length=128)
+    reason: str | None = Field(default=None, max_length=500)
+
+
+class TenantDeleteResponse(BaseModel):
+    tenant_id: str
+    deleted: dict[str, int]
+    total: int
+    audit_retained: bool
+
+
+class AccessReviewEntry(BaseModel):
+    """One row of access-review evidence (ISO 27001 A.5.18)."""
+
+    email: str
+    role: str
+    created_at: datetime | None = None
+    last_activity_at: datetime | None = None

@@ -6,14 +6,21 @@ reads and writes to a single tenant regardless of any application-layer bug (CLA
 
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
+from psycopg import sql
 from psycopg.types.json import Json
 
 from core.baseline.profiles import EntityProfile
 from core.respond.actions import ResponseAction
 from core.schema import Alert, Asset, Case, EntityType, Recommendation, Report
-from db.session import connect, operator_transaction, tenant_transaction
+from db.session import (
+    auth_lookup_transaction,
+    connect,
+    operator_transaction,
+    tenant_transaction,
+)
 
 _ALERT_COLUMNS = (
     "id, tenant_id, source, source_alert_id, source_query, source_product, title, description, "
@@ -738,7 +745,7 @@ def get_provider_config(tenant_id: str) -> dict | None:
     Includes ``ai_provider`` (the operator-configured AI identity) alongside the ACTIVE ``provider``
     so the registry/API can tell "what would AI use if switched on" apart from "what runs now".
     """
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             "select provider, ai_provider, allowed_destinations, timeout_seconds "
             "from tenant_provider_config where tenant_id = %s",
@@ -766,7 +773,7 @@ def set_provider_config(
     identity = (
         ai_provider if ai_provider is not None else (provider if provider != "none" else "none")
     )
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             """
             insert into tenant_provider_config
@@ -794,7 +801,7 @@ def set_active_provider(tenant_id: str, *, provider: str) -> bool:
     tenant has no config row (the operator has configured nothing), so the caller refuses to
     fabricate a destination rather than defaulting one in.
     """
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             "update tenant_provider_config set provider = %s, updated_at = now() "
             "where tenant_id = %s",
@@ -905,12 +912,16 @@ def list_connector_credentials(tenant_id: str) -> list[dict]:
         return cur.fetchall()
 
 
-# --- Tenant membership registry (A4): operator-managed config, like `tenants` (no RLS) ----------
+# --- Tenant membership registry (A4): operator-managed, RLS-backstopped since migration 0022 -----
 
 
 def provision_tenant_user(tenant_id: str, email: str, role: str) -> dict:
-    """Provision (or update) a client user's role within a tenant. Operator-managed registry."""
-    with connect() as conn, conn.cursor() as cur:
+    """Provision (or update) a client user's role within a tenant. Operator-managed registry.
+
+    Runs in the tenant's RLS context so the write is confined to that tenant by the database
+    (migration 0022 `with check`), not merely by this query's WHERE clause.
+    """
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             "insert into tenant_users (tenant_id, email, role) values (%s, %s, %s) "
             "on conflict (tenant_id, email) do update set role = excluded.role "
@@ -922,7 +933,7 @@ def provision_tenant_user(tenant_id: str, email: str, role: str) -> dict:
 
 def list_tenant_users(tenant_id: str) -> list[dict]:
     """Return the client users provisioned for a tenant (operator-only registry)."""
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             "select tenant_id, email, role, created_at from tenant_users "
             "where tenant_id = %s order by email",
@@ -932,8 +943,13 @@ def list_tenant_users(tenant_id: str) -> list[dict]:
 
 
 def find_tenant_user(email: str) -> dict | None:
-    """Resolve a user's tenant + role by email across the registry (demo sign-in support)."""
-    with connect() as conn, conn.cursor() as cur:
+    """Resolve a user's tenant + role by email at SIGN-IN — the one pre-auth read of this table.
+
+    No tenant context exists yet, so this uses the single-purpose ``auth_lookup`` grant (migration
+    0022): SELECT on this table only, with no visibility of any other tenant data. See
+    :func:`db.session.auth_lookup_transaction`.
+    """
+    with auth_lookup_transaction() as cur:
         cur.execute(
             "select tenant_id, email, role from tenant_users "
             "where lower(email) = lower(%s) limit 1",
@@ -1046,7 +1062,7 @@ def get_actions_for_case(
 
 def get_write_grant(tenant_id: str, action_type: str) -> bool:
     """Whether a tenant has opted into the write scope for an action type (default deny)."""
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             "select granted from response_grants where tenant_id = %s and action_type = %s",
             (tenant_id, action_type),
@@ -1057,7 +1073,7 @@ def get_write_grant(tenant_id: str, action_type: str) -> bool:
 
 def set_write_grant(tenant_id: str, action_type: str, granted: bool) -> None:
     """Operator-managed: opt a tenant into/out of a write scope (least-privilege, per action)."""
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             """
             insert into response_grants (tenant_id, action_type, granted)
@@ -1071,7 +1087,7 @@ def set_write_grant(tenant_id: str, action_type: str, granted: bool) -> None:
 
 def list_write_grants(tenant_id: str) -> dict[str, bool]:
     """Return the tenant's per-action write grants."""
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             "select action_type, granted from response_grants where tenant_id = %s",
             (tenant_id,),
@@ -1084,7 +1100,7 @@ def list_write_grants(tenant_id: str) -> dict[str, bool]:
 
 def get_autonomy_grant(tenant_id: str, action_type: str) -> dict | None:
     """Return one autonomy pre-authorisation row, or None (default = recommend-only)."""
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             "select tenant_id, action_type, mode, allow_disruptive, confidence_floor, "
             "authorized_by, version from autonomy_grants where tenant_id = %s and action_type = %s",
@@ -1095,7 +1111,7 @@ def get_autonomy_grant(tenant_id: str, action_type: str) -> dict | None:
 
 def list_autonomy_grants(tenant_id: str) -> list[dict]:
     """Return all autonomy pre-authorisations for a tenant."""
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             "select tenant_id, action_type, mode, allow_disruptive, confidence_floor, "
             "authorized_by, version from autonomy_grants where tenant_id = %s order by action_type",
@@ -1114,7 +1130,7 @@ def set_autonomy_grant(
     authorized_by: str | None = None,
 ) -> dict:
     """Upsert a per-tenant, per-action autonomy pre-authorisation; bumps the version. Returns it."""
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             """
             insert into autonomy_grants
@@ -1137,14 +1153,14 @@ def set_autonomy_grant(
 
 def list_critical_assets(tenant_id: str) -> set[str]:
     """Return the per-tenant set of assets OwlSOC may NEVER autonomously act on (Phase 9 §4)."""
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute("select asset from critical_assets where tenant_id = %s", (tenant_id,))
         return {row["asset"] for row in cur.fetchall()}
 
 
 def add_critical_asset(tenant_id: str, asset: str, note: str | None = None) -> None:
     """Tag an asset critical for a tenant (idempotent)."""
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             "insert into critical_assets (tenant_id, asset, note) values (%s, %s, %s) "
             "on conflict (tenant_id, asset) do update set note = excluded.note",
@@ -1153,7 +1169,7 @@ def add_critical_asset(tenant_id: str, asset: str, note: str | None = None) -> N
 
 
 def remove_critical_asset(tenant_id: str, asset: str) -> None:
-    with connect() as conn, conn.cursor() as cur:
+    with tenant_transaction(tenant_id) as cur:
         cur.execute(
             "delete from critical_assets where tenant_id = %s and asset = %s", (tenant_id, asset)
         )
@@ -1724,3 +1740,282 @@ def count_email_ledger(tenant_id: str) -> int:
     with tenant_transaction(tenant_id) as cur:
         cur.execute("select count(*) as n from email_send_ledger")
         return int(cur.fetchone()["n"])
+
+
+# =================================================================================================
+# Data governance (0021): per-tenant retention enforcement, audited offboarding, access review,
+# and AI-decision records. Every function is RLS-scoped through tenant_transaction, so a purge or
+# export can only ever touch the ONE tenant's own rows — never another tenant's (CLAUDE.md §7).
+# =================================================================================================
+
+# Operational data purged by the retention window, keyed by its own age column. Config, behavioural
+# baselines (entity_profiles), AI-validation feedback (feedback_signals) and the immutable audit log
+# are deliberately NOT age-purged — they are minimized records kept as security/validation evidence.
+RETENTION_TABLES: dict[str, str] = {
+    "alerts": "received_at",
+    "cases": "created_at",
+    "reports": "created_at",
+    "response_actions": "requested_at",
+    "recommendations": "created_at",
+    "asset_exposure_history": "observed_at",
+}
+
+# Every tenant-scoped table cleared on full offboarding. EXCLUDES audit_log (immutable — retained as
+# the compliance record, incl. the deletion event) and tenants (tombstoned via deleted_at).
+# Ordering is irrelevant: no tenant table has an intra-tenant FK — the only FK is to tenants(id).
+TENANT_DATA_TABLES: tuple[str, ...] = (
+    "alerts",
+    "cases",
+    "reports",
+    "response_actions",
+    "recommendations",
+    "feedback_signals",
+    "assets",
+    "asset_exposure_history",
+    "entity_profiles",
+    "connector_health",
+    "connector_credentials",
+    "email_send_ledger",
+    "operator_alerts",
+    "critical_assets",
+    "autonomy_grants",
+    "response_grants",
+    "tenant_provider_config",
+    "tenant_email_config",
+    "tenant_sso_config",
+    "tenant_users",
+    "tenant_data_retention",
+)
+
+
+def get_retention_policy(tenant_id: str) -> int | None:
+    """The tenant's operational-data retention window in days, or None (retain indefinitely)."""
+    with tenant_transaction(tenant_id) as cur:
+        cur.execute(
+            "select retention_days from tenant_data_retention where tenant_id = %s", (tenant_id,)
+        )
+        row = cur.fetchone()
+    return int(row["retention_days"]) if row else None
+
+
+def set_retention_policy(
+    tenant_id: str, retention_days: int, *, updated_by: str | None = None
+) -> None:
+    """Operator/client-configured retention window (>= 1 day). Upsert, RLS-scoped to the tenant."""
+    with tenant_transaction(tenant_id) as cur:
+        cur.execute(
+            """
+            insert into tenant_data_retention (tenant_id, retention_days, updated_by)
+            values (%s, %s, %s)
+            on conflict (tenant_id) do update set
+                retention_days = excluded.retention_days,
+                updated_by = excluded.updated_by,
+                updated_at = now()
+            """,
+            (tenant_id, retention_days, updated_by),
+        )
+
+
+def list_retention_policies() -> list[dict]:
+    """Operator: every tenant with a configured retention window (drives the scheduled enforcer)."""
+    with operator_transaction() as cur:
+        cur.execute("select tenant_id, retention_days from tenant_data_retention")
+        return cur.fetchall()
+
+
+def enforce_retention(tenant_id: str, *, now: datetime | None = None) -> dict:
+    """Purge operational data older than the tenant's retention window; no-op if no policy is set.
+
+    The audit log is NEVER touched (immutable / compliance retention). The purge itself is recorded
+    as an audit event (counts per table). Runs entirely inside the tenant's RLS context, so it can
+    only ever delete this tenant's own rows. Returns the per-table deleted counts.
+    """
+    days = get_retention_policy(tenant_id)
+    if days is None:
+        return {"tenant_id": tenant_id, "skipped": "no_retention_policy", "deleted": {}, "total": 0}
+    cutoff = (now or datetime.now(UTC)) - timedelta(days=days)
+    deleted: dict[str, int] = {}
+    with tenant_transaction(tenant_id) as cur:
+        for table, age_col in RETENTION_TABLES.items():
+            # Scope by tenant_id explicitly (not RLS alone): a retention purge must NEVER reach
+            # another tenant's rows even on a table that lacks the RLS backstop.
+            cur.execute(
+                sql.SQL("delete from {} where tenant_id = %s and {} < %s").format(
+                    sql.Identifier(table), sql.Identifier(age_col)
+                ),
+                (tenant_id, cutoff),
+            )
+            deleted[table] = cur.rowcount
+        total = sum(deleted.values())
+        cur.execute(
+            "insert into audit_log (tenant_id, actor, action, target, detail) "
+            "values (%s, %s, %s, %s, %s)",
+            (
+                tenant_id,
+                "system:retention",
+                "retention_enforced",
+                tenant_id,
+                Json(
+                    {
+                        "retention_days": days,
+                        "cutoff": cutoff.isoformat(),
+                        "deleted": deleted,
+                        "total": total,
+                    }
+                ),
+            ),
+        )
+    return {
+        "tenant_id": tenant_id,
+        "retention_days": days,
+        "cutoff": cutoff.isoformat(),
+        "deleted": deleted,
+        "total": total,
+    }
+
+
+def purge_tenant(tenant_id: str, *, actor: str, reason: str | None = None) -> dict:
+    """Offboard a tenant: DELETE all its substantive data, RETAIN the immutable audit log, tombstone
+    the tenant row (GDPR Art.17 erasure while preserving the audit trail auditors require).
+
+    The offboarding is audited FIRST (that row is retained even if the purge is interrupted). Every
+    delete runs under the tenant's RLS context, so it is structurally impossible to remove another
+    tenant's rows. Returns the per-table deleted counts. The tenants row is NOT physically removed —
+    it is marked ``deleted_at`` so the retained audit rows keep their FK integrity.
+    """
+    record_audit(
+        tenant_id,
+        actor=actor,
+        action="tenant_offboarded",
+        target=tenant_id,
+        detail={"reason": reason, "audit_retained": True},
+    )
+    deleted: dict[str, int] = {}
+    with tenant_transaction(tenant_id) as cur:
+        for table in TENANT_DATA_TABLES:
+            cur.execute(
+                sql.SQL("delete from {} where tenant_id = %s").format(sql.Identifier(table)),
+                (tenant_id,),
+            )
+            deleted[table] = cur.rowcount
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            "update tenants set deleted_at = now() where id = %s and deleted_at is null",
+            (tenant_id,),
+        )
+    return {
+        "tenant_id": tenant_id,
+        "deleted": deleted,
+        "total": sum(deleted.values()),
+        "audit_retained": True,
+    }
+
+
+def count_tenant_data_rows(tenant_id: str) -> dict[str, int]:
+    """Rows remaining per tenant-data table (excludes the retained audit_log) — for offboarding
+    verification and tests. RLS-scoped, so it counts only this tenant's visible rows."""
+    counts: dict[str, int] = {}
+    with tenant_transaction(tenant_id) as cur:
+        for table in TENANT_DATA_TABLES:
+            # Explicit tenant filter as well as the RLS context — the codebase convention is to
+            # scope in the query, so a table without RLS (the membership registry) stays correct.
+            cur.execute(
+                sql.SQL("select count(*) as n from {} where tenant_id = %s").format(
+                    sql.Identifier(table)
+                ),
+                (tenant_id,),
+            )
+            counts[table] = int(cur.fetchone()["n"])
+    return counts
+
+
+def list_access_review(tenant_id: str) -> list[dict]:
+    """Access-review evidence (ISO 27001 A.5.18): who may act in this tenant, at what role, and when
+    they were last active. Users/roles come from the operator-managed membership registry; last
+    activity is derived from the immutable audit log (the newest action by that email). Cross-tenant
+    OPERATOR accounts are not tenant members and are surfaced by a separate operator access review.
+    """
+    with tenant_transaction(tenant_id) as cur:
+        cur.execute(
+            """
+            select u.email, u.role, u.created_at,
+                   (select max(a.occurred_at) from audit_log a
+                     where a.tenant_id = u.tenant_id and a.actor = u.email) as last_activity_at
+              from tenant_users u
+             where u.tenant_id = %s
+             order by u.role, u.email
+            """,
+            (tenant_id,),
+        )
+        return cur.fetchall()
+
+
+_AI_DECISION_SELECT = """
+    select c.id as case_id, c.created_at, c.title, c.severity, c.priority, c.score,
+           c.triage->>'verdict_source'   as verdict_source,
+           c.triage->>'is_true_positive' as ai_is_true_positive,
+           c.triage->>'confidence'       as ai_confidence,
+           c.attack_techniques,
+           (select coalesce(jsonb_agg(jsonb_build_object(
+                'type', a.type, 'target', a.target_entity, 'status', a.status,
+                'recommended_by', a.recommended_by, 'decided_by', a.decided_by,
+                'decided_at', a.decided_at, 'executed_at', a.executed_at) order by a.requested_at),
+                '[]'::jsonb)
+              from response_actions a where a.tenant_id = c.tenant_id and a.case_id = c.id
+           ) as human_actions,
+           (select coalesce(jsonb_agg(jsonb_build_object(
+                'is_true_positive', f.is_true_positive, 'submitted_by', f.submitted_by,
+                'submitted_at', f.submitted_at, 'note', f.note) order by f.submitted_at),
+                '[]'::jsonb)
+              from feedback_signals f where f.tenant_id = c.tenant_id and f.dedup_key = c.dedup_key
+           ) as human_feedback
+      from cases c
+"""
+
+
+def count_ai_decision_records(tenant_id: str, *, start=None, end=None) -> int:
+    """How many AI-decision records fall in the window — the honest total for an export."""
+    clauses, params = [], []
+    if start is not None:
+        clauses.append("created_at >= %s")
+        params.append(start)
+    if end is not None:
+        clauses.append("created_at < %s")
+        params.append(end)
+    where = (" where " + " and ".join(clauses)) if clauses else ""
+    with tenant_transaction(tenant_id) as cur:
+        cur.execute(f"select count(*) as n from cases{where}", tuple(params))
+        return int(cur.fetchone()["n"])
+
+
+def iter_ai_decision_records(tenant_id: str, *, start=None, end=None, batch: int = 500):
+    """Stream per-case AI-decision records for ISO 42001 traceability/validation evidence: the AI
+    verdict (source, is_true_positive, confidence), techniques, the human oversight actions
+    (approve/reject, who + when — never the AI), and the analyst feedback (true/false-positive
+    override). Keyset-paged on (created_at, id) so a large export is a stable, RLS-scoped snapshot.
+    """
+    clauses = ["(c.created_at, c.id) > (%s, %s)"]
+    base: list = [datetime.min.replace(tzinfo=UTC), UUID(int=0)]
+    if start is not None:
+        clauses.append("c.created_at >= %s")
+        base.append(start)
+    if end is not None:
+        clauses.append("c.created_at < %s")
+        base.append(end)
+    last_created = datetime.min.replace(tzinfo=UTC)
+    last_id = UUID(int=0)
+    while True:
+        params = [last_created, last_id, *base[2:]]
+        with tenant_transaction(tenant_id) as cur:
+            cur.execute(
+                f"{_AI_DECISION_SELECT} where {' and '.join(clauses)} "
+                "order by c.created_at asc, c.id asc limit %s",
+                (*params, batch),
+            )
+            rows = cur.fetchall()
+        if not rows:
+            return
+        for row in rows:
+            last_created = row["created_at"]
+            last_id = row["case_id"]
+            yield row

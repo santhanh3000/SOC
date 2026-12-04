@@ -1,528 +1,295 @@
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 
 import { enter, progress } from "../anim";
-import { Backdrop } from "../components/Backdrop";
-import { Lockup, OwlMark, Wordmark } from "../components/Brand";
-import { Body, Eyebrow, H, IllustrativeTag, Mono, Panel } from "../components/ui";
+import { Wordmark } from "../components/Brand";
+import { Body, Eyebrow, H, Mono, Panel } from "../components/ui";
 import { alpha, C } from "../theme";
 
-// Deterministic pseudo-random so the alert flood is identical on every render.
-const rand = (i: number) => {
-  const x = Math.sin(i * 12.9898) * 43758.5453;
-  return x - Math.floor(x);
+// Flat, typography-led look: no glows, no pulsing rings, no gradients. One accent colour, used
+// sparingly. Scenes hard-cut or fade quickly so the piece keeps its pace.
+
+const Canvas: React.FC<{ children: React.ReactNode; pad?: string }> = ({ children, pad = "120px 84px" }) => (
+  <AbsoluteFill style={{ backgroundColor: C.bg, padding: pad }}>{children}</AbsoluteFill>
+);
+
+/** A line that rises out of a mask, the way editorial title cards do. */
+const Line: React.FC<{
+  delay: number;
+  size: number;
+  color?: string;
+  children: React.ReactNode;
+  weight?: number;
+}> = ({ delay, size, color = C.ink, children, weight = 700 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = progress(frame, fps, delay, delay + 0.5, Easing.bezier(0.2, 0.8, 0.2, 1));
+  return (
+    <div style={{ overflow: "hidden", paddingBottom: 6 }}>
+      <div
+        style={{
+          transform: `translateY(${(1 - p) * 110}%)`,
+          fontFamily: "inherit",
+          fontSize: size,
+          fontWeight: weight,
+          lineHeight: 1.04,
+          letterSpacing: "-0.02em",
+          color,
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
 };
 
-const SEV = [C.sevCritical, C.sevHigh, C.sevMedium, C.sevLow, C.sevInfo];
-
-/** Scene 1 — hook: an alert flood, then the line that lands. */
+/** Scene 1 — hook. A specific, uncomfortable moment the viewer recognises, then the question. */
 export const Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const dim = interpolate(frame, [2.2 * fps, 3.2 * fps], [1, 0.25], {
+  const out = interpolate(frame, [3.4 * fps, 3.9 * fps], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-
   return (
-    <Backdrop>
-      <AbsoluteFill style={{ padding: "150px 60px 0", opacity: dim }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          {Array.from({ length: 16 }).map((_, i) => {
-            const r = rand(i + 1);
-            const appear = progress(frame, fps, r * 1.6, r * 1.6 + 0.4);
-            const sev = SEV[Math.min(4, Math.floor(r * 5))];
-            return (
-              <div
-                key={i}
-                style={{
-                  opacity: appear,
-                  transform: `translateX(${(1 - appear) * -40}px)`,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 16,
-                  height: 58,
-                  borderRadius: 12,
-                  padding: "0 20px",
-                  background: C.surface,
-                  border: `1px solid ${alpha(sev, 0.35)}`,
-                }}
-              >
-                <span style={{ width: 12, height: 12, borderRadius: 9999, background: sev }} />
-                <span style={{ flex: 1, height: 8, borderRadius: 9999, background: alpha(C.inkFaint, 0.4) }} />
-                <span style={{ width: 120, height: 8, borderRadius: 9999, background: alpha(C.inkFaint, 0.25) }} />
-              </div>
-            );
-          })}
+    <Canvas>
+      <div style={{ opacity: out, height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+        <div style={enter(frame, fps, 0, 0.4, 0)}>
+          <Mono size={26} color={C.inkMuted}>
+            NIGHT SHIFT · 02:14
+          </Mono>
         </div>
-      </AbsoluteFill>
-
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 70 }}>
-        <div
-          style={{
-            ...enter(frame, fps, 2.6, 0.7),
-            textAlign: "center",
-            background: alpha(C.bg, 0.82),
-            borderRadius: 28,
-            padding: "56px 60px",
-            boxShadow: `0 0 120px 60px ${alpha(C.bg, 0.82)}`,
-          }}
-        >
-          <H size={112} style={{ lineHeight: 1.04 }}>
-            Thousands of alerts.
-          </H>
-          <H size={112} style={{ lineHeight: 1.04, color: C.inkMuted }}>
-            Not enough analysts.
-          </H>
-          <Body size={36} style={{ marginTop: 30 }}>
-            Most never get a real investigation.
-          </Body>
+        <div>
+          <Line delay={0.2} size={150} color={C.ink}>
+            It's 2:14 a.m.
+          </Line>
+          <Line delay={1.0} size={150} color={C.inkMuted}>
+            An alert fired.
+          </Line>
+          <Line delay={2.0} size={150} color={C.accent}>
+            Who's on it?
+          </Line>
         </div>
-      </AbsoluteFill>
-    </Backdrop>
+      </div>
+    </Canvas>
   );
 };
 
-const SOURCES = ["Microsoft Sentinel", "Microsoft Defender", "AWS Security Hub"];
+/** Scene 2 — the problem, stated plainly. */
+export const Problem: React.FC = () => (
+  <Canvas>
+    <div style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+      <Line delay={0} size={104}>
+        Alerts arrive
+      </Line>
+      <Line delay={0.5} size={104}>
+        faster than teams
+      </Line>
+      <Line delay={1.0} size={104} color={C.inkMuted}>
+        can investigate.
+      </Line>
+    </div>
+  </Canvas>
+);
 
-/** Scene 2 — connect (read-only) and the pipeline into one AI analyst layer. */
-export const Flow: React.FC = () => {
+const EVENTS = [
+  { t: "02:14", label: "Sign-in from an unfamiliar country", tech: "T1078" },
+  { t: "02:16", label: "Inbox forwarding rule created", tech: "T1114.003" },
+  { t: "02:19", label: "Mailbox items read in bulk", tech: "T1114" },
+];
+
+/** Scene 3 — the solution: a finished investigation in minutes, read-only, on your own tools. */
+export const Solution: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pulse = 1 + 0.05 * Math.sin((frame / fps) * ((2 * Math.PI) / 1.6));
-  const lineP = progress(frame, fps, 1.4, 2.6);
-  const outP = progress(frame, fps, 3.2, 4.0);
-
+  const conf = progress(frame, fps, 1.2, 2.6, Easing.out(Easing.cubic));
   return (
-    <Backdrop>
-      <AbsoluteFill style={{ alignItems: "center", padding: "130px 80px 0" }}>
-        <div style={{ ...enter(frame, fps, 0, 0.6, 0), textAlign: "center" }}>
-          <Eyebrow color={C.accent}>Connect · read-only</Eyebrow>
-          <H size={70} style={{ marginTop: 18 }}>
-            Plugs into the tools you already run.
-          </H>
+    <Canvas pad="110px 84px">
+      <div style={enter(frame, fps, 0, 0.5, 0)}>
+        <Eyebrow color={C.accent}>OwlSOC · investigated in minutes</Eyebrow>
+      </div>
+      <div style={{ marginTop: 22 }}>
+        <Line delay={0.1} size={80}>
+          Every alert, investigated.
+        </Line>
+      </div>
+
+      <Panel pad={40} style={{ marginTop: 56, ...enter(frame, fps, 0.6, 0.6, 30) }}>
+        <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+          <span style={{ fontSize: 24, fontWeight: 600, color: C.sevHigh }}>▲ High</span>
+          <span style={{ color: C.borderStrong }}>|</span>
+          <span style={{ fontSize: 24, fontWeight: 600, color: C.danger }}>◉ True positive</span>
+        </div>
+        <div style={{ fontSize: 44, fontWeight: 700, color: C.ink, marginTop: 20, lineHeight: 1.2, letterSpacing: "-0.01em" }}>
+          Suspicious sign-in, then a new inbox rule
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 22, marginTop: 60, width: "100%" }}>
-          {SOURCES.map((s, i) => (
+        <div style={{ marginTop: 34, display: "flex", alignItems: "center", gap: 22 }}>
+          <div style={{ flex: 1, height: 6, background: C.surface3, borderRadius: 3 }}>
+            <div style={{ width: `${conf * 86}%`, height: "100%", background: C.accent, borderRadius: 3 }} />
+          </div>
+          <Mono size={24} color={C.ink}>
+            {`${Math.round(conf * 86)}% confidence`}
+          </Mono>
+        </div>
+
+        <div style={{ marginTop: 36, display: "flex", flexDirection: "column", gap: 20 }}>
+          {EVENTS.map((e, i) => (
             <div
-              key={s}
+              key={e.t}
               style={{
-                ...enter(frame, fps, 0.3 + i * 0.22, 0.5, 14),
+                ...enter(frame, fps, 1.8 + i * 0.5, 0.45, 12),
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "space-between",
-                background: C.surface,
-                border: `1px solid ${C.border}`,
-                borderRadius: 18,
-                padding: "26px 34px",
+                gap: 20,
+                borderTop: `1px solid ${C.border}`,
+                paddingTop: 18,
               }}
             >
-              <span style={{ fontFamily: "inherit", fontSize: 34, fontWeight: 600, color: C.ink }}>{s}</span>
-              <span
-                style={{
-                  fontSize: 22,
-                  color: C.ok,
-                  background: alpha(C.ok, 0.1),
-                  borderRadius: 9999,
-                  padding: "6px 16px",
-                }}
-              >
-                ● connected
-              </span>
+              <Mono size={22} color={C.accent}>
+                {e.t}
+              </Mono>
+              <span style={{ flex: 1, fontSize: 28, color: C.ink }}>{e.label}</span>
+              <Mono size={22} color={C.owl}>
+                {e.tech}
+              </Mono>
             </div>
           ))}
         </div>
+      </Panel>
 
-        {/* connector line */}
-        <div
-          style={{
-            width: 4,
-            height: 110 * lineP,
-            background: `linear-gradient(${C.accent}, ${alpha(C.accent, 0.2)})`,
-            borderRadius: 4,
-            marginTop: 10,
-          }}
-        />
-
-        <div
-          style={{
-            position: "relative",
-            marginTop: 20,
-            opacity: lineP,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 230,
-            height: 230,
-          }}
-        >
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              borderRadius: 9999,
-              border: `2px solid ${alpha(C.accent, 0.5)}`,
-              transform: `scale(${pulse})`,
-            }}
-          />
-          <OwlMark size={170} />
-        </div>
-
-        <div style={{ ...enter(frame, fps, 2.8, 0.6, 14), marginTop: 26 }}>
-          <Wordmark size={60} />
-        </div>
-        <div style={{ ...enter(frame, fps, 2.8, 0.6, 14), textAlign: "center", marginTop: 6 }}>
-          <Body size={34} color={C.inkMuted}>
-            Triage · investigation · report — automatically.
-          </Body>
-        </div>
-
-        <div
-          style={{
-            opacity: outP,
-            transform: `translateY(${(1 - outP) * 16}px)`,
-            marginTop: 40,
-            display: "flex",
-            gap: 14,
-          }}
-        >
-          {["Triage", "Investigate", "Report"].map((t) => (
-            <span
-              key={t}
-              style={{
-                fontSize: 26,
-                fontWeight: 600,
-                color: C.accentInk,
-                background: C.accent,
-                borderRadius: 12,
-                padding: "12px 22px",
-              }}
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </AbsoluteFill>
-    </Backdrop>
+      <div style={{ ...enter(frame, fps, 3.8, 0.5, 12), marginTop: 44 }}>
+        <Body size={34} color={C.ink} style={{ fontWeight: 600 }}>
+          Works with Microsoft Sentinel, Defender and AWS Security Hub.
+        </Body>
+      </div>
+    </Canvas>
   );
 };
 
-/** Scene 3 — the investigation: a verdict, calibrated confidence, and an evidence-linked timeline. */
-export const Case: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const conf = progress(frame, fps, 1.6, 3.2, Easing.out(Easing.cubic));
-  const events = [
-    { t: "09:12", label: "Sign-in from an unfamiliar location", tech: "T1078" },
-    { t: "09:14", label: "Inbox forwarding rule created", tech: "T1114.003" },
-    { t: "09:19", label: "Mailbox items accessed in bulk", tech: "T1114" },
-  ];
-
-  return (
-    <Backdrop>
-      <AbsoluteFill style={{ padding: "120px 80px 0" }}>
-        <div style={{ ...enter(frame, fps, 0, 0.6, 0) }}>
-          <Eyebrow color={C.accent}>Investigate · automatic</Eyebrow>
-          <H size={64} style={{ marginTop: 16 }}>
-            From alert to verdict in minutes.
-          </H>
-        </div>
-
-        <Panel pad={36} style={{ marginTop: 48, ...enter(frame, fps, 0.6, 0.7, 26) }}>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <span
-              style={{
-                fontSize: 22,
-                color: C.sevHigh,
-                background: alpha(C.sevHigh, 0.12),
-                borderRadius: 9999,
-                padding: "6px 16px",
-                boxShadow: `inset 0 0 0 1px ${alpha(C.sevHigh, 0.35)}`,
-              }}
-            >
-              ▲ High
-            </span>
-            <span
-              style={{
-                fontSize: 22,
-                color: C.danger,
-                background: alpha(C.danger, 0.12),
-                borderRadius: 9999,
-                padding: "6px 16px",
-                boxShadow: `inset 0 0 0 1px ${alpha(C.danger, 0.35)}`,
-              }}
-            >
-              ◉ True positive
-            </span>
-          </div>
-          <div style={{ fontSize: 40, fontWeight: 700, color: C.ink, marginTop: 22, lineHeight: 1.2 }}>
-            Suspicious sign-in followed by a new inbox rule
-          </div>
-          <Mono size={20} color={C.inkMuted}>
-            incident · acct j.doe@contoso.example
-          </Mono>
-
-          <div style={{ marginTop: 30 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: C.inkMuted }}>
-              <span>Confidence</span>
-              <span style={{ color: C.ink, fontWeight: 600 }}>{Math.round(conf * 86)}%</span>
-            </div>
-            <div style={{ height: 12, borderRadius: 9999, background: C.surface3, marginTop: 12 }}>
-              <div
-                style={{
-                  width: `${conf * 86}%`,
-                  height: "100%",
-                  borderRadius: 9999,
-                  background: C.accent,
-                }}
-              />
-            </div>
-          </div>
-
-          <div style={{ marginTop: 34, display: "flex", flexDirection: "column", gap: 18 }}>
-            {events.map((e, i) => {
-              const d = 2.0 + i * 0.7;
-              return (
-                <div
-                  key={e.t}
-                  style={{
-                    ...enter(frame, fps, d, 0.5, 12),
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 18,
-                    fontSize: 27,
-                    color: C.ink,
-                  }}
-                >
-                  <Mono size={20} color={C.accent}>
-                    {e.t}
-                  </Mono>
-                  <span style={{ flex: 1 }}>{e.label}</span>
-                  <Mono size={20} color={C.owl}>
-                    {e.tech}
-                  </Mono>
-                </div>
-              );
-            })}
-          </div>
-        </Panel>
-
-        <div style={{ ...enter(frame, fps, 4.6, 0.6, 14), marginTop: 36 }}>
-          <Body size={34} color={C.ink} style={{ fontWeight: 600 }}>
-            Every claim traces back to its source — so you can verify it in your own tools.
-          </Body>
-        </div>
-        <div style={{ ...enter(frame, fps, 4.6, 0.6, 14), marginTop: 26 }}>
-          <IllustrativeTag />
-        </div>
-      </AbsoluteFill>
-    </Backdrop>
-  );
-};
-
-/** Scene 4 — the human gate: AI recommends, a person approves, the action is audited. */
+/** Scene 4 — the human gate: nothing is contained without a person. */
 export const Approve: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const clickAt = 2.8 * fps;
+  const clickAt = 2.6 * fps;
   const clicked = frame >= clickAt;
-  // Cursor centre, in the action container's coordinates (Approve button ≈ x 794, y 291).
-  const cursorX = interpolate(frame, [1.2 * fps, clickAt], [480, 794], {
+  // Cursor centre, in the action card's coordinates (Approve button ≈ x 794, y 291).
+  const t = interpolate(frame, [1.0 * fps, clickAt], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.cubic),
   });
-  const cursorY = interpolate(frame, [1.2 * fps, clickAt], [430, 291], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.cubic),
-  });
-  const pressed = clicked && frame < clickAt + 6;
+  const cursorX = 480 + (794 - 480) * t;
+  const cursorY = 430 + (291 - 430) * t;
 
   return (
-    <Backdrop>
-      <AbsoluteFill style={{ padding: "120px 80px 0" }}>
-        <div style={enter(frame, fps, 0, 0.6, 0)}>
-          <Eyebrow color={C.accent}>Respond · human approval</Eyebrow>
-          <H size={64} style={{ marginTop: 16 }}>
-            Nothing is contained without a person.
-          </H>
-        </div>
+    <Canvas pad="110px 84px">
+      <Line delay={0} size={80}>
+        Nothing is contained
+      </Line>
+      <Line delay={0.4} size={80} color={C.inkMuted}>
+        without a person.
+      </Line>
 
-        <div style={{ position: "relative", marginTop: 52, ...enter(frame, fps, 0.5, 0.7, 26) }}>
-          <Panel pad={36}>
-            <div style={{ fontSize: 22, color: C.inkFaint, letterSpacing: "0.12em", textTransform: "uppercase" }}>
-              Recommended action
-            </div>
-            <div style={{ fontSize: 38, fontWeight: 700, color: C.ink, marginTop: 14, lineHeight: 1.25 }}>
-              Reset credentials and revoke active sessions for j.doe@contoso.example
-            </div>
-            <div style={{ marginTop: 22, display: "flex", gap: 14, alignItems: "center" }}>
-              <span
-                style={{
-                  fontSize: 22,
-                  color: clicked ? C.ok : C.sevMedium,
-                  background: alpha(clicked ? C.ok : C.sevMedium, 0.12),
-                  borderRadius: 9999,
-                  padding: "6px 16px",
-                }}
-              >
-                {clicked ? "✓ Approved by analyst" : "◆ Awaiting approval"}
-              </span>
-            </div>
-            <div
+      <div style={{ position: "relative", marginTop: 60, ...enter(frame, fps, 0.6, 0.6, 24) }}>
+        <Panel pad={40}>
+          <Eyebrow>Recommended action</Eyebrow>
+          <div style={{ fontSize: 40, fontWeight: 700, color: C.ink, marginTop: 16, lineHeight: 1.25 }}>
+            Reset credentials and revoke sessions for j.doe@contoso.example
+          </div>
+          <div style={{ marginTop: 26 }}>
+            <Mono size={22} color={clicked ? C.ok : C.sevMedium}>
+              {clicked ? "APPROVED · analyst · logged" : "AWAITING APPROVAL"}
+            </Mono>
+          </div>
+          <div style={{ marginTop: 30, display: "flex", justifyContent: "flex-end", gap: 16 }}>
+            <span style={{ fontSize: 28, fontWeight: 600, color: C.ink, border: `1px solid ${C.borderStrong}`, borderRadius: 8, padding: "16px 32px" }}>
+              Dismiss
+            </span>
+            <span
               style={{
-                marginTop: 28,
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 16,
+                fontSize: 28,
+                fontWeight: 700,
+                color: C.accentInk,
+                background: clicked ? C.ok : C.accent,
+                borderRadius: 8,
+                padding: "16px 36px",
               }}
             >
-              <span
-                style={{
-                  fontSize: 28,
-                  fontWeight: 600,
-                  color: C.ink,
-                  border: `1px solid ${C.borderStrong}`,
-                  borderRadius: 14,
-                  padding: "16px 32px",
-                }}
-              >
-                Dismiss
-              </span>
-              <span
-                style={{
-                  fontSize: 28,
-                  fontWeight: 700,
-                  color: C.accentInk,
-                  background: clicked ? C.ok : C.accent,
-                  borderRadius: 14,
-                  padding: "16px 36px",
-                  transform: pressed ? "scale(0.96)" : "scale(1)",
-                }}
-              >
-                {clicked ? "Approved" : "Approve"}
-              </span>
-            </div>
-          </Panel>
+              {clicked ? "Approved" : "Approve"}
+            </span>
+          </div>
+        </Panel>
+        <div
+          style={{
+            position: "absolute",
+            left: cursorX - 12,
+            top: cursorY - 12,
+            width: 24,
+            height: 24,
+            borderRadius: 9999,
+            background: C.ink,
+            border: `3px solid ${C.bg}`,
+            opacity: frame >= 1.0 * fps ? 1 : 0,
+          }}
+        />
+      </div>
 
-          {/* cursor */}
-          <div
-            style={{
-              position: "absolute",
-              left: cursorX - 17,
-              top: cursorY - 17,
-              width: 34,
-              height: 34,
-              borderRadius: 9999,
-              background: alpha("#FFFFFF", 0.9),
-              boxShadow: `0 0 0 6px ${alpha(C.accent, pressed ? 0.5 : 0.2)}`,
-              opacity: frame >= 1.2 * fps ? 1 : 0,
-            }}
-          />
-        </div>
-
-        <div style={{ ...enter(frame, fps, clickAt / fps + 0.4, 0.6, 14), marginTop: 44 }}>
-          <Body size={34} color={C.ink} style={{ fontWeight: 600 }}>
-            One click — and every action is immutably audited.
-          </Body>
-        </div>
-      </AbsoluteFill>
-    </Backdrop>
+      <div style={{ ...enter(frame, fps, clickAt / fps + 0.3, 0.5, 12), marginTop: 46 }}>
+        <Body size={34} color={C.ink} style={{ fontWeight: 600 }}>
+          Every decision is recorded.
+        </Body>
+      </div>
+    </Canvas>
   );
 };
 
-const PILLARS = [
-  { h: "Read-only", s: "Least-privilege connectors. No write access by default." },
-  { h: "Human-approved", s: "A hard rule, not a setting. Containment waits for a person." },
-  { h: "Audited", s: "Every connector call, model action and response is recorded." },
-];
+const PILLARS = ["Read-only.", "Human-approved.", "Audited."];
 
-/** Scene 5 — trust pillars. */
+/** Scene 5 — trust, as three plain statements. */
 export const Proof: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
-    <Backdrop>
-      <AbsoluteFill style={{ padding: "130px 80px 0", justifyContent: "flex-start" }}>
-        <div style={enter(frame, fps, 0, 0.6, 0)}>
-          <Eyebrow color={C.accent}>Built to be trusted</Eyebrow>
-          <H size={66} style={{ marginTop: 16 }}>
-            Your SOC, under your control.
-          </H>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 26, marginTop: 56 }}>
-          {PILLARS.map((p, i) => (
-            <Panel key={p.h} pad={34} style={enter(frame, fps, 0.5 + i * 0.4, 0.6, 22)}>
-              <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
-                <span
-                  style={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: 9999,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: 28,
-                    color: C.accentInk,
-                    background: C.accent,
-                    flexShrink: 0,
-                  }}
-                >
-                  ✓
-                </span>
-                <div>
-                  <div style={{ fontSize: 40, fontWeight: 700, color: C.ink }}>{p.h}</div>
-                  <div style={{ fontSize: 26, color: C.inkMuted, marginTop: 6, lineHeight: 1.4 }}>{p.s}</div>
-                </div>
-              </div>
-            </Panel>
-          ))}
-        </div>
-      </AbsoluteFill>
-    </Backdrop>
+    <Canvas>
+      <div style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        {PILLARS.map((p, i) => (
+          <div key={p} style={{ borderTop: `1px solid ${C.border}`, padding: "26px 0" }}>
+            <div style={{ ...enter(frame, fps, 0.2 + i * 0.45, 0.5, 18) }}>
+              <H size={104} style={{ color: i === 1 ? C.accent : C.ink }}>
+                {p}
+              </H>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Canvas>
   );
 };
 
-/** Scene 6 — payoff + pilot CTA. No price or refund terms: those are not yet confirmed in writing. */
+/** Scene 6 — end card. Pilot offer stated without price or refund terms (not yet confirmed). */
 export const CTA: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
-    <Backdrop>
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 80 }}>
-        <div style={enter(frame, fps, 0.2, 0.7, 0)}>
-          <Lockup markSize={120} wordSize={88} gap={26} />
+    <Canvas>
+      <div style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <div style={enter(frame, fps, 0, 0.5, 0)}>
+          <Wordmark size={64} />
         </div>
-        <div style={{ ...enter(frame, fps, 0.8, 0.7), textAlign: "center", marginTop: 56 }}>
-          <H size={80} style={{ lineHeight: 1.12 }}>
-            Analyst-grade investigations
-            <br />
-            <span style={{ color: C.accent }}>in minutes — 24/7.</span>
-          </H>
+        <div style={{ marginTop: 64 }}>
+          <Line delay={0.4} size={92}>
+            Investigations in minutes.
+          </Line>
+          <Line delay={0.9} size={92} color={C.accent}>
+            24/7.
+          </Line>
         </div>
-        <div style={{ ...enter(frame, fps, 1.8, 0.6, 22), marginTop: 60 }}>
-          <span
-            style={{
-              display: "inline-block",
-              fontSize: 38,
-              fontWeight: 700,
-              color: C.accentInk,
-              background: C.accent,
-              borderRadius: 16,
-              padding: "24px 50px",
-              boxShadow: `0 0 80px ${alpha(C.accent, 0.3)}`,
-            }}
-          >
-            Book a pilot →
-          </span>
-        </div>
-        <div style={{ ...enter(frame, fps, 2.4, 0.6, 10), marginTop: 30 }}>
-          <Body size={34} color={C.ink} style={{ fontWeight: 600 }}>
-            owlsoc.com
+        <div style={{ ...enter(frame, fps, 1.8, 0.5, 14), marginTop: 56 }}>
+          <Body size={36} color={C.ink} style={{ fontWeight: 600 }}>
+            Request a pilot at owlsoc.com
           </Body>
         </div>
-      </AbsoluteFill>
-    </Backdrop>
+      </div>
+    </Canvas>
   );
 };

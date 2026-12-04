@@ -67,7 +67,7 @@ export default async function AssetsPage({ searchParams }: { searchParams: Promi
           ·{" "}
           {summary.exposure_available
             ? "exposure feed available"
-            : "exposure feed not available for this tenant"}
+            : "exposure feed not available"}
         </p>
       </div>
 
@@ -96,7 +96,7 @@ export default async function AssetsPage({ searchParams }: { searchParams: Promi
 
           {!summary.exposure_available ? (
             <p className="rounded-md border border-warn/30 bg-warn/10 px-3 py-2 text-xs text-warn">
-              This tenant has no exposure / EASM feed connected, so internet-facing status is shown
+              No exposure / EASM feed is connected, so internet-facing status is shown
               as <strong>unknown</strong> rather than guessed. Asset inventory is still tracked.
             </p>
           ) : null}

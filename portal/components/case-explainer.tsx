@@ -56,7 +56,7 @@ export function CaseExplainer({ caseDetail }: { caseDetail: CaseDetail }) {
     <section className="rounded-lg border border-accent/40 bg-accent/10/40 p-4">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
-          In plain language
+          Plain-language summary
         </h2>
         {caseDetail.degraded ? <DegradedBadge /> : null}
       </div>

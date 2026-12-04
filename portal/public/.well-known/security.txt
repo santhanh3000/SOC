@@ -1,0 +1,11 @@
+# OwlSOC — security contact / vulnerability disclosure (RFC 9116)
+# Served at https://<your-owlsoc-domain>/.well-known/security.txt
+#
+# Update Contact, Canonical and Expires before go-live, then re-check Expires annually
+# (an expired security.txt is worse than none — it signals an unmaintained programme).
+
+Contact: mailto:security@owlsoc.com
+Policy: https://owlsoc.com/security/disclosure
+Preferred-Languages: en
+Canonical: https://owlsoc.com/.well-known/security.txt
+Expires: 2027-01-01T00:00:00.000Z

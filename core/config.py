@@ -62,9 +62,14 @@ class Settings(BaseSettings):
     ingest_interval_seconds: float = 300.0  # pull new alerts every 5 minutes
     baseline_interval_seconds: float = 3600.0  # refresh entity baselines hourly
     asset_interval_seconds: float = 21600.0  # refresh asset inventory + exposure every 6 hours
+    retention_interval_seconds: float = 86400.0  # enforce data-retention windows daily
     scheduler_ingest_enabled: bool = True
     scheduler_baseline_enabled: bool = True
     scheduler_assets_enabled: bool = False  # assets need a Defender licence — off unless enabled
+    # Retention enforcement DELETES data, so it is opt-in: off unless deliberately enabled. It only
+    # ever acts on tenants that have set a retention window (others are a no-op), and never touches
+    # the immutable audit log.
+    scheduler_retention_enabled: bool = False
     scheduler_alert_after_failures: int = 2  # consecutive failed runs before an operator alert
 
     # Per-tenant connector credential encryption (A4 / REMEDIATE). A urlsafe-base64 32-byte Fernet
@@ -107,6 +112,19 @@ class Settings(BaseSettings):
 
     # Per-principal request budget (fixed window, in-process). Defence-in-depth, not a WAF.
     rate_limit_per_minute: int = 240
+    # Hard ceiling on a request body. Every API body is small control-plane JSON — connector
+    # ingestion is a PULL, never pushed through the request body — so 2 MiB is generous. Sized
+    # against the real edge/proxy limit before changing (GAP-HUNT BODY-CAP-01).
+    max_request_body_bytes: int = 2 * 1024 * 1024
+    # Per-account failed-authentication budget (brute-force / credential-stuffing defence). The
+    # lockout is self-healing so a griefer cannot permanently deny a real user their account.
+    # Byte ceiling on a single investigation tool result before it enters the model's context.
+    # Derived from the real projection (<=50 rows x 6 short scalar fields); bounds a pathological
+    # or hostile field value so it cannot inflate context cost or carry control sequences onward.
+    investigation_max_tool_result_bytes: int = 64 * 1024
+    auth_max_failed_attempts: int = 5
+    auth_failed_attempt_window_seconds: float = 900.0  # 15 min to accumulate the failures
+    auth_lockout_seconds: float = 900.0  # 15 min cooling-off, then it clears itself
 
     # Global response kill-switch (Phase 8). When true, NO containment action executes anywhere —
     # recommendations and approvals still flow, but execution is halted. Safety override.

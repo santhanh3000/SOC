@@ -10,7 +10,9 @@ always (CLAUDE.md §7).
 
 from __future__ import annotations
 
+import json
 import logging
+import re
 from collections.abc import Callable
 from typing import Protocol
 
@@ -25,6 +27,77 @@ _ALLOWED_TOOLS = (
     "get_baseline_context",
     "lookup_threat_intel",
 )
+
+
+# --- Output bounding (ECC agent-security-hardening §5) -------------------------------------------
+# Tool output crosses a trust boundary: it is assembled from the CLIENT'S OWN connector data and
+# then placed into the model's context. The tools already project to a fixed set of scalar fields
+# and cap the row count, but the individual field VALUES are unbounded strings — a pathological or
+# hostile event can therefore inflate the model context (cost + a lost investigation) and carry
+# terminal-control sequences onward into logs and reports. Bound it at the producing boundary.
+
+# Ceiling no deployment may raise. The default below is derived from the real projection
+# (query_related_events returns <=50 rows x 6 short scalar fields); the ceiling leaves headroom for
+# a future, wider tool without ever becoming "unbounded".
+HARD_MAX_TOOL_RESULT_BYTES = 256 * 1024
+
+# C0/C1 control characters except tab and newline — never meaningful in these scalar fields, and
+# actively harmful downstream (terminal escapes, log forging).
+_DISALLOWED_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
+
+
+def _scrub(value: str) -> str:
+    return _DISALLOWED_CONTROL.sub("", value)
+
+
+def _measure(result: dict) -> int:
+    return len(json.dumps(result, default=str).encode("utf-8"))
+
+
+def bound_tool_result(result: dict, *, max_bytes: int) -> dict:
+    """Return ``result`` with control characters removed and its size bounded to ``max_bytes``.
+
+    Structure is preserved (keys survive; only oversized string values are shortened), and a
+    truncation is always declared explicitly with the ORIGINAL byte count so neither the model nor
+    an auditor silently reads a partial result as a complete one.
+
+    An unbounded or nonsensical configured limit is rejected rather than quietly ignored.
+    """
+    if isinstance(max_bytes, bool) or not isinstance(max_bytes, int):
+        raise ToolError("tool-result byte limit must be an integer")
+    if not 1 <= max_bytes <= HARD_MAX_TOOL_RESULT_BYTES:
+        raise ToolError(
+            f"tool-result byte limit must be between 1 and {HARD_MAX_TOOL_RESULT_BYTES}"
+        )
+
+    def clean(value):
+        if isinstance(value, str):
+            return _scrub(value)
+        if isinstance(value, dict):
+            return {key: clean(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [clean(item) for item in value]
+        return value
+
+    cleaned = clean(result)
+    original_bytes = _measure(cleaned)
+    if original_bytes <= max_bytes:
+        return cleaned
+
+    # Too large: shrink the list field carrying the bulk (the row projections), then clamp any
+    # remaining oversized scalar. The small identifying fields (tool, source_ref) are left intact
+    # so the evidence reference and provenance survive truncation.
+    bounded = dict(cleaned)
+    for key, value in list(bounded.items()):
+        if isinstance(value, list):
+            while value and _measure(bounded) > max_bytes:
+                value = value[: max(0, len(value) // 2)]
+                bounded[key] = value
+        elif isinstance(value, str) and len(value) > 256 and _measure(bounded) > max_bytes:
+            bounded[key] = value[:256]
+    bounded["truncated"] = True
+    bounded["original_bytes"] = original_bytes
+    return bounded
 
 
 class ToolError(ValueError):
@@ -67,12 +140,19 @@ class ToolBox:
         threat_intel: ThreatIntelClient | None = None,
         emit: Callable[[str, dict], None] | None = None,
         connectors_factory: Callable[[], list] | None = None,
+        max_result_bytes: int | None = None,
     ) -> None:
         self._tenant_id = tenant_id  # TRUSTED — injected from case context, never from the model
         self._allow_egress = allow_egress
         self._threat_intel = threat_intel
         self._emit = emit or (lambda action, detail: None)
         self._connectors_factory = connectors_factory or _default_connectors
+        # Deployment may tighten this, never raise it past HARD_MAX_TOOL_RESULT_BYTES.
+        if max_result_bytes is None:
+            from core.config import get_settings
+
+            max_result_bytes = get_settings().investigation_max_tool_result_bytes
+        self._max_result_bytes = max_result_bytes
 
     def specs(self) -> list[ToolSpec]:
         entity_arg = {
@@ -121,7 +201,9 @@ class ToolBox:
             "get_baseline_context": self._get_baseline_context,
             "lookup_threat_intel": self._lookup_threat_intel,
         }
-        return dispatch[name](arguments)
+        result = dispatch[name](arguments)
+        # Bound at the producing boundary so EVERY tool — present and future — is covered.
+        return bound_tool_result(result, max_bytes=self._max_result_bytes)
 
     def _require_str(self, arguments: dict, key: str) -> str:
         value = arguments.get(key)

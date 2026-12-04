@@ -35,3 +35,11 @@ updates:
       interval: "weekly"
       day: "monday"
     labels: ["dependencies", "ci"]
+
+  # Backend container base image — a supply-chain surface of its own; keep it current too.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels: ["dependencies", "docker"]

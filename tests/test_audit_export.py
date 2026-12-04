@@ -52,6 +52,31 @@ def test_csv_formatter_emits_only_export_fields_and_valid_csv():
     assert json.loads(parsed[1][4]) == {"outcome": "ok", "role": "client"}  # detail round-trips
 
 
+def test_csv_export_neutralises_spreadsheet_formula_injection():
+    from datetime import UTC, datetime
+
+    # An untrusted vendor alert id (CLAUDE.md §7) reaches the audit `target`. A leading =+-@
+    # executes as a formula when the .csv is opened in Excel/Sheets — it must be neutralised
+    # (prefixed with ') while JSON, which no spreadsheet interprets, stays byte-faithful.
+    payload = "=cmd|'/c calc'!A1"
+    rows = [
+        {
+            "occurred_at": datetime(2026, 6, 1, 12, 0, tzinfo=UTC),
+            "actor": "@evil",
+            "action": "alert_ingested",  # normal value — must be left unchanged
+            "target": payload,
+            "detail": {"k": "v"},
+        }
+    ]
+    parsed = list(csv.reader(io.StringIO("".join(audit_export.to_csv(rows)))))
+    assert parsed[1][3] == "'" + payload  # target formula neutralised, value preserved
+    assert parsed[1][1] == "'@evil"  # actor formula-lead neutralised
+    assert parsed[1][2] == "alert_ingested"  # normal cell untouched
+    # JSON export is not a spreadsheet target — it must remain exactly the stored value.
+    j = json.loads("".join(audit_export.to_json(rows)))
+    assert j[0]["target"] == payload and j[0]["actor"] == "@evil"
+
+
 def test_json_formatter_is_a_valid_array_without_internal_id():
     from datetime import UTC, datetime
 
