@@ -1,0 +1,12 @@
+{
+  "_note": "Valid but non-UTC offset (+09:00). Parses aware, so it is safe, but is stored without conversion to UTC - the canonical model therefore holds mixed-offset datetimes (CLAUDE.md §6 says one shape).",
+  "SystemAlertId": "i18n-tokyo-0001",
+  "AlertName": "Impossible travel detected",
+  "Description": "Two sign-ins from geographically distant locations within a short window.",
+  "AlertSeverity": "Medium",
+  "Status": "New",
+  "TimeGenerated": "2026-05-21T22:11:09+09:00",
+  "StartTime": "2026-05-21T22:11:09+09:00",
+  "ProductName": "Azure Sentinel",
+  "Entities": "[{\"Type\":\"account\",\"Name\":\"yamada.t\",\"UPNSuffix\":\"example.co.jp\"},{\"Type\":\"ip\",\"Address\":\"203.0.113.77\"}]"
+}

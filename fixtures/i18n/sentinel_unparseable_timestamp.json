@@ -1,0 +1,12 @@
+{
+  "_note": "Lowercase 'z' suffix. datetime.fromisoformat rejects it, _parse_time swallows the ValueError and returns None, so the alert ingests with no source timestamp and drops out of the timeline (core/normalize/sentinel.py:108-115).",
+  "SystemAlertId": "i18n-badts-0001",
+  "AlertName": "Malware detected on endpoint",
+  "Description": "Endpoint protection reported a detection.",
+  "AlertSeverity": "High",
+  "Status": "New",
+  "TimeGenerated": "2026-05-21T22:11:09z",
+  "StartTime": "2026-05-21T22:11:09z",
+  "ProductName": "Microsoft Defender for Endpoint",
+  "Entities": "[{\"Type\":\"host\",\"HostName\":\"WS-FR-0042\"},{\"Type\":\"ip\",\"Address\":\"203.0.113.99\"}]"
+}

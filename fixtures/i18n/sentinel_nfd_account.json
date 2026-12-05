@@ -1,0 +1,12 @@
+{
+  "_note": "Account name in decomposed (NFD) Unicode, as macOS and some directory services emit. Entity canonicalisation does not Unicode-normalise, so this will not correlate with the same account in composed (NFC) form (core/triage/correlate.py:65).",
+  "SystemAlertId": "i18n-nfd-0001",
+  "AlertName": "Anomalous mailbox rule created",
+  "Description": "A mail-forwarding rule was created on a monitored mailbox.",
+  "AlertSeverity": "High",
+  "Status": "New",
+  "TimeGenerated": "2026-05-21T22:11:09Z",
+  "StartTime": "2026-05-21T22:11:09Z",
+  "ProductName": "Microsoft Defender for Office 365",
+  "Entities": "[{\"Type\":\"account\",\"Name\":\"josé.garcía\",\"UPNSuffix\":\"example.es\"},{\"Type\":\"host\",\"HostName\":\"СЕРВЕР-01\"},{\"Type\":\"ip\",\"Address\":\"203.0.113.90\"}]"
+}

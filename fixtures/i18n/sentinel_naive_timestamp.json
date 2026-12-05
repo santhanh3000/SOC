@@ -1,0 +1,12 @@
+{
+  "_note": "TimeGenerated has no UTC offset. Produces a timezone-naive Alert.created_at, which breaks correlation against any aware-timestamped alert (core/triage/correlate.py:71).",
+  "SystemAlertId": "i18n-naive-0001",
+  "AlertName": "Suspicious sign-in from unfamiliar location",
+  "Description": "Sign-in for a monitored account from an IP not seen before.",
+  "AlertSeverity": "High",
+  "Status": "New",
+  "TimeGenerated": "2026-05-21T22:11:09",
+  "StartTime": "2026-05-21T22:11:09",
+  "ProductName": "Azure Sentinel",
+  "Entities": "[{\"Type\":\"account\",\"Name\":\"a.schmidt\",\"UPNSuffix\":\"example.de\"},{\"Type\":\"ip\",\"Address\":\"203.0.113.44\"}]"
+}
