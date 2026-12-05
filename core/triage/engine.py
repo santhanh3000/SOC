@@ -398,7 +398,11 @@ def triage_run(
         case.report = report_for_case(case, provider=enrich_provider, emit=report_audit)
 
     for case in cases:
-        save_case(case)
+        stored_id = save_case(case)
+        if stored_id != case.id:
+            case.id = stored_id
+            if case.report is not None:
+                case.report = case.report.model_copy(update={"case_id": stored_id})
         if case.report is not None:
             save_report(case.report)  # versioned, immutable snapshot
 

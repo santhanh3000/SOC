@@ -36,7 +36,7 @@ const CSP_REPORT_ONLY = [
   "font-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "script-src 'self' 'unsafe-inline'",
-  "connect-src 'self' https:",
+  `connect-src 'self'${process.env.NEXT_PUBLIC_SUPABASE_URL ? " " + process.env.NEXT_PUBLIC_SUPABASE_URL : ""}`,
 ].join("; ");
 
 const SECURITY_HEADERS = [
@@ -45,6 +45,7 @@ const SECURITY_HEADERS = [
   { key: "Referrer-Policy", value: "no-referrer" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
   { key: "Content-Security-Policy-Report-Only", value: CSP_REPORT_ONLY },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
 ];
 
 /** @type {import('next').NextConfig} */

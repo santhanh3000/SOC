@@ -7,6 +7,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { getEmailConfig, setEmailConfig } from "@/lib/api";
+import { rejectCrossOrigin } from "@/lib/csrf";
 import { getSessionToken } from "@/lib/session";
 import type { EmailConfigUpdate } from "@/lib/types";
 
@@ -26,6 +27,8 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
 }
 
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const csrf = rejectCrossOrigin(request);
+  if (csrf) return csrf;
   const token = await getSessionToken();
   const { id } = await params;
   if (!token) {

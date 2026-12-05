@@ -3,9 +3,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { rejectAction } from "@/lib/api";
+import { rejectCrossOrigin } from "@/lib/csrf";
 import { getSessionToken } from "@/lib/session";
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const csrf = rejectCrossOrigin(request);
+  if (csrf) return csrf;
   const token = await getSessionToken();
   const { id } = await params;
   if (!token) {

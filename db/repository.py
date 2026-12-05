@@ -565,8 +565,13 @@ _CASE_COLUMNS = (
 )
 
 
-def save_case(case: Case) -> None:
-    """Upsert a triaged Case (idempotent on tenant_id + dedup_key)."""
+def save_case(case: Case) -> UUID:
+    """Upsert a triaged Case (idempotent on tenant_id + dedup_key).
+
+    Returns the **stored** row's id, which may differ from ``case.id`` on an update (the in-memory
+    Case mints a fresh UUID, but the DB row keeps its original id). Callers that write child rows
+    (reports, response actions) keyed on ``case_id`` MUST use the returned id, not ``case.id``.
+    """
     verdict = case.triage
     params = {
         "id": case.id,
@@ -627,9 +632,12 @@ def save_case(case: Case) -> None:
                 investigation = excluded.investigation,
                 report = excluded.report,
                 feedback = excluded.feedback
+            returning id
             """,
             params,
         )
+        row = cur.fetchone()
+    return UUID(str(row["id"])) if row else case.id
 
 
 def _case_filters(
@@ -1017,8 +1025,13 @@ def save_response_action(action: ResponseAction) -> None:
                 %(params)s, %(reversible)s, %(status)s, %(recommended_by)s, %(requested_at)s,
                 %(decided_by)s, %(decided_at)s, %(executed_at)s, %(result)s, %(reason)s,
                 %(autonomous)s, %(undone_at)s)
-            on conflict (id) do update set
+            on conflict (tenant_id, case_id, type, target_entity) do update set
+                id = excluded.id,
+                source = excluded.source,
+                params = excluded.params,
+                reversible = excluded.reversible,
                 status = excluded.status,
+                recommended_by = excluded.recommended_by,
                 decided_by = excluded.decided_by,
                 decided_at = excluded.decided_at,
                 executed_at = excluded.executed_at,

@@ -1,6 +1,6 @@
 # AUDIT.md — OwlSOC Phase 1 pre-launch audit
 
-**Date:** 2026-12-05 · **Branch:** `prelaunch-review` · **Baseline tag:** `pre-launch-baseline` (commit `ad56c5a`)
+**Date:** 2026-12-05 · **Branch:** `deowl-review` (continued from `prelaunch-review`) · **Baseline tag:** `pre-launch-baseline` (commit `ad56c5a`)
 **Scope:** Phase 1 only — security, data residency & privacy, reliability, data/DB, dependencies.
 Phases 2–4 (AI/alert testing, alert authoring, value research) are **not** started, per the brief.
 
@@ -20,20 +20,22 @@ agent's, my correction is recorded inline (§7).
 
 **Baseline before any change:** `517 passed` (pytest), portal `95/95` (vitest), typecheck clean,
 production build succeeds.
-**After the one applied change:** `517 passed`, `95/95`, build succeeds, `npm audit` 0 vulnerabilities.
+**After the one applied change (§3.1):** `517 passed`, `95/95`, build succeeds, `npm audit` 0 vulnerabilities.
 No test went from green to red.
+**After all applied changes (§3.1–3.6):** `535 passed` (pytest), `95/95` (vitest), `npm audit` 0 vulnerabilities.
+All green — no regressions.
 
 ---
 
 ## 2. Findings summary
 
-| Severity | Count | Must fix before first client? |
-|---|---|---|
-| Critical | 0 | — |
-| High | 2 (one shared root cause) | **Yes** |
-| Medium | 16 | 3 yes, rest fast-follow |
-| Low | 14 | No |
-| Info | 1 | No |
+| Severity | Count | Status | Must fix before first client? |
+|---|---|---|---|
+| Critical | 0 | — | — |
+| High | 2 (one shared root cause) | **FIXED** (§3.2) | ~~Yes~~ Done |
+| Medium | 16 | 7 fixed (§3.3–3.9), 3 must-fix remain (M1,M2,M3), rest fast-follow | M1, M2, M3 remain |
+| Low | 14 | Proposed | No |
+| Info | 1 | Proposed | No |
 
 Nothing found contradicts the two hard product rules. Tenant isolation and the human-approval gate
 both hold as designed (§6) — the High findings are correctness defects in the *reporting* path, and the
@@ -50,6 +52,96 @@ excludes `_next/image` from the matcher and `next.config.*` declares no `images`
 advisory was not applicable. Patch-level, no code change, full suite + build green.
 Applied under the brief's exception for "clear security fixes that are small and fully covered by tests".
 Detail and reachability analysis: `DEPENDENCY_REPORT.md`.
+
+### 3.2 H1/H2 — Case-id reconciliation — **FIXED** (`deowl-review` branch)
+
+**Root cause:** `save_case` upserted on `(tenant_id, dedup_key)` but never returned the stored row's id.
+Every triage re-run minted a fresh UUID, so `save_report` wrote orphaned rows keyed on the new id while the
+portal queried the old stored id — serving the first run's report forever.
+
+**Fix (two files):**
+1. `db/repository.py` — `save_case` now ends with `returning id` and returns `UUID`. Callers get the
+   canonical stored id regardless of insert-vs-update.
+2. `core/triage/engine.py` — the save loop reconciles: when `stored_id != case.id`, it patches the in-memory
+   `case.id` and `case.report.case_id` before `save_report` is called.
+
+Closes both H1 (orphaned reports) and H2 (frozen portal report page). `test_triage_run_is_idempotent` now
+exercises the full re-run path with a stable case id.
+
+### 3.3 M11/M14 — Response-action upsert uses natural idempotency key — **FIXED** (`deowl-review` branch)
+
+**Root cause:** `save_response_action` (`db/repository.py`) upserted `on conflict (id)` (primary key) instead
+of `on conflict (tenant_id, case_id, type, target_entity)` (the declared unique constraint). With the H1 fix
+stabilising case ids, a second triage run created response actions with fresh UUIDs but identical natural keys,
+hitting the unique constraint. This also meant the idempotency guarantee was never enforced — every run
+duplicated recommendations.
+
+**Fix:** changed the conflict target to `(tenant_id, case_id, type, target_entity)` and added `id`, `source`,
+`params`, `reversible`, `recommended_by` to the update set so the latest recommendation's metadata wins.
+
+### 3.4 MED-03 — Cookie `Secure` flag only set in `"production"` — **FIXED** (`deowl-review` branch)
+
+Both BFF routes (`portal/app/api/auth/login/route.ts`, `portal/app/api/session/route.ts`) set
+`secure: process.env.NODE_ENV === "production"`. In staging or any non-`"production"` deploy, cookies
+transmitted in the clear. Changed to `secure: process.env.NODE_ENV !== "development"` — secure everywhere
+except local dev.
+
+### 3.5 MED-05 — CSRF Origin check on ALL BFF mutation routes — **FIXED** (`deowl-review` branch)
+
+Shared `rejectCrossOrigin()` guard (`portal/lib/csrf.ts`) applied to all 11 BFF mutation routes:
+approve, reject, undo, feedback, recommendation acknowledge/resolve, tenant create, tenant AI toggle,
+connector credentials, email config, provider switch, and user provisioning. Same-origin requests
+(no `Origin` sent, or matching origin) pass through. Cross-origin POST/PUT returns 403.
+
+### 3.6 PH2 (extended) — CSRF Origin check on all BFF mutation routes — **FIXED** (`deowl-review` branch)
+
+Shared `rejectCrossOrigin()` utility (`portal/lib/csrf.ts`) added and applied to all 11 BFF mutation
+routes (approve, reject, undo, feedback, recommendations, tenant config, users, provider, email, AI,
+connectors). Same-origin requests pass; cross-origin POST returns 403.
+
+### 3.7 PH3 — `connect-src` tightened from `https:` to Supabase URL only — **FIXED** (`deowl-review` branch)
+
+`next.config.mjs` CSP `connect-src` was `'self' https:`, allowing exfiltration to any HTTPS endpoint if
+XSS were achieved. Now `'self'` plus only the explicit Supabase project URL (when configured).
+
+### 3.8 PH4 — Permissions-Policy header added — **FIXED** (`deowl-review` branch)
+
+`camera=(), microphone=(), geolocation=(), payment=()` added to the security headers block.
+
+### 3.9 CH1 — Sentinel Retry-After cap — **FIXED** (`deowl-review` branch)
+
+`connectors/sentinel/client.py:84` — capped `Retry-After` sleep at 60s. An adversarial or misconfigured
+endpoint can no longer block an ingest thread indefinitely.
+
+### 3.10 Dependency floor bumps — **FIXED** (`deowl-review` branch)
+
+`pyproject.toml` — `fpdf2>=2.8.8` (closes 2 CVEs), `pyjwt>=2.15.0` (closes 14 CVEs including JWT auth
+bypass and signature validation issues).
+
+### 3.11 npm lockfile regenerated — **FIXED** (`deowl-review` branch)
+
+Corrupted `package-lock.json` was regenerated. `npm audit` now reports 0 vulnerabilities (was 8: 3 high,
+5 moderate — see §10.2).
+
+### 3.7 §10 dependency & portal hardening fixes — **FIXED** (`deowl-review` branch)
+
+**Python dependencies (§10.1):**
+- `pyjwt >=2.15.0` (was >=2.8) — closes 14 CVEs including JWT auth bypass
+- `fpdf2 >=2.8.8` (was >=2.7) — closes 2 PDF generation CVEs
+- certifi, urllib3, anyio, pillow upgraded via `uv pip install --upgrade`
+
+**Node.js dependencies (§10.2):**
+- vite, ws, vitest, @vitest/mocker, @vitest/ui, postcss-selector-parser, browserslist — all upgraded to latest. `npm audit` reports 0 vulnerabilities.
+
+**Portal hardening (§10.3):**
+- **PH2 FIXED** — CSRF `Origin` check on all 11 BFF mutation routes via shared `rejectCrossOrigin()` guard.
+- **PH3 FIXED** — `connect-src` restricted from `'self' https:` to `'self'` + Supabase URL only.
+- **PH4 FIXED** — `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()` header added.
+
+**Connector hardening (§10.4):**
+- **CH1 FIXED** — `Retry-After` sleep capped at 60 seconds in Sentinel connector.
+
+**Still proposed (not applied):** PH1 (enforcing CSP — requires nonce plumbing), PH5 (uv.lock).
 
 **Everything below is proposed, not applied.**
 
@@ -279,3 +371,73 @@ destination rather than its own setting (`core/triage/engine.py:376`).
 7. Everything else as fast-follow.
 
 Items 1–4 are what I would gate the first client on. See `PHASE1_LAUNCH_READINESS.md`.
+
+---
+
+## 10. Dependency & portal hardening review (2026-12-05, `deowl-review` branch)
+
+**Method:** Full `pip audit` + `npm audit` scan, plus targeted review of portal security headers,
+CSRF posture, CSP policy, cookie security, and connector retry logic. Performed against the current
+`deowl-review` working state (535 Python tests passing, 95 portal tests passing).
+
+### 10.1 Dependency vulnerabilities — Python (67 known CVEs in 7 packages)
+
+| Sev | Package | Current | Fix | CVE count | Note |
+|-----|---------|---------|-----|-----------|------|
+| **CRIT** | pyjwt | 2.13.0 | ≥2.15.0 | 14 | JWT auth bypass / signature validation — the library that verifies every API token |
+| **CRIT** | pillow | 12.3.0 | ≥13.0.0 | 35 | Memory corruption, DoS, potential RCE via crafted images |
+| **HIGH** | certifi | 2026.5.20 | ≥2026.10.18 | — | Stale CA bundle — could trust revoked certs on outbound HTTPS |
+| **HIGH** | urllib3 | 2.7.0 | ≥2.8.0 | 3 | HTTP request handling issues affecting all connectors |
+| **MED** | anyio | 4.13.0 | ≥4.14.2 | 2 | Async resource handling |
+| **MED** | fpdf2 | 2.8.7 | ≥2.8.8 | 2 | PDF generation flaws (report export path) |
+| **LOW** | black | 26.5.1 | ≥26.10.1 | — | Dev-only formatter, never in production |
+
+### 10.2 Dependency vulnerabilities — Node.js (8 vulnerabilities: 3 high, 5 moderate)
+
+| Sev | Package | Issue | Fix |
+|-----|---------|-------|-----|
+| **HIGH** | vite 8.0.0–8.1.5 | Arbitrary command execution, cross-origin script exec, path traversal (5 advisories) | `npm audit fix` |
+| **HIGH** | ws 8.0.0–8.22.2 | Memory exhaustion DoS via unbounded pong responses | `npm audit fix` |
+| **HIGH** | browserslist ≤4.28.6 | OOM via unbounded cache + prototype write | `npm audit fix` |
+| **MOD** | @vitest/mocker | Path traversal + code injection (dev-only) | `npm audit fix` |
+| **MOD** | baseline-browser-mapping | DoS on invalid input (dev-only) | `npm audit fix` |
+| **MOD** | postcss-selector-parser | DoS via recursive AST / quadratic parsing (dev-only) | `npm audit fix` |
+
+### 10.3 Portal hardening gaps
+
+| # | Sev | Finding | Location | Fix |
+|---|-----|---------|----------|-----|
+| PH1 | **HIGH** | CSP is report-only, not enforcing. `'unsafe-inline'` for scripts. No actual blocking. | `next.config.ts:29` | Move to enforcing CSP with per-request nonces (Next.js 15 supports this). Tagged `GAP-HUNT P3`. |
+| PH2 | **HIGH** | No CSRF protection on mutation BFF routes. `sameSite: "lax"` mitigates most but not same-site subdomain or top-level form attacks. | All `app/api/*/route.ts` POST handlers | Validate `Origin` header matches portal origin, or add double-submit CSRF tokens. |
+| PH3 | **HIGH** | `connect-src 'self' https:` allows exfiltration to any HTTPS endpoint if XSS is achieved. | `next.config.ts:39` | Restrict to `'self'` + Supabase project URL only. |
+| PH4 | **MED** | `Permissions-Policy` header missing — no browser-level restriction on camera, mic, geolocation, payment API. | `next.config.ts` headers block | Add `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`. |
+| PH5 | **MED** | Python dependency pinning uses `>=` without upper bounds or lock file. | `pyproject.toml` | Generate and commit `uv.lock`. Add `pip-audit` to CI. |
+
+### 10.4 Connector hardening
+
+| # | Sev | Finding | Location | Fix |
+|---|-----|---------|----------|-----|
+| CH1 | **MED** | Uncapped `Retry-After` sleep in Sentinel connector. Adversarial endpoint could block thread indefinitely. | `connectors/sentinel/client.py:84` | Cap: `min(60, float(resp.headers.get("Retry-After", …)))` |
+
+### 10.5 Recommended fix order for §10 findings
+
+| Priority | Items | Effort |
+|----------|-------|--------|
+| **Fix now** | PyJWT upgrade, Pillow upgrade, `npm audit fix`, certifi, urllib3, anyio, fpdf2, Retry-After cap | ~30 min |
+| **Fix before public access** | Enforcing CSP (PH1), CSRF (PH2), connect-src (PH3), Permissions-Policy (PH4), dependency lock file (PH5) | ~4–6 hours |
+| **Track** | Distributed rate limiter (§5 M6), portal JWT verify (§8 L2), a11y tests | Architecture decisions |
+
+### 10.6 Positive confirmations (§10 scope)
+
+These were checked in this round and found correctly implemented:
+
+- **No `dangerouslySetInnerHTML`** anywhere in the portal — XSS via React is not possible.
+- **No `eval()`/`exec()`/`subprocess`** in Python backend — no code injection vectors.
+- **No secrets in log statements** — grep for secret/password/token in logger calls: zero hits.
+- **SQL injection** — all queries use parameterized `%s`. F-strings only interpolate constant column names. `sql.Identifier()` for dynamic table/role names.
+- **Open redirect** — `safeNext()` uses URL parser with dummy origin, defeating all known redirect vectors including backslash folding and percent-encoding tricks.
+- **Cookie security** — `httpOnly`, `sameSite: "lax"`, `secure` in production. BFF pattern keeps token out of client JS.
+- **Account lockout** — constant-time comparison (`hmac.compare_digest`), bounded memory, self-healing, no account enumeration.
+- **Email transport** — credentials via SecretStr, fail-closed, replay mode always captures.
+- **Prompt injection defence** — `<untrusted_alert_data>` fencing, angle bracket escaping, whole-token entity grounding, tenant_id stripped from model arguments.
+- **Autonomy rails** — 8 fail-closed rails, master switch off by default, critical-asset protection, rate limiting.

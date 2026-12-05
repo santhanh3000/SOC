@@ -4,9 +4,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { createTenant } from "@/lib/api";
+import { rejectCrossOrigin } from "@/lib/csrf";
 import { getSessionToken } from "@/lib/session";
 
 export async function POST(request: NextRequest) {
+  const csrf = rejectCrossOrigin(request);
+  if (csrf) return csrf;
   const token = await getSessionToken();
   if (!token) {
     return NextResponse.json({ error: { message: "Not signed in." } }, { status: 401 });

@@ -11,6 +11,15 @@ import { decodeClaims, principalFromToken } from "@/lib/jwt";
 import { SESSION_COOKIE } from "@/lib/session";
 
 export async function POST(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("host");
+  if (origin && host && new URL(origin).host !== host) {
+    return NextResponse.json(
+      { error: { type: "csrf_rejected", message: "Cross-origin requests are not allowed." } },
+      { status: 403 },
+    );
+  }
+
   let token: unknown;
   try {
     ({ token } = await request.json());
@@ -34,7 +43,7 @@ export async function POST(request: NextRequest) {
     value: token,
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.NODE_ENV !== "development",
     path: "/",
     maxAge,
   });

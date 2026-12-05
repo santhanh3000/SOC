@@ -81,7 +81,7 @@ class LogAnalyticsClient:
                     "check the reader role assignment."
                 )
             if resp.status_code == 429 or resp.status_code >= 500:
-                retry_after = float(resp.headers.get("Retry-After", 2**attempt))
+                retry_after = min(60, float(resp.headers.get("Retry-After", 2**attempt)))
                 last_error = f"HTTP {resp.status_code}"
                 logger.warning(
                     "Log Analytics throttled/unavailable (%s); retry %d/%d after %.0fs",

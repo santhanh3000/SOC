@@ -6,12 +6,15 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { setConnectorCredentials } from "@/lib/api";
+import { rejectCrossOrigin } from "@/lib/csrf";
 import { getSessionToken } from "@/lib/session";
 
 export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string; source: string }> },
 ) {
+  const csrf = rejectCrossOrigin(request);
+  if (csrf) return csrf;
   const token = await getSessionToken();
   const { id, source } = await params;
   if (!token) {

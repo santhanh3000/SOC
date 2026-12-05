@@ -9,6 +9,15 @@ import { apiBaseUrl } from "@/lib/api";
 import { SESSION_COOKIE } from "@/lib/session";
 
 export async function POST(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("host");
+  if (origin && host && new URL(origin).host !== host) {
+    return NextResponse.json(
+      { error: { message: "Cross-origin requests are not allowed." } },
+      { status: 403 },
+    );
+  }
+
   const body = await request.json().catch(() => ({}) as Record<string, unknown>);
   const email = typeof body.email === "string" ? body.email : "";
   const password = typeof body.password === "string" ? body.password : "";
@@ -47,7 +56,7 @@ export async function POST(request: NextRequest) {
     value: token,
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.NODE_ENV !== "development",
     path: "/",
     maxAge,
   });
