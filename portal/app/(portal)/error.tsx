@@ -23,8 +23,8 @@ export default function PortalError({
           <span aria-hidden>⚠</span> Something went wrong
         </p>
         <p className="mt-1.5 text-sm text-ink-muted">
-          This view hit an unexpected error. Your data is safe — please try again, and if it keeps
-          happening, contact your {PRODUCT_NAME} operator.
+          This view hit an unexpected error. Please try again, and if it keeps happening, contact
+          your {PRODUCT_NAME} operator.
         </p>
         {error?.digest ? (
           // The digest is Next's opaque incident id (no error content) — shown so a user can

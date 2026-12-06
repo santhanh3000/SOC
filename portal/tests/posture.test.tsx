@@ -68,7 +68,7 @@ describe("RecommendationCard — evidence-cited + advisory", () => {
     // Transparent ranking + freshness + advisory framing.
     expect(screen.getByText(/ranked by:/)).toBeInTheDocument();
     expect(screen.getByText(/based on data/)).toBeInTheDocument();
-    expect(screen.getByText(/not a guarantee/i)).toBeInTheDocument();
+    expect(screen.getByText(/for your team to evaluate/i)).toBeInTheDocument();
   });
 
   it("acknowledges via the BFF and reloads", async () => {

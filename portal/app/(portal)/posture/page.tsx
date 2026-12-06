@@ -46,14 +46,14 @@ export default async function PosturePage({ searchParams }: { searchParams: Prom
       <div>
         <h1 className="text-xl font-semibold text-ink">Posture recommendations</h1>
         <p className="text-sm text-ink-faint">
-          Evidence-grounded suggestions derived from your own cases and assets — each cites the
-          case behind it. Advisory only; nothing here is executed.
+          Suggestions drawn from your own cases and assets. Each cites the case behind it.
+          Advisory only; nothing here is executed.
         </p>
       </div>
 
       {recs.length === 0 ? (
         <EmptyState
-          message={`No recommendations right now. ${PRODUCT_NAME} only advises what your own data evidences — when there's not enough signal, it says so rather than inventing generic checklist items.`}
+          message={`No recommendations right now. ${PRODUCT_NAME} only advises what your own data evidences. When there is not enough signal, it says so.`}
         />
       ) : (
         <>

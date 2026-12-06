@@ -143,8 +143,7 @@ export function RecommendationCard({
         </p>
       ) : null}
       <p className="mt-2 text-[11px] text-ink-faint" title={formatTimestamp(rec.data_as_of)}>
-        Advisory — evidenced observation + suggested action for your team to evaluate, not a
-        guarantee.
+        Advisory: an evidenced observation and suggested action for your team to evaluate.
       </p>
     </article>
   );

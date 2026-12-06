@@ -45,8 +45,8 @@ export function AutonomyPreview() {
         <div>
           <h3 className="text-sm font-semibold text-ink">Autonomous response (preview)</h3>
           <p className="mt-0.5 text-xs text-ink-faint">
-            Activates only after Phase 9 validation. Nothing on this panel is live — selections do
-            not save and no action will ever auto-execute today.
+            Activates only after Phase 9 validation. Nothing on this panel is live: selections do
+            not save and no action auto-executes today.
           </p>
         </div>
         <ComingSoon />

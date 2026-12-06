@@ -120,8 +120,7 @@ async function TenantOverview({
           />
           {total > PAGE ? (
             <p className="mt-2 text-xs text-ink-faint">
-              Trend covers the {PAGE} most recent cases (per-day aggregation is not yet an API
-              endpoint — see VIEWING_GUIDE “API gaps”).
+              Trend covers the {PAGE} most recent cases. Per-day aggregation is planned.
             </p>
           ) : null}
         </Section>

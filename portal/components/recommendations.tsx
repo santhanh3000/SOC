@@ -11,7 +11,7 @@ export function Recommendations({ connectors }: { connectors: ConnectorHealth[] 
   for (const c of connectors) {
     if (c.status !== "ok") {
       items.push(
-        `Source ${c.source} is ${c.status} — check the connection so coverage isn't silently lost.`,
+        `Source ${c.source} is ${c.status}. Check the connection to avoid a coverage gap.`,
       );
     } else if (!c.last_ingest_at) {
       items.push(`Source ${c.source} is configured but has no recorded ingest yet.`);

@@ -8,7 +8,7 @@ export default function PortalNotFound() {
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
       <p className="font-display text-5xl font-semibold text-ink-faint">404</p>
       <p className="mt-2 text-sm text-ink-muted">
-        That page or record doesn&apos;t exist — it may have been removed, or the link is stale.
+        That page or record doesn&apos;t exist. It may have been removed, or the link is stale.
       </p>
       <Link
         href="/overview"

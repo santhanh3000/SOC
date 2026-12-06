@@ -32,8 +32,8 @@ function howSure(c: CaseDetail): string {
   const t = c.triage;
   if (!t || t.verdict_source === "deterministic" || t.confidence === null) {
     return (
-      "Assessment is from the deterministic rules engine and awaits analyst confirmation — a " +
-      "calibrated confidence score is produced by the AI tier (a separate, optional step)."
+      "Assessment is from the deterministic rules engine and awaits analyst confirmation. " +
+      "A calibrated confidence score requires the AI tier, which is a separate, optional step."
     );
   }
   const conf = formatConfidence(t.confidence);

@@ -102,9 +102,8 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
           emptyLabel="No cases created in this window."
         />
         <p className="mt-2 text-xs text-ink-faint">
-          Per-source volume breakdown and an ingestion time-series are not yet exposed by the API
-          (the cockpit shows connector health + overall pipeline activity instead). See VIEWING_GUIDE
-          “API gaps”. Asset inventory / internet-facing detection is Stage 2 (separate work).
+          Per-source volume breakdown and ingestion time-series are planned. The dashboard shows
+          connector health and overall pipeline activity.
         </p>
       </Section>
     </div>

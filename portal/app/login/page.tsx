@@ -349,7 +349,7 @@ export default function LoginPage() {
         <div className="rounded-2xl border border-border bg-surface panel-sheen p-6 shadow-panel">
           <div className="mb-5">
             <h2 className="text-base font-semibold text-ink">Sign in</h2>
-            <p className="mt-0.5 text-sm text-ink-faint">Access your security operations console.</p>
+            <p className="mt-0.5 text-sm text-ink-faint">Sign in to continue.</p>
           </div>
           <Suspense fallback={null}>
             <LoginForm />
