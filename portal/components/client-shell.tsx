@@ -62,7 +62,7 @@ export function ClientShell({
         {/* Mobile nav */}
         <nav
           aria-label="Primary"
-          className="flex items-center gap-5 overflow-x-auto border-t border-border px-5 py-2 lg:hidden"
+          className="nav-scroll-fade flex items-center gap-5 overflow-x-auto border-t border-border px-5 py-2 lg:hidden"
         >
           {CLIENT_NAV.map((n) => (
             <NavLink key={n.href} href={n.href} label={n.label} />

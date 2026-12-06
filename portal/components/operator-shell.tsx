@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { BrandLockup } from "@/components/brand-mark";
+import { IconCases, IconExchange, IconGrid, IconHalf, IconHexagon, IconSquareStack, IconTarget, IconTriangle } from "@/components/nav-icons";
 import { NavLink } from "@/components/nav-link";
 import { SignOutButton } from "@/components/sign-out-button";
 import { Pill } from "@/components/ui";
@@ -15,13 +16,12 @@ function withTenant(href: string, tenant: string | null | undefined): string {
   return tenant ? `${href}?tenant=${encodeURIComponent(tenant)}` : href;
 }
 
-// icon glyphs kept monochrome + simple — the rail reads as a tool, not a toybox.
 const SCOPED = [
-  { href: "/cases", label: "Cases", icon: "◫" },
-  { href: "/assets", label: "Attack surface", icon: "◎" },
-  { href: "/posture", label: "Posture", icon: "▲" },
-  { href: "/sources", label: "Sources", icon: "⇆" },
-  { href: "/response-settings", label: "Response", icon: "◐" },
+  { href: "/cases", label: "Cases", icon: <IconCases /> },
+  { href: "/assets", label: "Attack surface", icon: <IconTarget /> },
+  { href: "/posture", label: "Posture", icon: <IconTriangle /> },
+  { href: "/sources", label: "Sources", icon: <IconExchange /> },
+  { href: "/response-settings", label: "Response", icon: <IconHalf /> },
 ];
 
 export function OperatorShell({
@@ -50,7 +50,7 @@ export function OperatorShell({
           </Link>
         </div>
         <nav aria-label="Primary" className="flex-1 space-y-1 overflow-y-auto p-3">
-          <NavLink href="/overview" label="Fleet" icon="▦" variant="rail" />
+          <NavLink href="/overview" label="Fleet" icon={<IconGrid />} variant="rail" />
           <p className="px-3 pb-1 pt-4 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-ink-faint">
             {tenant ? `Tenant · ${tenant}` : "Pick a tenant"}
           </p>
@@ -66,8 +66,8 @@ export function OperatorShell({
           <p className="px-3 pb-1 pt-4 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-ink-faint">
             Service
           </p>
-          <NavLink href="/tenants" label="Tenants & onboarding" icon="⬢" variant="rail" />
-          <NavLink href="/audit" label="Audit log" icon="❑" variant="rail" />
+          <NavLink href="/tenants" label="Tenants & onboarding" icon={<IconHexagon />} variant="rail" />
+          <NavLink href="/audit" label="Audit log" icon={<IconSquareStack />} variant="rail" />
         </nav>
         <div className="flex items-center gap-2 border-t border-border px-4 py-3">
           <Pill tone="accent">operator</Pill>
@@ -104,7 +104,7 @@ export function OperatorShell({
         {/* Mobile rail */}
         <nav
           aria-label="Primary"
-          className="flex items-center gap-4 overflow-x-auto border-b border-border px-6 py-2 text-sm lg:hidden"
+          className="nav-scroll-fade flex items-center gap-4 overflow-x-auto border-b border-border px-6 py-2 text-sm lg:hidden"
         >
           <NavLink href="/overview" label="Fleet" />
           {SCOPED.map((n) => (

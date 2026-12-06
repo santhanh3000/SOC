@@ -14,7 +14,7 @@ export function NavLink({
 }: {
   href: string;
   label: string;
-  icon?: string;
+  icon?: React.ReactNode;
   variant?: "top" | "rail";
 }) {
   const pathname = usePathname() ?? ""; // null during some SSR/test renders — treat as "no match"

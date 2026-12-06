@@ -43,7 +43,8 @@ const config: Config = {
       },
       boxShadow: {
         glow: "0 0 0 1px rgb(var(--accent) / 0.25), 0 8px 30px -12px rgb(var(--accent) / 0.35)",
-        panel: "0 1px 2px 0 rgb(0 0 0 / 0.3), 0 8px 24px -16px rgb(0 0 0 / 0.6)",
+        panel:
+          "0 1px 2px 0 rgb(0 0 0 / 0.3), 0 8px 24px -16px rgb(0 0 0 / 0.6), 0 0 24px -8px rgb(var(--accent) / 0.06)",
       },
     },
   },

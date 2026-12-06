@@ -329,11 +329,12 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-10 sm:px-4">
       {/* Atmosphere — the watchful night. Decorative only. */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-[-12%] h-[440px] w-[840px] -translate-x-1/2 rounded-full bg-accent/10 blur-[130px]" />
         <div className="absolute bottom-[-18%] right-[-8%] h-[380px] w-[560px] rounded-full bg-owl/10 blur-[130px]" />
+        <div className="absolute left-1/2 top-[12%] h-[180px] w-[180px] -translate-x-1/2 rounded-full bg-owl/15 blur-[80px]" />
       </div>
 
       <div className="relative w-full max-w-md">
@@ -348,7 +349,7 @@ export default function LoginPage() {
 
         <div className="rounded-2xl border border-border bg-surface panel-sheen p-6 shadow-panel">
           <div className="mb-5">
-            <h2 className="text-base font-semibold text-ink">Sign in</h2>
+            <h2 className="font-display text-base font-semibold text-ink">Sign in</h2>
             <p className="mt-0.5 text-sm text-ink-faint">Sign in to continue.</p>
           </div>
           <Suspense fallback={null}>
@@ -356,7 +357,8 @@ export default function LoginPage() {
           </Suspense>
         </div>
 
-        <p className="mt-6 text-center text-xs text-ink-faint">
+        <p className="mt-6 flex items-center justify-center gap-2 text-center text-xs text-ink-faint">
+          <span aria-hidden className="h-1 w-1 rounded-full bg-accent" />
           Protected by multi-factor authentication. Connector credentials are never entered here.
         </p>
       </div>

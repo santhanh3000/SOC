@@ -16,8 +16,8 @@
   --surface: 14 18 27; /* #0E121B */
   --surface-2: 20 26 38; /* #141A26 */
   --surface-3: 28 35 50; /* hover / raised */
-  --border: 33 41 56; /* #212938 hairline */
-  --border-strong: 48 59 80;
+  --border: 38 47 64; /* #263040 — visible on the deep ink */
+  --border-strong: 55 67 90;
 
   /* Ink */
   --ink: 232 236 244; /* #E8ECF4 */
@@ -48,10 +48,10 @@
 @layer base {
   body {
     @apply bg-bg font-sans text-ink antialiased;
-    /* Atmosphere: a faint owl-eye glow up top + a cool depth wash, over the deep ink. */
+    /* Atmosphere: owl-eye glow + cool depth wash — visible enough to feel like night, not flat. */
     background-image:
-      radial-gradient(900px 420px at 78% -8%, rgb(var(--owl) / 0.06), transparent 60%),
-      radial-gradient(1100px 600px at 12% -12%, rgb(var(--accent) / 0.05), transparent 55%);
+      radial-gradient(900px 420px at 78% -8%, rgb(var(--owl) / 0.08), transparent 60%),
+      radial-gradient(1100px 600px at 12% -12%, rgb(var(--accent) / 0.07), transparent 55%);
     background-attachment: fixed;
     min-height: 100vh;
   }
@@ -100,7 +100,7 @@
   @keyframes owl-rise {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
@@ -108,8 +108,19 @@
     }
   }
   .animate-rise {
-    animation: owl-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: owl-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+
+  /* Stagger children: apply animate-rise-stagger on the parent, each child gets a small delay. */
+  .animate-rise-stagger > * {
+    animation: owl-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-rise-stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .animate-rise-stagger > *:nth-child(2) { animation-delay: 60ms; }
+  .animate-rise-stagger > *:nth-child(3) { animation-delay: 120ms; }
+  .animate-rise-stagger > *:nth-child(4) { animation-delay: 180ms; }
+  .animate-rise-stagger > *:nth-child(5) { animation-delay: 240ms; }
+  .animate-rise-stagger > *:nth-child(6) { animation-delay: 300ms; }
 
   @keyframes owl-pulse {
     0%,
@@ -127,7 +138,29 @@
   /* Hairline top-light on panels for subtle depth in the dark. */
   .panel-sheen {
     box-shadow:
-      inset 0 1px 0 0 rgb(255 255 255 / 0.03),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.04),
       0 1px 2px 0 rgb(0 0 0 / 0.3);
+  }
+
+  /* Teal-tinted shimmer for skeleton loaders. */
+  @keyframes shimmer-sweep {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--surface-3)) 0%,
+      rgb(var(--accent) / 0.08) 50%,
+      rgb(var(--surface-3)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-sweep 2s ease-in-out infinite;
+  }
+
+  /* Scroll fade for horizontal nav — signals more items off-screen. */
+  .nav-scroll-fade {
+    mask-image: linear-gradient(to right, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
   }
 }

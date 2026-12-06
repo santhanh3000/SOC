@@ -46,7 +46,7 @@ export function StatTile({
           </span>
         ) : null}
       </div>
-      <div className={cn("mt-1.5 font-display text-3xl font-semibold tabular-nums leading-none", t?.num ?? "text-ink")}>
+      <div className={cn("mt-1.5 font-display text-3xl font-bold tabular-nums leading-none", t?.num ?? "text-ink")}>
         {value}
       </div>
       {hint ? <div className="mt-1.5 text-xs text-ink-muted">{hint}</div> : null}

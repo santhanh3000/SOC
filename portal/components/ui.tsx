@@ -37,7 +37,7 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink-faint",
+        "inline-flex items-center gap-2 font-display text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink-faint",
         className,
       )}
     >
@@ -101,7 +101,7 @@ export function Stat({
       <span className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-ink-faint">
         {label}
       </span>
-      <span className={cn("font-display text-3xl font-semibold tabular-nums leading-none", toneClass)}>
+      <span className={cn("font-display text-3xl font-bold tabular-nums leading-none", toneClass)}>
         {value}
       </span>
       {hint ? <span className="text-xs text-ink-muted">{hint}</span> : null}
@@ -200,9 +200,9 @@ export function ErrorState({ title, detail }: { title: string; detail?: string }
   );
 }
 
-/** Loading shimmer — a real skeleton, never a blank screen. */
+/** Loading shimmer — a teal-tinted sweep hints at the brand while content loads. */
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse-soft rounded-md bg-surface-3", className)} />;
+  return <div className={cn("animate-shimmer rounded-md", className)} />;
 }
 
 export function SkeletonCard() {
