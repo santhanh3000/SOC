@@ -360,323 +360,652 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   },
   "investigate-aitm-token-theft": {
     "slug": "investigate-aitm-token-theft",
-    "eyebrow": "Alert playbook",
-    "metaTitle": "Investigating AiTM Token Theft Alerts | OwlSOC",
-    "metaDescription": "How OwlSOC investigates AiTM token-theft alerts in Microsoft Defender and Sentinel: what it checks, the hedged verdict, and who approves any action.",
-    "h1": "Investigating adversary-in-the-middle (AiTM) token theft",
-    "lede": "Adversary-in-the-middle (AiTM) attacks steal a session token after the user has passed MFA, so the sign-in looks legitimate. That makes these among the hardest alerts to triage by eye. Here is how OwlSOC investigates an AiTM token-theft alert from Microsoft Defender or Sentinel — what it correlates, the verdict it returns, and how containment stays human-approved.",
+    "eyebrow": "Alert runbook",
+    "metaTitle": "How to Investigate AiTM Token Theft: KQL Runbook | OwlSOC",
+    "metaDescription": "Triage AiTM token theft in Entra ID: four KQL queries for session reuse and follow-on activity, benign causes to rule out and a decision path.",
+    "h1": "How to investigate AiTM token theft and stolen session cookie sign-ins",
+    "lede": "Adversary-in-the-middle (AiTM) token theft usually appears in the Microsoft Entra sign-in logs as one session ID used from two unrelated networks, with MFA on the second satisfied by a claim already in the token. Follow that session ID through the interactive and non-interactive logs, then check the account for new inbox rules, MFA methods, OAuth grants and device registrations. The queries for each step are below, with a decision path at the end.",
     "sections": [
       {
-        "h2": "Why AiTM alerts are hard to triage",
+        "h2": "What AiTM token theft leaves in the Entra sign-in logs",
         "paragraphs": [
-          "In an AiTM attack, a phishing proxy sits between the user and the real sign-in page, captures the session token after MFA succeeds, and replays it. Because MFA was satisfied, the resulting sign-in can look ordinary: valid user, valid token, sometimes a familiar-looking client. The tell is in the correlation — an unfamiliar IP or ASN, an impossible-travel pattern, a new mail rule created moments later, an OAuth grant, or a token used from two places at once.",
-          "That is exactly the kind of cross-signal reasoning that gets skipped when an analyst has nine seconds and a full queue. It is also exactly what an AI SOC is for."
+          "An AiTM phishing kit is a reverse proxy between the user and the real Microsoft sign-in page. The user enters a password and completes MFA, and the proxy keeps the password and the session cookie Entra ID issues at the end. Entra treats the proxy as the client, so that interactive sign-in is logged with the proxy's IP address and usually no device ID.",
+          "The attacker then loads the cookie into their own browser. More sign-in events appear under the same session ID from another IP address and often another ASN. Nobody is prompted again, so Authentication Details shows MFA as \"satisfied by claim in the token\". Token refreshes follow in the non-interactive sign-in log, often from hosting infrastructure new to the user.",
+          "That MFA text also appears on ordinary single sign-on, and Microsoft notes it can display incorrectly when an event is first logged. The session ID is the stronger thread because Entra stamps it on every token and cookie issued from one original sign-in."
         ]
       },
       {
-        "h2": "What OwlSOC checks",
+        "h2": "Step 1: find sessions used from more than one network",
         "paragraphs": [
-          "When an AiTM-style alert fires, OwlSOC pulls the sign-in and the signals around it and reasons across them rather than judging the sign-in alone."
+          "Start with the affected user and a seven-day window. This query runs in Microsoft Sentinel, or any Log Analytics workspace that receives the Entra sign-in logs, and it only reads data. It groups successful interactive and non-interactive sign-ins by session ID and returns sessions seen on more than one ASN. Grouping on ASN keeps most home connections that flip between IPv4 and IPv6 out of the results. The account and IP address values in these queries are synthetic placeholders. Replace them with the ones from your alert."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Sentinel / Log Analytics (SigninLogs, AADNonInteractiveUserSignInLogs)",
+          "content": "// Runs in: Microsoft Sentinel / Log Analytics. Read-only.\n// Sessions for one user that succeeded from more than one ASN in the last 7 days.\nlet targetUser = \"user@example.com\"; // illustrative placeholder\nlet lookback = 7d;\nunion isfuzzy=true\n    (SigninLogs\n     | where TimeGenerated > ago(lookback)\n     | where UserPrincipalName =~ targetUser and ResultType == \"0\"\n     | project EventTime = coalesce(CreatedDateTime, TimeGenerated), SignInType = \"interactive\",\n               SessionId, IPAddress, AutonomousSystemNumber, AppDisplayName, UserAgent,\n               DeviceId = tostring(DeviceDetail.deviceId)),\n    (AADNonInteractiveUserSignInLogs\n     | where TimeGenerated > ago(lookback)\n     | where UserPrincipalName =~ targetUser and ResultType == \"0\"\n     | project EventTime = coalesce(CreatedDateTime, TimeGenerated), SignInType = \"non-interactive\",\n               SessionId, IPAddress, AutonomousSystemNumber, AppDisplayName, UserAgent,\n               DeviceId = tostring(parse_json(DeviceDetail).deviceId))\n| where isnotempty(SessionId)\n| summarize FirstSeen = min(EventTime), LastSeen = max(EventTime),\n            SignIns = count(),\n            ASNs = make_set_if(AutonomousSystemNumber, isnotempty(AutonomousSystemNumber), 20),\n            IPs = make_set(IPAddress, 50),\n            DeviceIds = make_set_if(DeviceId, isnotempty(DeviceId), 10),\n            Apps = make_set(AppDisplayName, 20),\n            UserAgents = make_set(UserAgent, 10),\n            SignInTypes = make_set(SignInType)\n          by SessionId\n| where array_length(ASNs) > 1 // remove this line to list single-network sessions too\n| order by LastSeen desc"
+        },
+        "bullets": [
+          "A replayed session tends to show two ASNs and an empty DeviceIds set.",
+          "A cookie replayed from the proxy host keeps the session on one ASN, and this query will not return it. Remove the final array_length filter to list every session, then compare that ASN with the user's earlier sessions.",
+          "For confidential clients, the non-interactive log records the IP address of the original token issuance. A server-side token refresh will not show where the request came from.",
+          "Widen lookback for an older alert, because the session may predate the window.",
+          "The union uses isfuzzy=true, so the query still runs where the workspace does not collect AADNonInteractiveUserSignInLogs. SignInTypes then lists only interactive, and token refreshes are missing from the results."
+        ]
+      },
+      {
+        "h2": "Step 2: scope the suspect IP address across the tenant",
+        "paragraphs": [
+          "Phishing campaigns rarely stop at one mailbox. Take the unfamiliar IP address from step 1 and list every account that signed in from it over 14 days. A few other accounts with successful sign-ins belong in the same incident. Dozens of staff on one address usually means it is your own egress or a shared proxy. Check that it appears in your named locations or that staff were using it before the alert window. Many accounts appearing on a hosting-provider address for the first time on the same day points to a wider phishing campaign."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Sentinel / Log Analytics (SigninLogs, AADNonInteractiveUserSignInLogs)",
+          "content": "// Runs in: Microsoft Sentinel / Log Analytics. Read-only.\n// Every account that signed in from the suspect IP address in the last 14 days.\nlet suspectIp = \"203.0.113.45\"; // illustrative placeholder (documentation range)\nlet lookback = 14d;\nunion isfuzzy=true\n    (SigninLogs\n     | where TimeGenerated > ago(lookback)\n     | where IPAddress == suspectIp\n     | project EventTime = coalesce(CreatedDateTime, TimeGenerated), SignInType = \"interactive\",\n               UserPrincipalName, SessionId, AppDisplayName, ResultType),\n    (AADNonInteractiveUserSignInLogs\n     | where TimeGenerated > ago(lookback)\n     | where IPAddress == suspectIp\n     | project EventTime = coalesce(CreatedDateTime, TimeGenerated), SignInType = \"non-interactive\",\n               UserPrincipalName, SessionId, AppDisplayName, ResultType)\n| summarize FirstSeen = min(EventTime), LastSeen = max(EventTime),\n            Successes = countif(ResultType == \"0\"),\n            Failures = countif(ResultType != \"0\"),\n            Sessions = dcount(SessionId),\n            Apps = make_set(AppDisplayName, 20),\n            SignInTypes = make_set(SignInType)\n          by UserPrincipalName = tolower(UserPrincipalName)\n| order by FirstSeen asc"
+        }
+      },
+      {
+        "h2": "Benign causes to rule out",
+        "paragraphs": [
+          "Ordinary activity can put one session on two networks or leave the device ID blank."
         ],
         "bullets": [
-          "The sign-in itself: IP, ASN, location, device and client, against the account's baseline.",
-          "Token behaviour: reuse from a second location, unusual session lifetime, or replay indicators.",
-          "What happened next: new inbox or forwarding rules, OAuth consent grants, mailbox access, or privilege changes.",
-          "Identity context: the user's normal pattern, and whether other accounts show the same signature."
+          "A phone leaving office Wi-Fi for mobile data keeps its session and changes ASN. Expect the same registered device ID on both sides.",
+          "Split-tunnel VPNs and cloud proxies can move a device between corporate and local egress during one session. Microsoft lists both as normal sources of IP address variation, which also explains a mailbox event in step 4 showing a different address from the sign-in.",
+          "Entra logs a device ID only for registered or joined devices, so a blank value means little where personal devices are allowed.",
+          "Microsoft says Anomalous Token detections at low and medium risk have a higher than normal chance of being false positives."
         ]
       },
       {
-        "h2": "The verdict, and the evidence behind it",
+        "h2": "Step 3: check the audit log for MFA, OAuth and device changes",
         "paragraphs": [
-          "OwlSOC returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with a calibrated confidence and an evidence-linked timeline. Every claim cites the source log or pivot ID, so your analyst can open any step and check it against the original record in Defender or Sentinel, and disagree if the evidence does not hold. It maps the activity to MITRE ATT&CK so the technique is named, not guessed.",
-          "It never returns \"confirmed\". For a token-theft pattern where a real user's context is ambiguous, that hedge is the point: a calibrated maybe with the working shown beats a false certainty."
+          "A stolen cookie expires, so attackers try to make their access outlast it. They register an MFA method of their own or consent to an OAuth app, and some register a device. The query below returns those audit log operations from the last seven days where the user is the initiator or the target."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Sentinel / Log Analytics (AuditLogs)",
+          "content": "// Runs in: Microsoft Sentinel / Log Analytics. Read-only.\n// MFA, OAuth and device changes involving one user in the last 7 days.\nlet targetUser = \"user@example.com\"; // illustrative placeholder\nlet persistenceOps = dynamic([\n    \"User registered security info\", \"User changed default security info\",\n    \"User updated security info\", \"User deleted security info\",\n    \"Admin registered security info\", \"Admin updated security info\",\n    \"Consent to application\", \"Add delegated permission grant\",\n    \"Add service principal\", \"Add device\", \"Register device\",\n    \"Add registered owner to device\", \"Add registered users to device\"]);\nAuditLogs\n| where TimeGenerated > ago(7d)\n| where OperationName in~ (persistenceOps)\n| where tostring(InitiatedBy) has targetUser or tostring(TargetResources) has targetUser\n| extend Initiator = tostring(InitiatedBy.user.userPrincipalName),\n         InitiatorIP = tostring(InitiatedBy.user.ipAddress)\n| project TimeGenerated, OperationName, Result, Initiator, InitiatorIP,\n          LoggedByService, TargetResources\n| order by TimeGenerated asc"
+        },
+        "bullets": [
+          "Compare InitiatorIP and the timestamp with the suspect session. A security info registration from that address minutes after the sign-in is hard to explain innocently.",
+          "For a consent event, open the app under Enterprise apps > All applications and read its Permissions page."
         ]
       },
       {
-        "h2": "Containment stays human-approved",
+        "h2": "Step 4: check for inbox rules and mailbox forwarding",
         "paragraphs": [
-          "For a likely AiTM compromise, OwlSOC will recommend an action — commonly revoking the active sessions and reviewing any new mail rules or OAuth grants — but it does not act on its own. The recommendation waits for a human on your team to approve the specific action, and it only executes on the write scopes you have granted. By default the connection is read-only. Every action is logged, and revoking a session is reversible.",
-          "This is a synthetic scenario for illustration; the alerts, identities and IPs here are not real customer data. Connected to your tenant, the investigation runs on your own Defender and Sentinel signals."
+          "Business email compromise is the usual goal, so look at the mailbox next. The query below runs in Microsoft Defender XDR advanced hunting and needs CloudAppEvents, which holds Microsoft 365 activity only where the Microsoft 365 connector is enabled in Defender for Cloud Apps. EventSessionId is read from RawEventData, from SessionId or from AADSessionId inside AppAccessContext, and can be blank. Where it is present, match it to the session ID from step 1."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Defender XDR advanced hunting (CloudAppEvents)",
+          "content": "// Runs in: Microsoft Defender XDR advanced hunting. Read-only.\n// Inbox rule and mailbox setting changes for one account in the last 7 days.\n// Illustrative placeholder: replace with the user's Entra object ID.\nlet targetObjectId = \"00000000-0000-0000-0000-000000000000\";\nCloudAppEvents\n| where Timestamp > ago(7d)\n| where AccountObjectId =~ targetObjectId\n| where ActionType in (\"New-InboxRule\", \"Set-InboxRule\", \"UpdateInboxRules\", \"Set-Mailbox\")\n| project Timestamp, ActionType, AccountDisplayName, IPAddress, CountryCode, City,\n          IsAnonymousProxy, UserAgent,\n          RuleParameters = RawEventData.Parameters,\n          OperationProperties = RawEventData.OperationProperties,\n          EventSessionId = coalesce(tostring(RawEventData.SessionId),\n                                    tostring(RawEventData.AppAccessContext.AADSessionId))\n| order by Timestamp asc"
+        },
+        "bullets": [
+          "Read RuleParameters for the rule's conditions and actions on New-InboxRule, Set-InboxRule and Set-Mailbox rows. UpdateInboxRules rows come from the Outlook client and keep the rule detail in OperationProperties, so RuleParameters is empty for them. On Set-Mailbox rows, look for ForwardingSmtpAddress or ForwardingAddress. Microsoft's guidance flags rules that mark messages as read and move them to Archive.",
+          "If CloudAppEvents is not available, search the audit log in the Microsoft Purview portal, where Exchange Online records carry the Entra session ID."
+        ]
+      },
+      {
+        "h2": "Decision: likely true positive, likely false positive or needs review",
+        "paragraphs": [
+          "Sign-in logs record where a session was used but cannot identify the person using it, so treat each outcome below as a leaning."
+        ],
+        "bullets": [
+          "If one session ID is used from two unrelated ASNs within minutes and a new inbox rule or MFA method follows → lean likely true positive.",
+          "If the session's first sign-in came from a hosting provider with no device ID and the user recalls following an email link to a sign-in page → lean likely true positive.",
+          "If ID Protection raised Attacker in the Middle, or Defender XDR raised \"Stolen session cookie was used\" or \"Authentication request from AiTM-related phishing page\" → lean likely true positive. A second network in step 1 adds weight, but its absence does not clear the alert because the proxy holds the password and the cookie before any replay happens.",
+          "If both networks trace to the same registered device ID or to a sanctioned VPN egress, and the audit log and mailbox show nothing new → lean likely false positive. A matching device ID is good evidence against an AiTM proxy sign-in but leaves open a token copied from that device by malware, so check the endpoint if the second network is a hosting provider.",
+          "If the only finding is a low-risk Anomalous Token detection or the \"satisfied by claim in the token\" text, and the IP address and user agent on the detection are ones the user has used before → lean likely false positive. If they are new to the user, treat it as needs review even when steps 1 to 4 are clean. Microsoft notes that an Anomalous Token detection does not always have a matching sign-in log entry.",
+          "If the session spans two networks, nothing followed and the user cannot be reached → needs review."
+        ]
+      },
+      {
+        "h2": "Containment steps for a likely true positive",
+        "paragraphs": [
+          "The proxy captured the password along with the cookie, and the attacker may have registered an MFA method. Reset the password first. For accounts synced from on-premises Active Directory, Microsoft advises resetting it twice in Active Directory to limit pass-the-hash. In the Microsoft Entra admin center, delete unrecognised methods on the user's Authentication methods page, then select Revoke sessions on the Overview page.",
+          "Revocation invalidates refresh tokens and browser session cookies. Access tokens already issued stay valid until they expire, which by default is 60 to 90 minutes after issue. Services that support continuous access evaluation, such as Exchange Online, reject them within minutes of the revocation. Sessions an application issued for itself, such as a SAML-federated SaaS app's own cookie, are outside Entra's reach and have to be ended in that application.",
+          "Remove the inbox rules and any forwarding address. Revoke unfamiliar OAuth grants and delete devices registered during the suspect session. In ID Protection, select Confirm user compromised in the Risky users report. Repeat for any accounts step 2 turned up."
+        ]
+      },
+      {
+        "h2": "Prevention and tuning in Conditional Access",
+        "paragraphs": [
+          "These Conditional Access settings in the Microsoft Entra admin center reduce exposure to AiTM. Microsoft recommends running a new policy in report-only mode before enforcing it."
+        ],
+        "bullets": [
+          "Grant > Require authentication strength > Phishing-resistant MFA strength. FIDO2 security keys and Windows Hello for Business need an interaction with the real sign-in surface, which a relay proxy cannot reproduce.",
+          "Grant > Require device to be marked as compliant. The proxy cannot present the device's identity, so a relayed sign-in should fail even after a correct password and MFA approval.",
+          "Session > Require token protection for sign-in sessions. Enforcement covers native apps reaching Exchange Online, SharePoint Online and Teams. Browser sessions to those services still depend on the two Grant controls.",
+          "Conditions > Sign-in risk at High and Medium, with Grant > Require authentication strength and Session > Sign-in frequency set to Every time. Needs Entra ID P2.",
+          "Named locations. Add egress ranges for sanctioned VPNs and proxies that are dedicated to your organisation and mark them as trusted, which improves ID Protection's risk calculation. Leave out cloud proxy ranges shared with other customers, because Microsoft warns that trusting them can weaken security."
+        ]
+      },
+      {
+        "h2": "How OwlSOC handles this alert",
+        "paragraphs": [
+          "AiTM and token-theft alerts that land in your Microsoft Sentinel workspace, including those forwarded from Microsoft Defender XDR and Entra ID Protection, reach OwlSOC through a connector that is read-only by default. A direct Entra ID connector is not shipped today and is scoped on request. Deterministic triage scores every alert. On the paid tiers, OwlSOC's AI investigates further and writes a narrative of what it found. It returns a hedged verdict with a calibrated confidence: likely true positive, likely false positive, or uncertain and needs review. Any containment action waits for a person on your team to approve it and runs only on write scopes you have granted. Reversible actions can be undone, and those that cannot are flagged before approval."
         ]
       }
     ],
     "faqs": [
       {
-        "q": "What is an adversary-in-the-middle (AiTM) attack?",
-        "a": "AiTM is a phishing technique where a proxy sits between the user and the real sign-in page, captures the session token after MFA succeeds, and replays it to access the account. Because MFA was passed, the sign-in can look legitimate, which is why these alerts need cross-signal correlation to triage."
+        "q": "How do I tell if a session cookie was stolen in Entra ID?",
+        "a": "Filter the interactive and non-interactive Entra sign-in logs on the session ID. One session used from two unrelated networks, where the second has no history for the user and no registered device, suggests the cookie was replayed. Corroborate with the audit log and mailbox activity before deciding, because a phone changing networks or a split-tunnel VPN produces a similar picture."
       },
       {
-        "q": "How does OwlSOC investigate an AiTM token-theft alert?",
-        "a": "It correlates the sign-in with token behaviour, subsequent actions like new mail rules or OAuth grants, and the account's baseline, then returns a hedged verdict with an evidence-linked timeline and a MITRE ATT&CK mapping. Every claim traces back to the source log in Defender or Sentinel."
+        "q": "Does revoking sessions stop an AiTM attacker?",
+        "a": "Only in part. Revoke sessions invalidates the user's refresh tokens and browser session cookies, which cuts off the stolen session. Access tokens already issued remain valid until they expire unless the service supports continuous access evaluation. Their default lifetime is 60 to 90 minutes. The attacker also has the password, so reset it and remove any MFA method the user does not recognise."
       },
       {
-        "q": "Will OwlSOC revoke the session automatically?",
-        "a": "No. It recommends an action such as revoking the sessions, but a human on your team approves it before anything runs, and only on the write scopes you have granted. By default OwlSOC is read-only. Session revocation is reversible and every action is logged."
+        "q": "Why does the sign-in log say MFA was satisfied by claim in the token?",
+        "a": "Entra ID accepted an MFA claim already carried by the session and did not prompt the user again. That is normal for single sign-on. It becomes relevant to an AiTM investigation when the sign-in comes from a network the user has never used, because a replayed session cookie brings the victim's MFA claim along with it."
       },
       {
-        "q": "Does OwlSOC work with Microsoft Defender and Sentinel for these alerts?",
-        "a": "Yes. OwlSOC connects read-only to Microsoft Defender (Endpoint and Office) and Microsoft Sentinel, which is where AiTM and token-theft signals surface, and also to AWS Security Hub. It investigates the alerts those tools raise rather than replacing them."
+        "q": "Which Microsoft alerts point to AiTM token theft?",
+        "a": "In Microsoft Defender XDR, look for \"Stolen session cookie was used\" and \"Authentication request from AiTM-related phishing page\". In Entra ID Protection the relevant detections are Attacker in the Middle and Anomalous Token. Microsoft describes Anomalous Token as noisier at low and medium risk, so check the session in the sign-in logs before acting on that detection alone."
       }
     ],
     "related": [
       {
-        "label": "Microsoft Defender investigation",
-        "href": "/microsoft-defender/"
+        "label": "All alert runbooks",
+        "href": "/alert-playbooks/"
       },
       {
-        "label": "Investigating OAuth consent grant abuse",
+        "label": "OAuth consent grant abuse runbook",
         "href": "/oauth-consent-grant-abuse/"
       },
       {
-        "label": "Investigating impossible-travel alerts",
+        "label": "Impossible travel alert runbook",
         "href": "/impossible-travel-alert/"
       },
       {
-        "label": "How we evaluate OwlSOC",
-        "href": "/evaluation/"
+        "label": "Microsoft Sentinel alert triage",
+        "href": "/microsoft-sentinel/"
       }
     ],
-    "updated": "2026-12-06"
+    "updated": "2026-12-07"
   },
   "oauth-consent-grant-abuse": {
     "slug": "oauth-consent-grant-abuse",
-    "eyebrow": "Alert playbook",
-    "metaTitle": "Investigating Malicious OAuth Consent Grants | OwlSOC",
-    "metaDescription": "How OwlSOC investigates malicious OAuth consent-grant alerts in Microsoft 365: what it checks, the hedged verdict, and human-approved containment.",
-    "h1": "Investigating malicious OAuth consent grants",
-    "lede": "Illicit OAuth consent grants let an attacker keep access to a mailbox or tenant without a password, surviving password resets and MFA. The alert is easy to miss and easy to dismiss. Here is how OwlSOC investigates an OAuth consent-grant alert in Microsoft 365 — what it checks, the verdict it returns, and how containment stays under your control.",
+    "eyebrow": "Alert runbook",
+    "metaTitle": "Investigate Illicit OAuth Consent Grants in Entra | OwlSOC",
+    "metaDescription": "Triage a suspicious app consent in Microsoft Entra ID: KQL for the consent trail, risky scopes, benign causes, a decision path and removal steps.",
+    "h1": "How to investigate an illicit OAuth consent grant in Microsoft Entra ID",
+    "lede": "To investigate a suspected illicit consent grant in Microsoft Entra ID, start with the Consent to application event in the audit log, which records who approved the app and which scopes they granted. Check the app's publisher and how many people in your tenant use it, then trace what the app did with its tokens. Resetting the user's password leaves the grant in place, so removal means revoking the permissions and disabling the service principal.",
     "sections": [
       {
-        "h2": "Why OAuth consent abuse slips through",
+        "h2": "Find the Consent to application event",
         "paragraphs": [
-          "In a consent-grant attack, a user is tricked into approving a malicious application's request for permissions — often to read mail and files, or send on their behalf. Once granted, the app has token-based access that does not depend on the user's password, so resetting credentials or enforcing MFA does not remove it. The grant itself can look like routine app onboarding.",
-          "Triaging it means asking the right questions about the app and the permissions, not just noting that a consent happened. That context is what usually gets skipped under load."
-        ]
+          "Entra ID logs each approval as the activity Consent to application, in the ApplicationManagement category, from the Core Directory service. In the Microsoft Entra admin center it is under Entra ID > Monitoring & health > Audit logs. Microsoft Sentinel and Log Analytics workspaces that receive Entra audit data hold the same record in the AuditLogs table.",
+          "InitiatedBy carries the consenting user's UPN and IP address. TargetResources carries the app's service principal, and its modifiedProperties array includes ConsentContext.IsAdminConsent and ConsentAction.Permissions. The query below reads 14 days of AuditLogs and returns one row per consent with those values side by side. Like the other three queries on this page, it only reads data.",
+          "A failed event with the status reason Risky application detected means risk-based step-up consent blocked the request, so no permission was granted. Microsoft's monitoring guide gives the raw reason as Microsoft.online.Security.userConsentBlockedForRiskyAppsExceptions. If ResultReason is empty, check the FailureDetail column, which comes from the modified property that Microsoft's own Sentinel rule for this event reads. The user still reached a consent prompt for an app Microsoft judged risky, so find the message that sent them there.",
+          "Example values on this page are synthetic: the application ID in the queries is a placeholder, and the user counts in later sections are illustrative."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Sentinel / Log Analytics (AuditLogs)",
+          "content": "// Read-only. Runs in Microsoft Sentinel / Log Analytics.\nAuditLogs\n| where TimeGenerated > ago(14d)\n| where OperationName == \"Consent to application\"\n| extend ConsentedBy = tostring(InitiatedBy.user.userPrincipalName),\n         SourceIP = tostring(InitiatedBy.user.ipAddress),\n         AppName = tostring(TargetResources[0].displayName),\n         ServicePrincipalId = tostring(TargetResources[0].id),\n         Props = TargetResources[0].modifiedProperties\n// Keep events that carry no modified properties (some failed attempts)\n| mv-expand Property = iff(array_length(Props) > 0, Props, dynamic(null))\n| extend PropertyName = tostring(Property.displayName),\n         PropertyValue = trim('\"', tostring(Property.newValue))\n| summarize\n    IsAdminConsent = take_anyif(PropertyValue, PropertyName == \"ConsentContext.IsAdminConsent\"),\n    Permissions = take_anyif(PropertyValue, PropertyName == \"ConsentAction.Permissions\"),\n    FailureDetail = take_anyif(PropertyValue, PropertyName == \"MethodExecutionResult.\")\n    by TimeGenerated, ConsentedBy, SourceIP, AppName, ServicePrincipalId, Result, ResultReason, CorrelationId\n| order by TimeGenerated desc"
+        }
       },
       {
-        "h2": "What OwlSOC checks",
+        "h2": "Read the granted scopes: delegated or application",
         "paragraphs": [
-          "When a consent-grant alert fires, OwlSOC investigates the application and the grant in context."
+          "ConsentAction.Permissions holds the scopes that were granted. A delegated permission lets the app act for a signed-in user, so its reach stops at what that user can open. An application permission works with no user present, and in general only an administrator can consent to one. The same name carries different exposure in each form. Delegated Mail.Read covers the consenting user's mailbox. As an application permission, Mail.Read covers every mailbox in the tenant.",
+          "Entra records the underlying grants as separate audit activities: Add delegated permission grant, and Add app role assignment to service principal for application permissions. On a delegated grant, a consentType of AllPrincipals means it applies to every user in the tenant, while Principal means one user.",
+          "Microsoft's guidance reads ConsentContext.IsAdminConsent set to True as a sign that someone may have granted broad access to data, so check that case first. Its incident response playbook lists the delegated permission families seen in consent phishing: Mail (apart from Mail.ReadBasic), Contacts, MailboxSettings, People, Files and Notes. Five scopes to recognise on sight:"
         ],
         "bullets": [
-          "The application: publisher, age, prevalence in your tenant, and whether it is known or unfamiliar.",
-          "The permissions: how broad and how sensitive the granted scopes are, especially mail and offline access.",
-          "Who consented and how: the user, the sign-in context, and whether it followed a suspicious sign-in.",
-          "What followed: mailbox access, forwarding rules, or data access consistent with abuse."
+          "Mail.Read: read the signed-in user's mailbox.",
+          "Mail.ReadWrite: create, read, update and delete the user's mail. That is enough to hide replies from the mailbox owner. Sending needs a separate scope.",
+          "Mail.Send: send mail as the user, which can put phishing or payment-fraud messages behind a trusted address.",
+          "Files.Read.All: as a delegated scope, read every file the user can access. As an application permission, read all files in all site collections.",
+          "offline_access: keep access while the user is away, through refresh tokens. Microsoft ranks it among the lowest-risk scopes, in the same group as sign-in scopes such as User.Read. Paired with a mail or files scope, it gives the app standing access. It is implicitly granted with any delegated permission, so its absence from the list proves little."
         ]
       },
       {
-        "h2": "The verdict, and the evidence behind it",
+        "h2": "Check the publisher and tenant prevalence",
         "paragraphs": [
-          "OwlSOC returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with calibrated confidence and an evidence-linked timeline. Every claim cites its source record, so your team can pivot back to the exact consent event and app registration in Microsoft 365 and verify it. The activity is mapped to MITRE ATT&CK.",
-          "Because a legitimate business app and a malicious one can look similar at first glance, the hedge and the sourced reasoning matter: you see why OwlSOC leaned the way it did, and can overrule it."
+          "Open the app under Enterprise apps and look for the blue verified badge. It means Microsoft has verified the publishing organisation as authentic. Microsoft's FAQ adds that the badge implies nothing about the app's quality or certifications, so a verified app can still ask for more than it needs. Microsoft has also reported a campaign in which attackers impersonated real companies to obtain verified status for consent-phishing apps. Weigh the badge alongside the scopes and the app's prevalence.",
+          "Risk-based step-up consent treats a newly registered multitenant app as risky when it is not publisher verified and asks for more than basic permissions. If an app with that profile holds a grant in your tenant, find out who approved it and how. AppOwnerTenantId in the sign-in logs gives the tenant that registered the app.",
+          "Defender for Cloud Apps lists delegated-permission apps on its OAuth apps page, under Cloud Apps in the Microsoft Defender portal. Each row shows the Publisher and an Authorized by count of users, plus a Community use rating (common, uncommon or rare). Tenants with app governance turned on manage these apps from the App governance page instead.",
+          "Prevalence in your own tenant is the cheapest test. An app that 180 colleagues consented to over several months is unlikely to be a lure. A single consent first seen today deserves the full check, and a cluster of first-time consents inside an hour suggests a phishing wave.",
+          "The next query counts consenting users per app over 90 days, so shorten the window if your workspace retains less. Tenant-wide admin consent appears as one event from the administrator, so the query also counts admin consents per app. FirstConsent reaches back only as far as the workspace keeps AuditLogs. For an app that looks new, the Admin consent and User consent tabs on its Permissions page show the grants that exist today."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Sentinel / Log Analytics (AuditLogs)",
+          "content": "// Read-only. Runs in Microsoft Sentinel / Log Analytics.\nAuditLogs\n| where TimeGenerated > ago(90d)\n| where OperationName == \"Consent to application\"\n| where Result =~ \"success\"\n| extend ConsentedBy = tostring(InitiatedBy.user.userPrincipalName),\n         AppName = tostring(TargetResources[0].displayName),\n         ServicePrincipalId = tostring(TargetResources[0].id),\n         Props = TargetResources[0].modifiedProperties\n| mv-expand Property = iff(array_length(Props) > 0, Props, dynamic(null))\n| summarize IsAdminConsent = take_anyif(trim('\"', tostring(Property.newValue)),\n                                        tostring(Property.displayName) == \"ConsentContext.IsAdminConsent\")\n    by Id, TimeGenerated, ConsentedBy, AppName, ServicePrincipalId\n| summarize ConsentingUsers = dcount(ConsentedBy),\n            AdminConsents = countif(IsAdminConsent =~ \"True\"),\n            FirstConsent = min(TimeGenerated),\n            LastConsent = max(TimeGenerated),\n            Users = make_set(ConsentedBy, 20)\n    by AppName, ServicePrincipalId\n| order by FirstConsent desc"
+        }
+      },
+      {
+        "h2": "Trace the app's token use in the sign-in logs",
+        "paragraphs": [
+          "The first sign-in to the app is interactive, and consent normally happens there. After that, a delegated app redeems its refresh token in the background, and Entra logs each redemption as a non-interactive user sign-in with the app's ID in AppId. Apps holding application permissions authenticate with their own credential and appear in the service principal sign-in log.",
+          "Copy the Application ID shown for the app under Enterprise apps > All applications into the query. It runs in Microsoft Sentinel or Log Analytics. Set the lookback so the window starts before the consent time. The non-interactive and service principal tables fill only if the Entra diagnostic setting exports the NonInteractiveUserSignInLogs and ServicePrincipalSignInLogs categories.",
+          "Compare the IP addresses and ASNs with the user's usual sign-ins. Token use from a hosting provider minutes after consent is the pattern to worry about. Microsoft documents one caveat: for confidential clients, the IP on a non-interactive sign-in is the address of the original token issuance, which may be the user's own. A familiar address in these rows therefore does not clear the app."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Sentinel / Log Analytics (SigninLogs, AADNonInteractiveUserSignInLogs, AADServicePrincipalSignInLogs)",
+          "content": "// Read-only. Runs in Microsoft Sentinel / Log Analytics.\n// Placeholders: paste the Application ID of the app under review\n// and set lookback to start before the consent time.\nlet targetAppId = tolower(\"00000000-0000-0000-0000-000000000000\");\nlet lookback = 14d;\nunion isfuzzy=true\n    (SigninLogs\n     | where TimeGenerated > ago(lookback)\n     | where AppId == targetAppId\n     | project TimeGenerated, SignInType = \"Interactive user\",\n               Principal = UserPrincipalName, ResourceDisplayName,\n               IPAddress, AutonomousSystemNumber, ResultType),\n    (AADNonInteractiveUserSignInLogs\n     | where TimeGenerated > ago(lookback)\n     | where AppId == targetAppId\n     | project TimeGenerated, SignInType = \"Non-interactive user (delegated)\",\n               Principal = UserPrincipalName, ResourceDisplayName,\n               IPAddress, AutonomousSystemNumber, ResultType),\n    (AADServicePrincipalSignInLogs\n     | where TimeGenerated > ago(lookback)\n     | where AppId == targetAppId\n     | project TimeGenerated, SignInType = \"Service principal (app-only)\",\n               Principal = ServicePrincipalName, ResourceDisplayName,\n               IPAddress, AutonomousSystemNumber, ResultType)\n| summarize SignIns = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)\n    by SignInType, Principal, ResourceDisplayName, IPAddress, AutonomousSystemNumber, ResultType\n| order by FirstSeen asc"
+        }
+      },
+      {
+        "h2": "Check what the app touched in Microsoft 365",
+        "paragraphs": [
+          "The sign-in logs show that tokens were issued. To see what the app read, use the CloudAppEvents table in Defender XDR advanced hunting, which has an OAuthAppId column for the app's registered ID. Defender for Cloud Apps populates the table once Microsoft 365 activities is ticked on its Microsoft 365 app connector. Summarise by ActionType first, looking for values such as MailItemsAccessed and FileDownloaded.",
+          "An empty result does not show the app was idle, because CloudAppEvents holds only what the Microsoft 365 connector ingests and advanced hunting keeps 30 days. If your Entra diagnostic setting exports the MicrosoftGraphActivityLogs category, that table in Log Analytics records each request the app made to Microsoft Graph and can be filtered on AppId.",
+          "Inbox rules and forwarding created in this window need their own check, because they keep working after the app is removed. Without CloudAppEvents, search the Microsoft Purview audit log for the affected users across the period the app had access. Microsoft notes that this depends on mailbox auditing having been on before the grant."
+        ],
+        "code": {
+          "caption": "KQL: Defender XDR advanced hunting (CloudAppEvents)",
+          "content": "// Read-only. Runs in Microsoft Defender XDR advanced hunting.\n// Placeholders: paste the Application ID of the app under review\n// and set lookback to start before the consent time (30 days at most).\nlet targetAppId = \"00000000-0000-0000-0000-000000000000\";\nlet lookback = 14d;\nCloudAppEvents\n| where Timestamp > ago(lookback)\n| where OAuthAppId =~ targetAppId\n| summarize Events = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp)\n    by Application, ActionType, AccountDisplayName, IPAddress, CountryCode\n| order by Events desc"
+        }
+      },
+      {
+        "h2": "Decide: routine app or malicious grant",
+        "paragraphs": [
+          "Consenting to an app is an everyday action, and Microsoft's monitoring guide rates end-user consent as low risk by itself. Common benign causes are a mail client on a new phone, a meeting scheduler, a CRM add-in and a developer trying Graph Explorer. Read the lines below together, since one alone seldom settles it."
+        ],
+        "bullets": [
+          "If dozens of colleagues consented in earlier months and the scopes stop at sign-in and profile → lean likely false positive.",
+          "If an administrator consented during a documented rollout and the scopes match the change record → lean likely false positive.",
+          "If an unverified app first seen today holds a mail or files scope → lean likely true positive.",
+          "If the consent came minutes after a sign-in by the same user that ID Protection scored as risky, or that came from an unfamiliar network → lean likely true positive. Treat the account as suspect as well.",
+          "If the app's tokens are redeemed from a hosting-provider ASN, or CloudAppEvents shows bulk mail access soon after consent → lean likely true positive.",
+          "If several users consented to the same new app within the same hour → lean likely true positive. Look for the message they all received.",
+          "If the event failed with Risky application detected → needs review. Nothing was granted, but the user reached the prompt.",
+          "If the publisher is plausible but the scopes exceed what the app's purpose needs, or the user cannot recall approving it → needs review. Disable sign-in for the app while you ask."
         ]
       },
       {
-        "h2": "Containment stays human-approved",
+        "h2": "Remove the grant and disable the app",
         "paragraphs": [
-          "For a likely malicious grant, OwlSOC will recommend an action — commonly revoking the app's consent and the associated tokens — but a human on your team approves the specific action before it runs, and only on the write scopes you have granted. Read-only by default, every action logged, and reversible actions undoable.",
-          "This is a synthetic scenario for illustration; the app, user and tenant are not real customer data. On your tenant, the investigation runs on your own Microsoft 365 signals."
+          "Disable first. In the Microsoft Entra admin center go to Enterprise apps > All applications, open the app, select Properties and set Enabled for users to sign-in? to No. Entra then issues no further tokens for the app. Microsoft advises disabling over deleting, because a deleted app can return the next time a user consents to it.",
+          "Next, revoke the permissions on the app's Permissions page. Grants on the Admin consent tab, which is where application permissions sit, come off with Revoke permission. Grants on the User consent tab cannot be revoked in the portal, so remove those delegated grants with Remove-MgOauth2PermissionGrant. When you script the clean-up, Remove-MgServicePrincipalAppRoleAssignment removes application permissions.",
+          "Access tokens already issued stay valid until they expire. The default lifetime is 60 to 90 minutes, but a client that negotiates continuous access evaluation (CAE) can hold a token for up to 28 hours. Select Revoke sessions on the Overview page of each user who consented. That invalidates the refresh tokens the app holds for them, and CAE-aware services such as Exchange Online and SharePoint Online then reject the long-lived tokens. Microsoft puts the delay at up to 15 minutes.",
+          "If the consent followed a suspicious sign-in, treat the account as suspect as well. Remove any inbox rules or forwarding created during the window, then report the app to Microsoft Support."
+        ]
+      },
+      {
+        "h2": "Tuning and prevention",
+        "paragraphs": [
+          "Check which user consent setting the tenant has before you tune anything. New tenants start on Let Microsoft manage your consent settings, a Microsoft-managed policy that blocks user consent to a published list of delegated scopes. At the time of writing the list includes Mail.Read, Mail.ReadWrite, Files.Read.All and Sites.Read.All. A second default policy exempts named mail clients such as Apple Mail and Thunderbird. Mail.Send is absent from the list, so users on the managed policy can still grant it. Tenants on the older Allow user consent for apps setting let every user grant mailbox access and any other permission that does not require admin consent.",
+          "In the Microsoft Entra admin center, open Enterprise apps > Consent and permissions > User consent settings. For tighter control select Allow user consent for apps from verified publishers, for selected permissions, then mark the delegated scopes you accept as low impact under Permission classifications. The setting affects future consents only, so existing grants still need a review.",
+          "Blocked users need a way to ask. Under Admin consent settings, set Users can request admin consent to apps they are unable to consent to to Yes, then name reviewers under Who can review admin consent requests.",
+          "Risk-based step-up consent is on by default. It is controlled by the BlockUserConsentForRiskyApps directory setting through Microsoft Graph PowerShell, so confirm it has not been switched off. For detection, Microsoft's monitoring guide suggests reviewing end-user consents (ConsentContext.IsAdminConsent false) and consents stopped by step-up. To reduce noise, alert when the granted scopes include mail or files permissions. Suppress reviewed apps by service principal ID, because a display name can be copied."
+        ]
+      },
+      {
+        "h2": "How OwlSOC handles this alert",
+        "paragraphs": [
+          "When a Microsoft Sentinel analytics rule raises a consent-grant alert, it reaches OwlSOC through the Sentinel connector, which is read-only by default. An Entra ID connector is scoped on request and has not shipped. Deterministic triage scores the alert, as it does every alert. In the paid tiers an AI investigation follows. It writes up the case as a narrative and gives a hedged verdict with calibrated confidence: likely true positive, likely false positive, or uncertain and needs review.",
+          "If OwlSOC recommends a containment action, a person on your team approves it before it runs, and it runs only within the write scopes you have granted. Reversible actions can be undone, and non-reversible ones are flagged before approval."
         ]
       }
     ],
     "faqs": [
       {
-        "q": "What is a malicious OAuth consent grant?",
-        "a": "It is an attack where a user approves a malicious application's request for permissions — often to read mail or send on their behalf. The app then has token-based access that survives password resets and MFA, because it does not rely on the user's credentials."
+        "q": "Does resetting the user's password remove a malicious OAuth app's access?",
+        "a": "No. Microsoft's guidance states that password resets and MFA are not effective against illicit consent grants, because the app is external to the organisation and holds its own permission grant. The grant stays until someone removes it. Disable sign-in for the enterprise application and revoke its permission grants. Then revoke the sessions of each user who consented, because the app may still hold an access token that lasts up to 28 hours."
       },
       {
-        "q": "How does OwlSOC investigate an OAuth consent-grant alert?",
-        "a": "It examines the application's publisher and prevalence, the sensitivity of the granted permissions, the consent context, and any follow-on mailbox activity, then returns a hedged verdict with an evidence-linked timeline and MITRE ATT&CK mapping. Every claim traces back to the source event in Microsoft 365."
+        "q": "Which audit log event shows an OAuth consent grant in Entra ID?",
+        "a": "Look for the activity Consent to application in the Entra audit log, in the ApplicationManagement category and logged by Core Directory. In Microsoft Sentinel it is in the AuditLogs table under that OperationName. The target resource's modified properties include ConsentContext.IsAdminConsent and ConsentAction.Permissions, which holds the granted scopes. Related grants appear as Add delegated permission grant and Add app role assignment to service principal."
       },
       {
-        "q": "Can OwlSOC revoke the app's consent automatically?",
-        "a": "No. It recommends revoking the consent and tokens, but a human on your team approves the action before it runs, and only on the write scopes you have granted. By default OwlSOC is read-only, and every action is logged."
+        "q": "Which OAuth scopes are high risk in a consent phishing attack?",
+        "a": "Microsoft's incident response playbook lists the delegated Mail, Contacts, MailboxSettings, People, Files and Notes families as those misused in consent phishing. In mailbox cases, watch for Mail.Read, Mail.ReadWrite, Mail.Send and Files.Read.All. offline_access matters when it sits beside them because it supplies refresh tokens. Application permissions reach across the whole tenant and need an administrator's consent."
       },
       {
-        "q": "Which Microsoft signals does this use?",
-        "a": "OwlSOC connects read-only to Microsoft Defender for Office and Microsoft Sentinel, where consent-grant and related identity signals surface. It investigates the alerts those tools raise rather than replacing them."
+        "q": "Should I delete or disable a malicious enterprise application?",
+        "a": "Disable it. Microsoft's playbook says a deleted app can return if another user grants consent, while a disabled app cannot obtain new tokens and other users cannot sign in or consent to it. Set Enabled for users to sign-in? to No on the app's Properties page, then revoke its permission grants. Grants on the User consent tab need PowerShell or Microsoft Graph."
+      },
+      {
+        "q": "How do I stop users consenting to unverified apps in Microsoft 365?",
+        "a": "In the Microsoft Entra admin center, open Enterprise apps > Consent and permissions > User consent settings and select Allow user consent for apps from verified publishers, for selected permissions. Classify the scopes you accept as low impact under Permission classifications, then turn on the admin consent workflow under Admin consent settings. Existing grants are unaffected and need a separate review."
       }
     ],
     "related": [
+      {
+        "label": "All alert runbooks",
+        "href": "/alert-playbooks/"
+      },
+      {
+        "label": "AiTM token theft runbook",
+        "href": "/investigate-aitm-token-theft/"
+      },
       {
         "label": "Microsoft Defender investigation",
         "href": "/microsoft-defender/"
       },
       {
-        "label": "Investigating AiTM token theft",
-        "href": "/investigate-aitm-token-theft/"
-      },
-      {
         "label": "Microsoft Sentinel alert triage",
         "href": "/microsoft-sentinel/"
-      },
-      {
-        "label": "How we evaluate OwlSOC",
-        "href": "/evaluation/"
       }
     ],
-    "updated": "2026-12-06"
+    "updated": "2026-12-07"
   },
   "impossible-travel-alert": {
     "slug": "impossible-travel-alert",
-    "eyebrow": "Alert playbook",
-    "metaTitle": "Investigating Impossible Travel Sign-in Alerts | OwlSOC",
-    "metaDescription": "Impossible-travel alerts are notorious for false positives. How OwlSOC investigates one, returns a hedged verdict, and keeps a human in control.",
-    "h1": "Investigating impossible-travel sign-in alerts",
-    "lede": "Impossible-travel alerts fire when one account signs in from two places too far apart to travel between in the time elapsed. They are useful — and notorious for false positives from VPNs, mobile networks and cloud egress. Here is how OwlSOC investigates one, separates the benign from the real, and keeps containment human-approved.",
+    "eyebrow": "Alert runbook",
+    "metaTitle": "Impossible travel alert false positives: KQL triage",
+    "metaDescription": "Triage Entra atypical travel and Defender for Cloud Apps impossible travel alerts: benign causes, four KQL queries, a decision path and tuning settings.",
+    "h1": "How to investigate an impossible travel alert and rule out a false positive",
+    "lede": "An impossible travel alert is often a false positive caused by the network path, which can place a sign-in in a country the user is not in. Pull both sign-ins and check whether the far-side IP is a VPN, proxy, mobile carrier or cloud range the user or your organisation already uses. The alert leans towards a likely true positive when one session appears on two unrelated networks, or when a new inbox rule or MFA method change follows the far-side sign-in.",
     "sections": [
       {
-        "h2": "Why impossible travel is so noisy",
+        "h2": "Atypical travel and Impossible travel are two detections",
         "paragraphs": [
-          "The alert is a good idea with a high false-positive rate. A VPN or corporate proxy can place a user in another country; a phone switching from Wi-Fi to a mobile network can look like a second location; cloud services sign in on the user's behalf from data-centre IPs. Each of these trips the rule without any compromise.",
-          "The cost of that noise is real: teams start ignoring impossible-travel alerts, and the one that actually matters — a token replayed from an attacker's location — gets lost among the benign ones. The fix is not a better threshold; it is investigating each alert in context."
+          "Entra ID Protection raises Atypical travel, risk event type unlikelyTravel. It needs an Entra ID P2 licence and is calculated in real time from two sign-ins in distant places, where at least one location may also be unusual for the user.",
+          "Defender for Cloud Apps runs a separate Impossible travel policy over user activity in connected apps. It compares locations at country or region level, so events in the same or bordering countries raise nothing. Failed and non-interactive sign-ins are excluded. A replayed refresh token is logged as a non-interactive sign-in, so query that table yourself whichever alert you start from."
         ]
       },
       {
-        "h2": "What OwlSOC checks",
+        "h2": "Impossible travel false positives: the usual causes, ranked",
         "paragraphs": [
-          "OwlSOC treats an impossible-travel alert as a question to answer, not a verdict to accept."
+          "This order is a starting assumption. A field workforce will see more carrier noise than VPN noise."
         ],
         "bullets": [
-          "The two sign-ins: IPs, ASNs, and whether either is a known VPN, proxy, or cloud egress range.",
-          "The account baseline: where this user normally signs in from, and on what devices.",
-          "Corroborating signals: token reuse, new mail rules, MFA prompts, or failed attempts around the same time.",
-          "Whether the pattern is isolated to one account or shared across several."
+          "VPN and proxy egress. Entra records the address of the VPN or cloud proxy in place of the user's own, so a laptop on the corporate VPN can exit in another country while the phone stays on a local network. Expect many colleagues on the same far-side IP. A consumer VPN looks the same without the colleagues.",
+          "Mobile carrier NAT. Operators place many subscribers behind shared gateways, and geolocation for those ranges is coarse. Roaming data is usually routed back through the home operator, so a phone abroad can appear to be at home.",
+          "Cloud-hosted clients. Azure Virtual Desktop and Windows 365 sessions sign in from a data-centre region, and third-party apps acting for the user call Microsoft 365 from the vendor's cloud. Entra logs a confidential client's token refresh under the IP of the original sign-in, so the vendor's address tends to appear in Defender for Cloud Apps activity more often than in the sign-in tables. Attackers rent hosting too, so accept a hosting ASN only when you recognise the app and it recurs in the user's history.",
+          "Shared mailboxes and ActiveSync. A shared mailbox account that allows direct sign-in gets used by several people in different places. Phones on Exchange ActiveSync reconnect wherever they land. Microsoft's example is a phone in flight mode that reconnects to Exchange Online after the user lands."
         ]
       },
       {
-        "h2": "The verdict, and the evidence behind it",
+        "h2": "Pull both sign-ins, interactive and non-interactive",
         "paragraphs": [
-          "OwlSOC returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with calibrated confidence and an evidence-linked timeline. Where the second location is a known VPN or the behaviour matches the user's baseline, it will lean towards likely false positive and show why; where a token appears replayed from an unfamiliar network with follow-on activity, it will lean the other way. Every claim cites the source log so your team can verify it, and the activity is mapped to MITRE ATT&CK.",
-          "Ambiguous cases are surfaced as needs review rather than force-fit into a verdict. For an alert type this prone to false positives, a calibrated maybe with the reasoning attached is far more useful than a confident guess."
+          "Start with every sign-in for the user over the last two days. If the alert is older than that, raise lookback here and widen the window in the later queries so they cover both sign-ins. The user and IP address in these queries are synthetic placeholders, so replace them with the values from your alert."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Sentinel / Log Analytics (SigninLogs, AADNonInteractiveUserSignInLogs)",
+          "content": "// Read-only. Run in the Microsoft Defender portal under Investigation & response > Advanced hunting,\n// in Microsoft Sentinel > Logs in the Azure portal, or in the Log Analytics workspace that receives your Entra sign-in logs.\nlet targetUser = \"sample.user@example.com\";   // synthetic placeholder\nlet lookback = 2d;\nunion isfuzzy=true\n    ( SigninLogs\n      | where TimeGenerated > ago(lookback)\n      | where UserPrincipalName =~ targetUser\n      | extend SignInType = \"interactive\",\n               DeviceId = tostring(DeviceDetail.deviceId) ),\n    ( AADNonInteractiveUserSignInLogs\n      | where TimeGenerated > ago(lookback)\n      | where UserPrincipalName =~ targetUser\n      | extend SignInType = \"non-interactive\",\n               DeviceId = tostring(parse_json(DeviceDetail).deviceId) )\n| project TimeGenerated, SignInType, IPAddress, Location, AutonomousSystemNumber,\n          DeviceId, AppDisplayName, ResourceDisplayName, ClientAppUsed, UserAgent,\n          ResultType, ConditionalAccessStatus, AuthenticationRequirement,\n          IncomingTokenType, RiskEventTypes_V2, NetworkLocationDetails, SessionId\n| sort by TimeGenerated asc"
+        },
+        "bullets": [
+          "Location is a two-letter country code. AutonomousSystemNumber identifies the network operator, which you can look up in a public registry.",
+          "ResultType 0 is a successful sign-in. A far side that only ever failed received no token.",
+          "DeviceId is filled for registered and joined devices. The same DeviceId on both sides usually means one device changing networks. A refresh token stolen from that device may carry its device ID to another machine, so read it together with the session query below.",
+          "RiskEventTypes_V2 contains unlikelyTravel when Entra raised Atypical travel on that row. NetworkLocationDetails names any named location the IP matched.",
+          "If no row shows SignInType non-interactive, that table is probably not reaching this workspace. isfuzzy=true lets every query here run without it, so the session query would miss a replayed refresh token. Check that the NonInteractiveUserSignInLogs category is enabled in the Entra diagnostic setting."
         ]
       },
       {
-        "h2": "Containment stays human-approved",
+        "h2": "Check whether the far-side network is new for this user",
         "paragraphs": [
-          "If the investigation points to a real compromise, OwlSOC recommends an action — commonly revoking sessions and prompting a credential reset — but a human on your team approves it before anything runs, and only on the write scopes you have granted. Read-only by default, every action logged, reversible actions undoable.",
-          "This is a synthetic scenario for illustration; the accounts and IPs are not real customer data. On your tenant, the investigation runs on your own Sentinel and Defender sign-in signals."
+          "This query summarises 30 days of the user's successful sign-ins by country and ASN. It also counts the accounts in the tenant that signed in from the suspect IP, and shows when that IP was first seen and on how many days. Shorten the window if the non-interactive table is large in your workspace."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Sentinel / Log Analytics (30-day baseline for the user and the suspect IP)",
+          "content": "// Read-only. Same workspace as the first query.\nlet targetUser = \"sample.user@example.com\";   // synthetic placeholder\nlet suspectIp = \"203.0.113.45\";               // synthetic placeholder (documentation range)\nlet signIns = union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs\n    | where TimeGenerated > ago(30d)\n    | where ResultType == \"0\";\nlet ipUse = materialize(\n    signIns\n    | where IPAddress == suspectIp\n    | summarize UserCount = dcount(UserId),\n                IpFirstSeen = min(TimeGenerated),\n                IpActiveDays = dcount(bin(TimeGenerated, 1d)));\nlet usersOnSuspectIp = toscalar(ipUse | project UserCount);\nlet suspectIpFirstSeen = toscalar(ipUse | project IpFirstSeen);\nlet suspectIpActiveDays = toscalar(ipUse | project IpActiveDays);\nsignIns\n| where UserPrincipalName =~ targetUser\n| summarize SignIns = count(),\n            ActiveDays = dcount(bin(TimeGenerated, 1d)),\n            FirstSeen = min(TimeGenerated),\n            LastSeen = max(TimeGenerated),\n            Apps = make_set(AppDisplayName, 10)\n    by Location, AutonomousSystemNumber\n| extend UsersOnSuspectIp = usersOnSuspectIp,\n         SuspectIpFirstSeen = suspectIpFirstSeen,\n         SuspectIpActiveDays = suspectIpActiveDays\n| sort by FirstSeen desc"
+        },
+        "bullets": [
+          "A row with FirstSeen on the day of the alert and an ActiveDays of 1 is a network the user had not used in the previous month.",
+          "UsersOnSuspectIp in the dozens, with SuspectIpActiveDays covering most of the month, points to shared egress such as a VPN gateway or an office.",
+          "Dozens of accounts on an IP whose SuspectIpFirstSeen falls within a day or two of the alert fits a phishing proxy relaying many victims. Microsoft's token theft playbook runs the same lookup to find other compromised accounts.",
+          "A count of one fits home broadband and fits an attacker equally well."
+        ]
+      },
+      {
+        "h2": "Token reuse: one session ID on two networks",
+        "paragraphs": [
+          "Entra generates a session ID at interactive authentication, and the tokens and session cookies issued from that sign-in inherit it. A token copied from the user's device and replayed elsewhere carries that session ID onto the far-side network. In an adversary-in-the-middle phish the session begins on the proxy's address. The query lists every network used by sessions that touched the suspect IP."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Sentinel / Log Analytics (networks used by sessions seen on the suspect IP)",
+          "content": "// Read-only. Same workspace as the first query.\nlet targetUser = \"sample.user@example.com\";   // synthetic placeholder\nlet suspectIp = \"203.0.113.45\";               // synthetic placeholder (documentation range)\nlet signIns = union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs\n    | where TimeGenerated > ago(3d)\n    | where UserPrincipalName =~ targetUser\n    | where ResultType == \"0\" and isnotempty(SessionId);\nlet suspectSessions = signIns\n    | where IPAddress == suspectIp\n    | distinct SessionId;\nsignIns\n| where SessionId in (suspectSessions)\n| summarize SignIns = count(),\n            FirstSeen = min(TimeGenerated),\n            LastSeen = max(TimeGenerated),\n            Apps = make_set(AppDisplayName, 10),\n            UserAgents = make_set(UserAgent, 5)\n    by SessionId, IPAddress, AutonomousSystemNumber, Location\n| sort by SessionId asc, FirstSeen asc"
+        },
+        "bullets": [
+          "One session on the user's usual ASN and the suspect ASN, with overlapping FirstSeen and LastSeen windows, suggests two machines sharing a session.",
+          "A split-tunnel VPN produces the same overlap. So does a phone moving between Wi-Fi and mobile data, because apps signed in through the device's primary refresh token share one session ID. Compare the suspect ASN with your own egress and the user's mobile operator first.",
+          "A session seen only on the suspect IP means someone authenticated there. Read AuthenticationRequirement and DeviceId on that row in the first query.",
+          "A far-side UserAgent for a browser or operating system the user's device does not run adds weight."
+        ]
+      },
+      {
+        "h2": "Inbox rules and MFA method changes after the sign-in",
+        "paragraphs": [
+          "Microsoft's token theft playbook lists the persistence to look for after a suspicious sign-in, including inbox rules and newly registered authentication methods. This query covers the last seven days. It returns security info changes from Entra, together with inbox rules and mailbox forwarding from Exchange. Detail falls back to OperationProperties when Parameters is empty."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Sentinel / Log Analytics (AuditLogs, OfficeActivity)",
+          "content": "// Read-only. Needs Entra audit logs (AuditLogs) and Exchange audit records (OfficeActivity) in the workspace.\n// isfuzzy=true skips a table that is missing, so an empty result can also mean AuditLogs or OfficeActivity is not connected.\nlet targetUser = \"sample.user@example.com\";   // synthetic placeholder\nlet lookback = 7d;\nlet securityInfoActions = dynamic([\n    \"User registered security info\", \"User changed default security info\",\n    \"User deleted security info\", \"Admin registered security info\",\n    \"Admin updated security info\", \"Admin deleted security info\"]);\nunion isfuzzy=true\n    ( AuditLogs\n      | where TimeGenerated > ago(lookback)\n      | where ActivityDisplayName in (securityInfoActions)\n      | where tostring(TargetResources[0].userPrincipalName) =~ targetUser\n      | project TimeGenerated, LogSource = \"AuditLogs\", Action = ActivityDisplayName,\n                Outcome = Result, SourceIp = tostring(InitiatedBy.user.ipAddress),\n                Detail = ResultReason ),\n    ( OfficeActivity\n      | where TimeGenerated > ago(lookback)\n      | where Operation in (\"New-InboxRule\", \"Set-InboxRule\", \"UpdateInboxRules\")\n           or (Operation == \"Set-Mailbox\" and Parameters has_any (\"ForwardingSmtpAddress\", \"ForwardingAddress\"))\n      | where UserId =~ targetUser or MailboxOwnerUPN =~ targetUser\n      | project TimeGenerated, LogSource = \"OfficeActivity\", Action = Operation,\n                Outcome = ResultStatus,\n                SourceIp = iff(isempty(ClientIP), Client_IPAddress, ClientIP),\n                Detail = iff(isempty(Parameters), tostring(OperationProperties), Parameters) )\n| sort by TimeGenerated asc"
+        },
+        "bullets": [
+          "Compare SourceIp and the timestamps with the far-side sign-in. SourceIp on the Exchange rows may carry a port suffix. Exchange sometimes records a Microsoft service address in place of the client's, so a different IP on a rule row does not clear it.",
+          "A rule that deletes or forwards mail soon after the far-side sign-in pushes the alert towards a likely true positive. Security info registered from the far-side IP does the same."
+        ]
+      },
+      {
+        "h2": "Decide: likely false positive, likely true positive or needs review",
+        "paragraphs": [
+          "Each bullet pairs evidence from the queries with a hedged call. Where two conflict, record both in the ticket and choose needs review."
+        ],
+        "bullets": [
+          "If the far-side IP is in a range you operate, and the DeviceId matches the user's usual device → lean likely false positive.",
+          "If dozens of accounts have signed in from the far-side IP on many separate days → lean likely false positive, and find out why that egress is untagged. If they all first appeared on it around the time of the alert → needs review, and check those accounts too.",
+          "If one side is a mobile operator's ASN already in the user's 30-day history, and the client is a mail or chat app → lean likely false positive.",
+          "If the user says they travelled, and the far-side rows carry a DeviceId registered to them → lean likely false positive.",
+          "If every far-side attempt failed or was blocked by Conditional Access → needs review. No session was issued, but someone may hold the password.",
+          "If a sign-in succeeded from a hosting or consumer VPN ASN new to the user, and nothing has followed yet → needs review. Ask the user through a channel other than their mailbox.",
+          "If one session ID is active on two ASNs in the same minutes, and the far side is neither your own egress nor a mobile operator in the user's history → lean likely true positive.",
+          "If a new inbox rule or mailbox forwarding follows the far-side sign-in, or the account's security info changes after it → lean likely true positive, more so when the change comes from the same IP. Hand it to whoever can revoke sessions and reset the password."
+        ]
+      },
+      {
+        "h2": "Tuning: named locations, IP address ranges and sensitivity",
+        "paragraphs": [
+          "Entra and Defender for Cloud Apps keep separate lists of known networks, and Microsoft's guidance is to add sanctioned VPN ranges to both. Tag only ranges you control, because marking a consumer VPN provider's addresses as corporate also hides anyone else on that provider."
+        ],
+        "bullets": [
+          "Entra named locations. In the Microsoft Entra admin center, go to Entra ID > Conditional Access > Named locations, add the public IP ranges for your VPN and office egress, and select Mark as trusted location. Microsoft says trusted locations improve the accuracy of ID Protection's risk calculation.",
+          "Defender for Cloud Apps. In the Microsoft Defender portal, go to Settings > Cloud Apps > IP address ranges and select Add IP address range. Use the Corporate category for office ranges and VPN for remote-access egress. Override the location corrects a wrong geolocation.",
+          "Both sides. The Impossible travel policy trusts a jump only when both IPs are considered safe and the sensitivity slider is below High.",
+          "Sensitivity. Under Cloud Apps > Policies > Policy management, filter to Anomaly detection policy and open Impossible travel. Low suppresses the most and High the least.",
+          "Feedback. In the Risky sign-ins report, use Confirm sign-in safe for a false positive and Dismiss sign-in risk for activity that was real but harmless.",
+          "Prevention. A Conditional Access sign-in risk policy requiring MFA at medium and high risk makes a stolen password less useful. Token Protection accepts only device-bound sign-in session tokens from supported applications, which today are mainly native Exchange Online, SharePoint Online and Teams clients on registered devices. Most browser sessions are outside its scope."
+        ]
+      },
+      {
+        "h2": "How OwlSOC handles this alert",
+        "paragraphs": [
+          "OwlSOC reads impossible travel alerts that reach Microsoft Sentinel through a read-only connector. A direct Entra ID connector is scoped on request. Deterministic triage scores each alert. The AI investigation included in the paid tiers is the deeper step and adds a written narrative.",
+          "The verdict is hedged: likely true positive, likely false positive, or uncertain and needs review. It comes with calibrated confidence. Any containment action OwlSOC recommends waits for a person on your team to approve it, and it runs only within the write scopes you have granted. Notifications are sent by email."
         ]
       }
     ],
     "faqs": [
       {
-        "q": "Why do impossible-travel alerts produce so many false positives?",
-        "a": "Because VPNs, corporate proxies, mobile networks and cloud services can place a legitimate user in an unexpected location. Each can trip the rule without any compromise, which is why these alerts need per-alert investigation rather than a raw threshold to be useful."
+        "q": "Why does a VPN trigger impossible travel alerts?",
+        "a": "Both detections place a sign-in by its public IP address. A VPN or cloud proxy replaces the user's address with the gateway's, which may be registered in another country, while the user's phone signs in from a local network. Microsoft's guidance is to add sanctioned VPN ranges to named locations in Entra and to IP address ranges in Defender for Cloud Apps."
       },
       {
-        "q": "How does OwlSOC tell a real impossible-travel compromise from noise?",
-        "a": "It correlates the two sign-ins with the account's baseline, checks whether either IP is a known VPN or cloud egress range, and looks for corroborating signals like token reuse or new mail rules. It then returns a hedged verdict with the sourced evidence, leaning false positive for known-benign patterns and flagging genuine ambiguity for review."
+        "q": "What is the difference between atypical travel and impossible travel in Microsoft Entra?",
+        "a": "Atypical travel is Entra ID Protection's own detection, calculated in real time from two sign-ins and licensed with Entra ID P2. Impossible travel is a Defender for Cloud Apps anomaly detection policy that compares user activity at country or region level and excludes failed and non-interactive sign-ins. Entra ID Protection also lists it as an offline risk detection sourced from Defender for Cloud Apps."
       },
       {
-        "q": "Does OwlSOC lock the account automatically?",
-        "a": "No. It recommends an action such as revoking sessions or prompting a reset, but a human on your team approves it before it runs, and only on the write scopes you have granted. OwlSOC is read-only by default and logs every action."
+        "q": "How do I tell an impossible travel false positive from token theft?",
+        "a": "Follow the session ID on the far-side sign-in. A token copied from the user's device carries the same session ID onto the attacker's network. The user's own device is often still active on that session. Then check the following hours for a new inbox rule or a newly registered authentication method. A far-side network already in the user's 30-day history, with no follow-on changes, leans likely false positive."
       },
       {
-        "q": "Which tools does this work with?",
-        "a": "OwlSOC connects read-only to Microsoft Sentinel and Microsoft Defender, where sign-in and impossible-travel signals surface, and to AWS Security Hub. It investigates the alerts those tools raise."
+        "q": "Should I revoke sessions on every impossible travel alert?",
+        "a": "Revoking sessions makes every device the user owns sign in again, which is disruptive when the cause turns out to be a VPN or a mobile carrier. Keep it for alerts that lean likely true positive and for privileged accounts you cannot resolve quickly. Where the evidence points to compromise, Microsoft's guidance adds a password reset, and blocking the user if the attacker can pass MFA."
       }
     ],
     "related": [
+      {
+        "label": "All alert runbooks",
+        "href": "/alert-playbooks/"
+      },
+      {
+        "label": "AiTM token theft runbook",
+        "href": "/investigate-aitm-token-theft/"
+      },
+      {
+        "label": "OAuth consent grant abuse runbook",
+        "href": "/oauth-consent-grant-abuse/"
+      },
       {
         "label": "Microsoft Sentinel alert triage",
         "href": "/microsoft-sentinel/"
-      },
-      {
-        "label": "Investigating AiTM token theft",
-        "href": "/investigate-aitm-token-theft/"
-      },
-      {
-        "label": "How we evaluate OwlSOC",
-        "href": "/evaluation/"
-      },
-      {
-        "label": "Microsoft Defender investigation",
-        "href": "/microsoft-defender/"
       }
     ],
-    "updated": "2026-12-06"
+    "updated": "2026-12-07"
   },
   "encoded-powershell-alert": {
     "slug": "encoded-powershell-alert",
-    "eyebrow": "Alert playbook",
-    "metaTitle": "Investigating Encoded PowerShell Alerts | OwlSOC",
-    "metaDescription": "Encoded PowerShell may be an attack or a legit admin script. How OwlSOC investigates the Microsoft Defender alert, decodes intent, and keeps a human in control.",
-    "h1": "Investigating encoded PowerShell execution alerts",
-    "lede": "Encoded or obfuscated PowerShell is a classic attacker technique — and also something legitimate management tools do every day. That ambiguity is what makes the alert hard. Here is how OwlSOC investigates an encoded-PowerShell alert from Microsoft Defender for Endpoint, works out intent from the evidence, and keeps containment human-approved.",
+    "eyebrow": "Alert runbook",
+    "metaTitle": "Investigate Encoded PowerShell Alerts in Defender | OwlSOC",
+    "metaDescription": "Decode -EncodedCommand safely, hunt it with KQL in DeviceProcessEvents, rule out benign sources and follow a decision path to a hedged verdict.",
+    "h1": "How to investigate an encoded PowerShell alert in Defender for Endpoint",
+    "lede": "To investigate an encoded PowerShell alert in Microsoft Defender for Endpoint, decode the -EncodedCommand value without running it (it is base64 over UTF-16LE text), then read the parent process chain and what the process did next. Many of these alerts trace back to automation that encodes commands to avoid quoting problems. The ones worth escalating usually pair a suspicious parent with a payload that downloads code and runs it in memory.",
     "sections": [
       {
-        "h2": "Why encoded PowerShell is ambiguous",
+        "h2": "Decode the -EncodedCommand value without running it",
         "paragraphs": [
-          "A base64-encoded or obfuscated PowerShell command is a common way to hide a malicious payload — but encoding is also used routinely by legitimate software deployment, configuration management and monitoring tools. The presence of encoding is a signal, not a verdict. Deciding whether it matters means decoding the command, understanding the process tree it ran in, and checking what it actually did.",
-          "Under a busy queue, that work often gets shortcut into \"probably fine\" or \"probably bad\", which is how real threats get cleared and benign admin scripts get escalated."
+          "The -EncodedCommand parameter takes a base64 string built from UTF-16LE text. Microsoft documents it as a way to pass commands that need complex quoting. On a command line it is usually shortened to -enc, -ec or -e, and the value shows a capital A every few characters because UTF-16LE stores a zero byte after each ASCII letter. RwBlAHQALQBEAGEAdABlAA== decodes to Get-Date.",
+          "Decode the string away from the affected device. The first query below does it inside KQL, where nothing executes. For a long payload, run [Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($blob)) on an analysis workstation; the call only turns bytes into text. CyberChef does the same with From Base64, then Decode text set to UTF-16LE (1200). Never pass the string back to powershell.exe or pipe the decoded text into Invoke-Expression.",
+          "A decoded command often holds a second base64 string that goes through GZipStream or DeflateStream before it runs. Unpack each layer in turn: base64-decode it, then decompress it with Gunzip or Raw Inflate in CyberChef. If one will not unpack, record that and treat the payload as unexplained. Example values on this page are synthetic and for illustration only."
         ]
       },
       {
-        "h2": "What OwlSOC checks",
+        "h2": "Find the execution in DeviceProcessEvents",
         "paragraphs": [
-          "OwlSOC investigates the execution rather than the encoding alone."
+          "Start with the alert story in the Defender portal. It shows the process tree. Where Defender captured the script through AMSI, the alert may also list the decoded script as evidence.",
+          "Then pull the raw events. This query runs in Defender XDR advanced hunting and only reads data. It selects PowerShell by file name and by original file name, so a renamed copy of powershell.exe is included. The regular expression matches -EncodedCommand in full or shortened form, followed by a base64 run. It also accepts the Unicode dashes that PowerShell treats as a parameter prefix.",
+          "DecodedCommand comes back empty or garbled when the script has non-ASCII characters or the payload is binary, because base64_decode_tostring reads the bytes as UTF-8 and returns nothing when they are invalid. Smart quotes pasted from a document are one cause of garbled output.",
+          "The pattern also misses parameter names broken up with quotes, such as -e\"nc\". Caret escapes are removed by cmd.exe before PowerShell starts, so look for them in InitiatingProcessCommandLine when cmd.exe is the parent. If the alert fired and the query finds nothing, search ProcessCommandLine for FromBase64String."
+        ],
+        "code": {
+          "caption": "KQL: Defender XDR advanced hunting (DeviceProcessEvents)",
+          "content": "// Encoded PowerShell launches in the last 7 days, decoded in the results. Read-only.\nlet EncodedParam = @'(?i)\\s[-/\\x{2013}\\x{2014}\\x{2015}]e[ncodema]*\\s+\"?([A-Za-z0-9+/=]{20,})';\nDeviceProcessEvents\n| where Timestamp > ago(7d)\n| where FileName in~ (\"powershell.exe\", \"pwsh.exe\")\n    or ProcessVersionInfoOriginalFileName in~ (\"powershell.exe\", \"pwsh.dll\")\n| where ProcessCommandLine matches regex EncodedParam\n| extend EncodedBlob = extract(EncodedParam, 1, ProcessCommandLine)\n| extend DecodedCommand = replace_regex(base64_decode_tostring(EncodedBlob), @'\\x00', '')\n| project Timestamp, DeviceName, AccountDomain, AccountName,\n    InitiatingProcessParentFileName, InitiatingProcessFileName,\n    InitiatingProcessFolderPath, InitiatingProcessSignatureStatus,\n    InitiatingProcessCommandLine, ProcessCommandLine, DecodedCommand,\n    ProcessId, ProcessCreationTime,\n    InitiatingProcessId, InitiatingProcessCreationTime, DeviceId, ReportId\n| top 200 by Timestamp desc"
+        }
+      },
+      {
+        "h2": "Read the parent process chain",
+        "paragraphs": [
+          "Each row carries two generations above PowerShell: InitiatingProcessFileName is the parent and InitiatingProcessParentFileName the grandparent. When cmd.exe sits in between, judge the grandparent. To climb higher, find the parent's own creation event: the row on the same DeviceId whose ProcessId and ProcessCreationTime equal this row's InitiatingProcessId and InitiatingProcessCreationTime. Match on both because Windows recycles process IDs.",
+          "Check the binary as well as its name. InitiatingProcessFolderPath shows whether the direct parent runs from a user-writable location such as AppData, and InitiatingProcessSignatureStatus shows whether its image is signed. Both columns describe the direct parent only, and the grandparent appears by file name alone. When cmd.exe sits in between, pull the creation event for cmd.exe before trusting the grandparent's name. In that row the grandparent is the initiating process, so the same two columns describe it."
         ],
         "bullets": [
-          "The decoded command and what it attempts: downloads, in-memory execution, persistence, credential access.",
-          "The process tree: the parent process and how PowerShell was invoked, for example spawned by an Office app.",
-          "The host and account context: is this a known management pattern on this device, or out of character.",
-          "Network and follow-on activity: outbound connections, dropped files, or lateral movement."
+          "winword.exe, excel.exe or outlook.exe: a document or attachment started PowerShell. Legitimate add-ins rarely do that with an encoded command.",
+          "wscript.exe, cscript.exe or mshta.exe: a script or .hta file is the launcher. Find out where it came from.",
+          "explorer.exe under an interactive user with a hidden window: consistent with a shortcut file, or a command the user was persuaded to paste into the Run box.",
+          "wsmprovhost.exe or winrshost.exe: the command came in over WinRM, normally from another host. Administrators and intruders both work this way, so find the source host and account in DeviceLogonEvents.",
+          "wmiprvse.exe or services.exe: PowerShell was started through WMI or as a service. Lateral movement tools do that from another host, and persistence such as a WMI event subscription or a planted service does it locally. Check DeviceLogonEvents for an inbound logon first. If none explains the launch, find what created the service or subscription on the device.",
+          "CcmExec.exe (Configuration Manager), AgentExecutor.exe (Intune Management Extension) or another signed agent running as SYSTEM: expected on a managed estate once tied to a named deployment."
         ]
       },
       {
-        "h2": "The verdict, and the evidence behind it",
+        "h2": "Common benign sources",
         "paragraphs": [
-          "OwlSOC returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with calibrated confidence and an evidence-linked timeline. It decodes and explains the command in plain language rather than handing you a screen of raw payload, and every claim cites the source Defender record so your team can verify it. The behaviour is mapped to MITRE ATT&CK.",
-          "Where the script matches a known management pattern it will lean towards likely false positive and show why; where the decoded payload reaches out and executes in memory, it will lean the other way — with the reasoning attached either way."
+          "Before judging one alert, find out what normally launches encoded PowerShell in your estate. The query below groups 30 days of launches by parent process. It runs in Microsoft Sentinel, or any Log Analytics workspace that receives DeviceProcessEvents through the Defender XDR connector. There the time column is TimeGenerated, where advanced hunting uses Timestamp.",
+          "A parent seen across much of the estate at a steady rate is usually tooling. A parent on one device, first seen today, is the row to open. The sources after the query are common ones. Check them against your own results."
+        ],
+        "code": {
+          "caption": "KQL: Microsoft Sentinel / Log Analytics (DeviceProcessEvents)",
+          "content": "// Which parent processes launch encoded PowerShell, and how widely. Read-only.\nDeviceProcessEvents\n| where TimeGenerated > ago(30d)\n| where FileName in~ (\"powershell.exe\", \"pwsh.exe\")\n    or ProcessVersionInfoOriginalFileName in~ (\"powershell.exe\", \"pwsh.dll\")\n| where ProcessCommandLine matches regex @'(?i)\\s[-/\\x{2013}\\x{2014}\\x{2015}]e[ncodema]*\\s+\"?[A-Za-z0-9+/=]{20,}'\n| summarize Launches = count(), Devices = dcount(DeviceId), Accounts = dcount(AccountName),\n    FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)\n    by InitiatingProcessFileName, InitiatingProcessFolderPath,\n       InitiatingProcessParentFileName, InitiatingProcessSignatureStatus\n| order by Devices desc, Launches desc"
+        },
+        "bullets": [
+          "Remote automation over WinRM. Ansible typically wraps task execution in -EncodedCommand. With its default WinRM connection the parent is cmd.exe and the grandparent is winrshost.exe.",
+          "Authenticated vulnerability scanners and inventory tools running short collection scripts on a schedule.",
+          "Vendor agents for remote management or monitoring, where the parent is the vendor's signed service.",
+          "Administrators' own scripts. When PowerShell starts powershell.exe with a script block it encodes the block itself, and the command line carries -inputFormat xml followed by -outputFormat xml or -outputFormat text after the blob.",
+          "Configuration Manager and Intune deployments where the packager encoded a command. These agents normally run script files, so expect fewer of these.",
+          "Scheduled tasks written by administrators. Intruders use them for persistence too, so check who created the task and when."
         ]
       },
       {
-        "h2": "Containment stays human-approved",
+        "h2": "Indicators that point to a likely true positive",
         "paragraphs": [
-          "For a likely malicious execution, OwlSOC recommends an action — commonly isolating the device or blocking the indicator — but a human on your team approves the specific action before it runs, and only on the write scopes you have granted. Isolating a device is high blast-radius, so this is exactly the kind of action that stays human-approved. Read-only by default, every action logged, and reversible actions undoable.",
-          "This is a synthetic scenario for illustration; the host, command and indicators are not real customer data. On your tenant, the investigation runs on your own Defender for Endpoint signals."
+          "These patterns in the command line or the decoded text should move you towards escalation. Most also appear in authorised security testing, so weigh each with the parent and the account."
+        ],
+        "bullets": [
+          "Download cradles: Net.WebClient with DownloadString, or Invoke-RestMethod and Invoke-WebRequest (irm, iwr), passed straight to Invoke-Expression (iex).",
+          "AMSI tampering: references to AmsiUtils and amsiInitFailed, or a patch to AmsiScanBuffer, often split into fragments.",
+          "In-memory loading: Reflection.Assembly Load on a decoded byte array, or Add-Type importing VirtualAlloc and CreateThread.",
+          "-WindowStyle Hidden with -ExecutionPolicy Bypass. Automation uses the same flags, so they count only next to a suspicious parent.",
+          "Defender tampering, such as Set-MpPreference -DisableRealtimeMonitoring or Add-MpPreference -ExclusionPath on a user-writable folder."
+        ]
+      },
+      {
+        "h2": "Check what the process did next",
+        "paragraphs": [
+          "Next, check whether the command did anything observable, starting with network connections from the PowerShell process itself. The query below runs in Defender XDR advanced hunting and reads three days of events for one device.",
+          "A public address or domain that nothing else in the estate contacts deserves a reputation check, as does a URL built on a raw IP. An empty result is weak evidence either way: Defender for Endpoint may not record every connection, and a child process may have done the fetching.",
+          "For child processes, rerun the first query with its filters moved to InitiatingProcessFileName, InitiatingProcessVersionInfoOriginalFileName and InitiatingProcessCommandLine. Discovery commands such as whoami and nltest soon after the launch raise the likelihood of hands-on activity."
+        ],
+        "code": {
+          "caption": "KQL: Defender XDR advanced hunting (DeviceNetworkEvents)",
+          "content": "// Network connections made by encoded PowerShell on one device. Read-only.\n// \"lon-ws-0142.example.test\" is a synthetic device name; replace it.\nDeviceNetworkEvents\n| where Timestamp > ago(3d)\n| where DeviceName =~ \"lon-ws-0142.example.test\"\n| where InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n    or InitiatingProcessVersionInfoOriginalFileName in~ (\"powershell.exe\", \"pwsh.dll\")\n| where InitiatingProcessCommandLine matches regex @'(?i)\\s[-/\\x{2013}\\x{2014}\\x{2015}]e[ncodema]*\\s+\"?[A-Za-z0-9+/=]{20,}'\n| project Timestamp, ActionType, RemoteUrl, RemoteIP, RemotePort, RemoteIPType, Protocol,\n    InitiatingProcessFileName, InitiatingProcessId, InitiatingProcessCreationTime,\n    InitiatingProcessAccountName, InitiatingProcessParentFileName\n| order by Timestamp asc"
+        }
+      },
+      {
+        "h2": "Decision path",
+        "paragraphs": [
+          "Record these as leanings in the ticket, beside the evidence. Process telemetry rarely proves intent, so the wording stays hedged."
+        ],
+        "bullets": [
+          "If the parent is a signed management or automation agent and the same decoded command, which reads as routine administration, has a history across many devices over the last 30 days → lean likely false positive.",
+          "If a signed management agent pushes a command with no history in the last 30 days to many devices, especially one that downloads code or changes Defender settings → needs review. Intruders who take over a management tool deploy this way.",
+          "If the parent is an Office application, wscript.exe, cscript.exe or mshta.exe → lean likely true positive until the launching file is explained.",
+          "If the decoded command downloads and executes content from a domain or IP with no history in the estate → lean likely true positive.",
+          "If the decoded text touches AmsiUtils or AmsiScanBuffer and no authorised test is under way → lean likely true positive.",
+          "If the parent is explorer.exe and the user remembers pasting a command from a web page → lean likely true positive.",
+          "If the command was launched through WinRM, WMI or a service and you cannot tie it to your automation platform, whether the source is another host or the device itself → needs review.",
+          "If the payload will not decode, or looks harmless but was first seen today on one device → needs review."
+        ]
+      },
+      {
+        "h2": "Tuning and prevention",
+        "paragraphs": [
+          "Fix benign volume at the source where you can. A signed script file called with -File produces no encoded command line, and detection stays untouched.",
+          "Otherwise tune narrowly. In the Microsoft Defender portal go to Settings > Microsoft Defender XDR > Alert tuning, or choose Tune alert on the alert. Build the conditions on the evidence that triggered the alert, such as the process and its exact command line. Add the parent process where the rule builder lists it as evidence. Resolve alert keeps a record in the queue; Hide alert stops an incident being created. Microsoft's guidance is to reserve alert tuning for known internal applications and security tests."
+        ],
+        "bullets": [
+          "Attack surface reduction rules, set in Intune under Endpoint security > Attack surface reduction: Block all Office applications from creating child processes, Block Office communication application from creating child processes (the rule that covers Outlook) and Block execution of potentially obfuscated scripts, which needs cloud-delivered protection turned on. Start in Audit, add what your tools need under ASR only per rule exclusions, then switch to Block.",
+          "Enable Turn on PowerShell Script Block Logging (Administrative Templates > Windows Components > Windows PowerShell). Event 4104 in the Microsoft-Windows-PowerShell/Operational log then records the script text PowerShell processed, including commands that arrived encoded. PowerShell 7 (pwsh.exe) has its own copy of the policy under Administrative Templates > PowerShell Core and logs to PowerShellCore/Operational.",
+          "Constrained Language mode, enforced through App Control for Business, restricts the .NET and Win32 calls that in-memory loaders depend on."
+        ]
+      },
+      {
+        "h2": "How OwlSOC handles this alert",
+        "paragraphs": [
+          "OwlSOC connects to Microsoft Defender for Endpoint and is read-only by default. Deterministic triage scores this alert, as it does every alert. On the paid tiers, OwlSOC's AI investigation then goes deeper and writes a narrative of what it found.",
+          "The result is a hedged verdict with calibrated confidence: likely true positive, likely false positive, or uncertain and needs review. If OwlSOC recommends a containment action, a person on your team approves it before it runs, within the write scopes you have granted. Reversible actions can be undone, and any that cannot are flagged before approval."
         ]
       }
     ],
     "faqs": [
       {
+        "q": "How do I decode a PowerShell -EncodedCommand string safely?",
+        "a": "Base64-decode it and read the bytes as UTF-16LE text. On an analysis machine, [Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($blob)) converts the string without executing anything, and CyberChef's From Base64 plus Decode text (UTF-16LE) gives the same result. Never pass the string back to powershell.exe or into Invoke-Expression."
+      },
+      {
         "q": "Is encoded PowerShell always malicious?",
-        "a": "No. Encoding is a common attacker technique but also used routinely by legitimate deployment, configuration and monitoring tools. The alert is a signal to investigate, not a verdict — deciding whether it matters requires decoding the command and understanding what it did."
+        "a": "No. Microsoft documents -EncodedCommand as a way to pass commands with complex quoting, and automation such as Ansible uses it routinely. Treat encoding as a reason to read the command, and base the verdict on the decoded content, the parent process, the account and what the process did afterwards."
       },
       {
-        "q": "How does OwlSOC investigate an encoded-PowerShell alert?",
-        "a": "It decodes the command, examines the process tree and host context, and checks for downloads, in-memory execution, persistence or follow-on network activity, then returns a hedged verdict with an evidence-linked timeline and MITRE ATT&CK mapping. Every claim traces back to the source Defender record."
+        "q": "Why does base64_decode_tostring return an empty value for an encoded PowerShell command?",
+        "a": "The KQL function returns only valid UTF-8. An ASCII-only script still decodes, leaving null characters you can strip with replace_regex. If the script contains non-ASCII characters, or the blob is compressed or binary, the function returns nothing or garbled text. Copy the string out and decode it offline as UTF-16LE."
       },
       {
-        "q": "Will OwlSOC isolate the device automatically?",
-        "a": "No. Isolating a device is a high blast-radius action, so it stays human-approved: OwlSOC recommends it, and a person on your team approves before it runs, only on the write scopes you have granted. OwlSOC is read-only by default and logs every action."
-      },
-      {
-        "q": "Which tool does this use?",
-        "a": "OwlSOC connects read-only to Microsoft Defender for Endpoint, where encoded-PowerShell and process-execution signals surface. It also connects to Microsoft Sentinel and AWS Security Hub, investigating the alerts those tools raise."
+        "q": "Should I suppress encoded PowerShell alerts from our management tools?",
+        "a": "Only narrowly. An alert tuning rule in the Defender portal (Settings > Microsoft Defender XDR > Alert tuning) can resolve or hide alerts whose evidence matches a specific process and command line. Scope it to the one tool you have verified. A broad rule on any encoded PowerShell would also hide intrusions that use the same technique."
       }
     ],
     "related": [
       {
-        "label": "Microsoft Defender investigation",
-        "href": "/microsoft-defender/"
+        "label": "All alert runbooks",
+        "href": "/alert-playbooks/"
       },
       {
-        "label": "Investigating AiTM token theft",
+        "label": "AiTM token theft runbook",
         "href": "/investigate-aitm-token-theft/"
       },
       {
-        "label": "Is an autonomous SOC safe?",
-        "href": "/is-an-autonomous-soc-safe/"
+        "label": "Microsoft Defender investigation",
+        "href": "/microsoft-defender/"
       },
       {
         "label": "How we evaluate OwlSOC",
         "href": "/evaluation/"
       }
     ],
-    "updated": "2026-12-06"
+    "updated": "2026-12-07"
   },
   "evaluation": {
     "slug": "evaluation",

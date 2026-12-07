@@ -84,10 +84,13 @@
 - [How we evaluate OwlSOC](https://www.owlsoc.com/evaluation/):
   the evaluation set, scoring method, and current results including the deterministic tier's
   false-positive bar that is not yet met
-- Alert playbooks (how OwlSOC investigates a specific alert type; synthetic, illustrative):
+- [Alert triage runbooks](https://www.owlsoc.com/alert-playbooks/): practitioner
+  guides for common Microsoft Sentinel and Defender alerts, each with KQL queries,
+  the benign causes to rule out, a decision path and tuning settings. Example
+  values are synthetic.
+  - [Impossible travel alerts](https://www.owlsoc.com/impossible-travel-alert/)
   - [AiTM token theft](https://www.owlsoc.com/investigate-aitm-token-theft/)
-  - [Malicious OAuth consent grants](https://www.owlsoc.com/oauth-consent-grant-abuse/)
-  - [Impossible-travel sign-ins](https://www.owlsoc.com/impossible-travel-alert/)
+  - [Illicit OAuth consent grants](https://www.owlsoc.com/oauth-consent-grant-abuse/)
   - [Encoded PowerShell execution](https://www.owlsoc.com/encoded-powershell-alert/)
 - [Blog](https://www.owlsoc.com/blog/): honest writing on AI alert triage, out-of-hours
   coverage and audit evidence
