@@ -19,7 +19,7 @@ const RUNBOOKS: { slug: string; source: string }[] = [
 
 const TITLE = 'Alert Triage Runbooks for Sentinel & Defender | OwlSOC'
 const DESCRIPTION =
-  'Triage runbooks for common Microsoft Sentinel and Defender alerts: the KQL to run, the benign causes to rule out first, and the evidence that should change your mind.'
+  'Triage runbooks for common Microsoft Sentinel and Defender alerts: the KQL to run, benign causes to rule out, and the evidence that should change your mind.'
 
 export const metadata: Metadata = {
   title: TITLE,
