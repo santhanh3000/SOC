@@ -21,6 +21,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     basePath: 'blog',
     eyebrow: 'AI SOC',
     datePublished: '2026-06-29',
+    dateModified: '2026-12-07',
     metaTitle: 'Why we gave our AI SOC no write access by default',
     metaDescription:
       'Most AI SOC tools sell autonomous containment. We built OwlSOC to recommend, not act. The honest case for keeping a human on the approve button.',
@@ -34,7 +35,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         h2: 'What does "autonomous SOC" actually mean in a product demo?',
         paragraphs: [
           'In most demos, "autonomous" means the tool reaches a verdict on an alert without a human, and then takes an action, such as isolating a device, disabling an account or closing the case. The demo works because the scenario is chosen. The alert is unambiguous, the telemetry is complete, and the right answer is known in advance.',
-          'The interesting question is not what the tool does when it is right. It is what happens when it is wrong, on an alert nobody rehearsed, at 3am, with a gap in the logs. That case is where the cost of autonomy actually lands, and it is the case a demo never shows you.',
+          'The question a demo never answers is what the tool does when it is wrong: an alert nobody rehearsed, at 3am, with a gap in the logs. That is where the cost of autonomy lands.',
           'This matters because the category is crowded and the language has drifted. "Autonomous", "agentic" and "AI analyst" are used to describe everything from a genuinely capable investigation engine to a scripted playbook with a language model bolted to the summary field. The word tells you almost nothing about the design underneath.',
         ],
       },
@@ -64,7 +65,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         paragraphs: [
           'OwlSOC connects read-only to Microsoft Sentinel, Microsoft Defender and AWS Security Hub, and investigates each alert automatically. It produces an evidence-linked timeline where every claim carries a source or pivot ID back to the origin log, a MITRE ATT&CK mapping, the resolved entities, and a plain-language verdict, typically in under two minutes.',
           'The verdict is deliberately hedged: "likely true positive", "likely false positive", or "uncertain — needs review". It recommends containment actions but does not perform them. Execution only happens through a write connector after a human approves, and only if the tenant granted that specific write scope. Reversible actions can be undone; the few that cannot be reversed are flagged and require an explicit extra confirmation before they run.',
-          'That is a design choice, not a missing feature. We would rather be the tool that hands a security lead a defensible decision at 3am than the tool that made an undefensible one on their behalf.',
+          'That is a design choice, not a missing feature. At 3am we would rather hand a security lead a defensible decision than make an indefensible one on their behalf.',
         ],
       },
       {
@@ -85,7 +86,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         h2: 'Is restraint just a slower product?',
         paragraphs: [
           'It is slower in exactly one place: the moment a human reads the recommendation and clicks approve. Everything before that, which is the part that actually consumes analyst hours, is already automatic.',
-          'Alert triage is not slow because approving an action is slow. It is slow because someone has to pull the logs, work out what happened, decide whether it matters, and write it down. That is the work worth automating, and it is the work that is safe to automate, because a person still reads the answer before anything changes.',
+          'Triage is slow because someone has to pull the logs, work out what happened, decide whether it matters, and write it down. The approval click was never the bottleneck. The slow part is also the safe part to automate, because a person still reads the answer before anything changes.',
           'The industry is currently selling the opposite trade: automate the decision, keep the human for the reading. We think that has it backwards, and we would rather say so plainly than ship an autonomy toggle we would not switch on in our own estate.',
         ],
       },
@@ -125,6 +126,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     basePath: 'blog',
     eyebrow: 'Coverage',
     datePublished: '2026-06-29',
+    dateModified: '2026-12-07',
     metaTitle: '24/7 security coverage without a night shift: 4 options',
     metaDescription:
       'Sophos found 88% of ransomware is deployed outside business hours. Four honest options for a team that cannot staff a 3am rota, and what each really costs.',
@@ -132,7 +134,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       'Attackers deliberately work when you do not. If you cannot staff a night shift, you still have four real options. Here is what each one actually costs, and what it genuinely does and does not cover.',
     h1: 'Nobody is watching at 3am. Here are the four honest options.',
     lede:
-      'A small team that cannot staff a night shift has four realistic options for out-of-hours coverage: accept the gap and document it, put your own people on call, buy a managed detection and response service with a human night shift, or automate the investigation so a human wakes up only to a decision rather than a raw alert. Each has a real cost. Only one of them is free, and it is the one that is currently failing.',
+      'A small team that cannot staff a night shift has four realistic options for out-of-hours coverage: accept the gap and document it, put your own people on call, buy a managed detection and response service with a human night shift, or automate the investigation so a human wakes up only to a decision rather than a raw alert. Each has a real cost. Only accepting the gap costs nothing up front, which is why most teams end up there by default.',
     sections: [
       {
         h2: 'Why do attackers pick 3am on a Sunday?',
@@ -154,14 +156,14 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         h2: 'Option 2: put your own people on call',
         paragraphs: [
           'You can rota your existing team. It works, briefly. The cost is not the on-call allowance, it is attrition. A rota of two or three people, woken by a queue that is mostly false positives, degrades quickly, and the good ones leave first.',
-          'If you do this, the single highest-leverage change is not the rota, it is the paging threshold. Most teams page on severity, which is a property of the detection rule rather than of the situation. Paging on a high-severity alert that turns out to be a scheduled backup is how you train a team to ignore the pager.',
+          'If you do this, fix the paging threshold before the rota. Most teams page on severity, which is a property of the detection rule rather than of the situation. Paging on a high-severity alert that turns out to be a scheduled backup is how you train a team to ignore the pager.',
           'Genuine 24/7 in-house cover, with no single point of failure, needs roughly five analysts plus a lead. That is a headcount conversation, not a rota conversation, and for most small and mid-sized teams it is not affordable.',
         ],
       },
       {
         h2: 'Option 3: buy managed detection and response',
         paragraphs: [
-          'MDR buys you a staffed night shift. That is a real thing that a tool cannot replicate: a human being who will act on your behalf at 3am, under an SLA.',
+          'MDR buys you a staffed night shift. No tool replicates that: a human being who will act on your behalf at 3am, under an SLA.',
           'The trade-offs are cost, contract length and visibility. MDR is typically a five- or six-figure annual commitment, often on a multi-year term, and it frequently triages a sample under an SLA rather than fully investigating everything. You are also, by design, outsourcing the judgement, so the depth of reasoning you see back varies by provider.',
           'If out-of-hours human response is the actual requirement, MDR is the honest answer and you should buy it. We say this on our own comparison page too: an AI SOC does not put a human in your estate at 3am.',
         ],
@@ -223,6 +225,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     basePath: 'blog',
     eyebrow: 'Compliance',
     datePublished: '2026-06-29',
+    dateModified: '2026-12-07',
     metaTitle: 'SOC 2 alert evidence: what your auditor actually samples',
     metaDescription:
       'Your SOC 2 auditor will sample alerts and ask what you did about each one. Here is the evidence that satisfies CC7.2 and CC7.3, and how to produce it.',
@@ -245,7 +248,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         paragraphs: [
           'Not every alert becomes an incident. But every alert needs an outcome that someone recorded, because an alert with no recorded outcome is indistinguishable from an alert nobody looked at.',
           'This is where the sample bites. If the auditor picks an alert from a Tuesday in March and your answer is "that one was a false positive", the follow-up is immediate: show me. If there is no record, the finding is not that you were wrong, it is that the control is not operating.',
-          'The trap is the closed-as-benign pile. It is by far the largest category, it is the one nobody documents, and it is the one an auditor is most likely to sample, precisely because it is the largest. A high-severity alert that turned into a real incident usually has a paper trail. The 400 alerts you dismissed do not.',
+          'The trap is the closed-as-benign pile. It is by far the largest category, nobody documents it, and its size is exactly why an auditor is most likely to sample it. A high-severity alert that turned into a real incident usually has a paper trail. The 400 alerts you dismissed do not.',
         ],
       },
       {
@@ -306,7 +309,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'Is OwlSOC SOC 2 certified?',
-        a: 'No. OwlSOC is not currently SOC 2 or ISO 27001 certified, and we say so plainly rather than implying otherwise. What we can do is help you produce evidence for your own audit, and limit your exposure while you evaluate us: OwlSOC connects read-only by default, takes no action without a human approving it, and only executes on write scopes you explicitly grant.',
+        a: 'No. OwlSOC is not currently SOC 2 or ISO 27001 certified. What we can do is help you produce evidence for your own audit, and limit your exposure while you evaluate us: OwlSOC connects read-only by default, takes no action without a human approving it, and only executes on write scopes you explicitly grant.',
       },
     ],
     related: [
@@ -322,6 +325,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     basePath: 'blog',
     eyebrow: 'Evaluation',
     datePublished: '2026-07-21',
+    dateModified: '2026-12-07',
     metaTitle: 'How we test our AI SOC: 30 scenarios and the bar we fail',
     metaDescription:
       'Our evaluation set, methodology and results published in full, including the false-positive bar our deterministic tier does not currently meet.',
@@ -336,7 +340,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         paragraphs: [
           'Every AI SOC vendor, including us, can tell you it is accurate. None of those claims are verifiable from the outside. There is no shared benchmark for security alert triage in the way there is for, say, image classification, and the numbers in vendor marketing are almost never accompanied by a methodology, a sample, or a definition of what was being counted.',
           'That leaves a buyer with two options: believe the number, or test it themselves. We would rather make the second option easier, and go first by showing what we test against and what happened.',
-          'There is also a self-interested reason to be honest here, and it is worth stating plainly. A vendor who publishes only wins has told you nothing, because you cannot tell a strong result from a selected one. A vendor who publishes a failure has given you a way to calibrate everything else they say.',
+          'Being honest about this is also in our interest. A vendor who publishes only wins has told you nothing, because you cannot tell a strong result from a selected one. A vendor who publishes a failure has given you a way to calibrate everything else they say.',
         ],
       },
       {
@@ -365,9 +369,9 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         ],
         bullets: [
           'Every alert produced a case: 30 of 30. Nothing was dropped.',
-          'Recall on confirmed true positives: 15 of 15, against a bar of 95%. Passed.',
+          'Recall on labelled true positives: 15 of 15, against a bar of 95%. Passed.',
           'Missed criticals: 0, against a bar of 0. Passed.',
-          'False-positive rate on confirmed false positives: 2 of 10, or 20%, against a bar of 15%. Failed.',
+          'False-positive rate on labelled false positives: 2 of 10, or 20%, against a bar of 15%. Failed.',
           'Ambiguous cases correctly not escalated: 5 of 5. Passed.',
           'MITRE ATT&CK family recall on true positives: 15 of 15, against a bar of 90%. Passed.',
           'Time to a deterministic verdict: 43ms median, 56ms at the 95th percentile. The AI investigation is a separate, slower step that adds provider latency and typically completes in under two minutes.',
@@ -378,7 +382,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         h2: 'Why does it fail, and what does that tell you?',
         paragraphs: [
           'The two cases it gets wrong are named in the results, because "we have some false positives" is not a useful disclosure. They are a domain admin performing an approved bulk user-provisioning operation, and an admin signing in normally from a country already in their baseline.',
-          'In both, the same rule fires: a privileged identity is involved, which raises the blast radius and escalates the priority. The rule is correct in general. Privileged identities genuinely do warrant more scrutiny. It is wrong in these two specific cases because it has no way to know that this particular bulk operation was scheduled and approved, or that this particular admin logs in from that country every week.',
+          'In both, the same rule fires: a privileged identity is involved, which raises the blast radius and escalates the priority. The rule is correct in general. Privileged identities do warrant more scrutiny. It is wrong in these two specific cases because it has no way to know that this particular bulk operation was scheduled and approved, or that this particular admin logs in from that country every week.',
           'That is the honest limitation of deterministic rules without organisational context, and it is not fixable by writing a cleverer rule. It is fixable by context: an investigation tier that can weigh the surrounding evidence, and a feedback loop where confirming a pattern as benign once changes how it is triaged next time. That is exactly why those layers exist in the product, and it is why we would rather show you the gap than hide it.',
         ],
       },
@@ -399,7 +403,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
           'Take a sample of alerts you have already dispositioned, so you have a ground truth to compare against. Two weeks of real alerts is usually enough.',
           'Record, per alert: what your team concluded, what the tool concluded, and whether they agree. Agreement rate against your own analysts is a far more meaningful number than any vendor accuracy claim.',
           'Count the disagreements in both directions separately. A tool that never misses an attack but escalates everything is a different problem from one that is quiet but misses things, and a single accuracy figure hides which one you have.',
-          'Check the ambiguous cases specifically. A tool that is never unsure is either working on unusually clean data or is concealing uncertainty, and concealed uncertainty produces confident wrong closures.',
+          'Check the ambiguous cases specifically. Ask what proportion of the sample came back uncertain, and read two of those cases. If nothing came back uncertain, ask what happened to the alerts where the evidence was thin.',
           'For each verdict, try to trace one claim back to the underlying log. If you cannot check the reasoning, you are being asked to trust a score.',
           'Ask the vendor for their own failure cases. If they have none to show you, either they have not looked, or they are not telling you.',
         ],
@@ -416,7 +420,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'Does OwlSOC pass its own evaluation?',
-        a: 'Not entirely. On the latest run the deterministic triage tier passed the bars for true-positive recall (15 of 15), missed criticals (zero), ATT&CK mapping (15 of 15), handling of ambiguous cases (5 of 5) and degraded-mode behaviour, but failed the false-positive bar: it escalated 2 of 10 confirmed false positives, a 20% rate against our own target of 15%. Both failing cases involve a privileged identity performing legitimate activity, and both are named in the published results.',
+        a: 'Not entirely. On the latest run the deterministic triage tier passed the bars for true-positive recall (15 of 15), missed criticals (zero), ATT&CK mapping (15 of 15), handling of ambiguous cases (5 of 5) and degraded-mode behaviour, but failed the false-positive bar: it escalated 2 of 10 labelled false positives, a 20% rate against our own target of 15%. Both failing cases involve a privileged identity performing legitimate activity, and both are named in the published results.',
       },
       {
         q: 'How fast is a verdict?',

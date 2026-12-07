@@ -9,16 +9,16 @@ const STEPS = [
     title: 'Connect',
     headline: 'Read-only, in minutes.',
     body:
-      'OAuth into Microsoft Sentinel, Defender, or your AWS security stack. No agents to push. No endpoints to install. Nothing in your traffic path.',
+      'OAuth into Microsoft Sentinel, Microsoft Defender, or AWS Security Hub. OwlSOC reads through the vendor APIs, so there are no agents on your endpoints and nothing in your traffic path.',
     detail: ['Sentinel · Defender · AWS', 'Read-only by default', '~30 min onboarding'],
     icon: PlugIcon,
   },
   {
     n: '02',
     title: 'Investigate',
-    headline: 'Every alert. Automatically.',
+    headline: 'Triaged, then investigated.',
     body:
-      'The moment an alert fires, OwlSOC triages it automatically and, on every alert, runs the AI investigation a human analyst would: pulls the relevant logs, correlates the signals, resolves the entities. Typically under two minutes, around the clock.',
+      "The moment an alert fires, deterministic triage scores it. With AI investigation on, OwlSOC's AI works the case the way a human analyst would: it pulls the relevant logs, correlates the signals across sources, and resolves the entities. That typically takes under two minutes, at any hour.",
     detail: ['Triggered on every alert', 'Cross-source correlation', 'Baseline-deviation signals'],
     icon: EyeIcon,
   },
@@ -36,7 +36,7 @@ const STEPS = [
     title: 'Approve',
     headline: 'You stay in control.',
     body:
-      'OwlSOC recommends. Humans decide. A human approves or rejects every containment action; execution then runs through a write connector only on the scopes you’ve granted. Full audit trail. Reversible actions undo in one click; the few that can’t be are flagged before you approve.',
+      "A human approves or rejects every containment action. Execution runs through a write connector, limited to the scopes you've granted, and every action lands in a full audit trail. Reversible actions undo in one click; the few that can't be undone are flagged before you approve.",
     detail: ['Human-in-the-loop', 'Write-grant gated', 'Undo on reversible actions'],
     icon: ShieldIcon,
   },
@@ -53,7 +53,7 @@ export function HowItWorks() {
           <span className="text-bone-muted italic font-display">Live in days, not quarters.</span>
         </>
       }
-      intro="Nothing to migrate, no agents to roll out. OwlSOC reads from your existing security stack and gives your team the investigation depth of a 24/7 SOC, without the headcount."
+      intro="OwlSOC reads from the security stack you already have and gives your team the investigation depth of a 24/7 SOC, without the headcount. Four steps, starting with a read-only OAuth grant."
     >
       <div className="grid lg:grid-cols-4 gap-4 relative">
         {/* Connector line on desktop */}

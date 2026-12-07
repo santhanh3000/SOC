@@ -19,7 +19,7 @@ const ROWS: Row[] = [
   },
   {
     dim: 'Alert coverage',
-    cells: ['Not every alert is investigated; depth and consistency vary by shift', 'Alerts triaged in seconds, or never', 'Covered, but triage SLAs often 30–60 min', 'Every alert triaged automatically; AI investigation on each, typically under 2 min'],
+    cells: ['Not every alert is investigated; depth and consistency vary by shift', 'No one triages them', 'Covered, but triage SLAs often 30–60 min', 'Every alert triaged automatically; AI investigation on each, typically under 2 min'],
   },
   {
     dim: 'Works with your existing stack',
@@ -35,7 +35,7 @@ const ROWS: Row[] = [
   },
   {
     dim: 'Visibility into the reasoning',
-    cells: ['Full', 'n/a', 'Usually summary-level', 'Full; in an AI investigation, every claim pivots back to a source log'],
+    cells: ['Full', 'n/a', 'Usually summary-level', 'Full; in an AI investigation, every claim traces back to a source log'],
   },
 ]
 
@@ -47,7 +47,7 @@ export function Comparison() {
       eyebrow="Why OwlSOC"
       title={
         <>
-          You have three options.{' '}
+          You have four options.{' '}
           <span className="text-bone-muted italic font-display">Most teams talk themselves out of the right one.</span>
         </>
       }
@@ -120,7 +120,7 @@ export function Comparison() {
           <div>
             <div className="h-eyebrow mb-4 flex items-center gap-3">
               <span className="h-px w-8 bg-amber-iris" />
-              <span className="text-amber-iris">The better answer for most teams</span>
+              <span className="text-amber-iris">Where OwlSOC fits</span>
             </div>
             <h3 className="h-display text-[36px] sm:text-[48px] text-bone leading-[0.98] text-balance">
               OwlSOC. <span className="italic text-amber-iris">On top of</span> the stack you already pay for.

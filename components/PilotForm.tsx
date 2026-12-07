@@ -18,6 +18,7 @@ type Fields = {
   company: string
   stack: string
   volume: string
+  source: string
   message: string
 }
 
@@ -31,12 +32,24 @@ const STACKS = [
 
 const VOLUMES = ['Under 50', '50–200', '200–1,000', '1,000+']
 
+// The site runs no analytics, so this optional question is the only way to
+// learn which channels (search, AI assistants, LinkedIn) actually send people.
+const SOURCES = [
+  'Search engine (Google, Bing)',
+  'An AI assistant (ChatGPT, Perplexity or similar)',
+  'LinkedIn',
+  'A colleague or referral',
+  'Newsletter, article or directory',
+  'Something else',
+]
+
 const EMPTY: Fields = {
   email: '',
   name: '',
   company: '',
   stack: '',
   volume: '',
+  source: '',
   message: '',
 }
 
@@ -109,7 +122,7 @@ export function PilotForm() {
     if (!FORM_CONFIGURED) {
       // No managed form backend wired up — deliver the enquiry straight to
       // CONTACT_EMAIL via the visitor's mail client. Works on a static site
-      // with no backend and guarantees the enquiry reaches info@owlsoc.com.
+      // with no backend; the enquiry is sent once the visitor hits send.
       const subject = `OwlSOC pilot enquiry — ${fields.company || fields.name}`
       const body = [
         `Name: ${fields.name}`,
@@ -117,6 +130,7 @@ export function PilotForm() {
         `Company: ${fields.company}`,
         `Primary stack: ${fields.stack}`,
         `Alerts per day: ${fields.volume || 'not specified'}`,
+        `Heard about OwlSOC via: ${fields.source || 'not specified'}`,
         '',
         fields.message ? `Message:\n${fields.message}` : '(no message)',
       ].join('\n')
@@ -138,6 +152,7 @@ export function PilotForm() {
           company: fields.company,
           stack: fields.stack,
           alerts_per_day: fields.volume || 'not specified',
+          heard_via: fields.source || 'not specified',
           message: fields.message,
           _subject: `Pilot request: ${fields.company}`,
         }),
@@ -184,7 +199,7 @@ export function PilotForm() {
           </svg>
         </div>
         <h3 className="font-display text-bone text-[28px] leading-tight">
-          {via === 'email' ? 'Almost there — one step left.' : 'You’re in.'}
+          {via === 'email' ? 'One step left: hit send.' : 'Request received.'}
         </h3>
         {via === 'email' ? (
           <p className="mt-3 text-bone-soft text-[15px] leading-relaxed max-w-[46ch] mx-auto text-pretty">
@@ -298,6 +313,18 @@ export function PilotForm() {
       </div>
 
       <div className="mt-4">
+        <SelectField
+          id="pf-source"
+          label="How did you hear about us?"
+          optional
+          value={fields.source}
+          onChange={(v) => set('source', v)}
+          options={SOURCES}
+          placeholder="Optional"
+        />
+      </div>
+
+      <div className="mt-4">
         <label htmlFor="pf-message" className="block font-mono text-[11px] uppercase tracking-widest-sm text-bone-muted mb-2">
           Anything we should know? <span className="text-bone-faint normal-case tracking-normal">Optional</span>
         </label>
@@ -338,7 +365,7 @@ export function PilotForm() {
       >
         {status === 'loading' ? (
           <>
-            <Spinner /> Securing your slot…
+            <Spinner /> Preparing your request…
           </>
         ) : (
           <>

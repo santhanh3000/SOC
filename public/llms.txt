@@ -36,12 +36,17 @@
 - Data handling: UK/EU data residency; encrypted in transit and at rest; no
   model training on customer data (contractual commitment across all
   sub-processors); DPA available on request.
-- Validation: each release is tested against a fixed set of real-world attack
-  scenarios (AiTM token theft, encoded PowerShell, OAuth consent abuse, mass
-  exfiltration, and others) and must reach the expected verdict, with the sourced
-  timeline behind it, on that set. This is a defined test set, not a guarantee about any
-  specific environment; the refundable pilot exists so buyers can verify on
-  their own alerts.
+- Evaluation: each release is run against a fixed set of 30 synthetic labelled
+  cases (15 true positives, 10 false positives, 5 ambiguous) covering credential
+  stuffing, impossible travel on a privileged account, encoded PowerShell, OAuth
+  consent abuse, anomalous data egress, MFA fatigue and others. Latest run,
+  deterministic triage tier: 15 of 15 true positives escalated, 0 missed
+  criticals, and 2 of 10 false positives escalated (20% against a 15% target,
+  a failed bar). The AI investigation tier has not yet been evaluated on this
+  set and no accuracy figures are published for it. Full results:
+  https://www.owlsoc.com/evaluation/. This is a defined test set, not a
+  guarantee about any specific environment; the refundable pilot exists so
+  buyers can verify on their own alerts.
 - OwlSOC is an early-stage, founder-led team; formal company and contract details are provided before any paid pilot begins.
 - The demo on the website uses synthetic, clearly-labelled illustrative data,
   never real customer data.

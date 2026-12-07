@@ -18,7 +18,7 @@ type Tier = {
 const TIERS: Tier[] = [
   {
     name: 'Standalone',
-    tagline: 'Cover one environment. Prove the value fast.',
+    tagline: 'One environment, every alert investigated.',
     price: '£495',
     unit: '/mo · per environment',
     features: [
@@ -35,7 +35,7 @@ const TIERS: Tier[] = [
   },
   {
     name: 'Core',
-    tagline: 'The full SOC capability, on your existing stack.',
+    tagline: 'Multiple environments, with actions your team approves.',
     price: '£1,495',
     unit: '/mo · per environment',
     featured: true,
@@ -64,7 +64,7 @@ const TIERS: Tier[] = [
       'Direct founder access for security & procurement questions',
     ],
     cta: { label: 'Talk to us', href: '#contact' },
-    footnote: 'For regulated industries and audited estates',
+    footnote: 'Annual agreement available for procurement',
   },
 ]
 
@@ -79,7 +79,7 @@ export function Pricing() {
           <span className="text-bone-muted italic font-display">Every one starts with a refundable pilot.</span>
         </>
       }
-      intro="SOC-as-a-service pricing, kept simple: priced per monitored environment, billed monthly, no minimum term. Start with a pilot. If OwlSOC hasn't earned its keep in 30 days, you get your money back. No discussion needed."
+      intro="SOC-as-a-service pricing: per monitored environment, billed monthly, no minimum term. Every tier starts with a £495 pilot, refundable in full for 30 days, with no clause about why."
     >
       {/* Pilot ribbon */}
       <motion.div
@@ -103,7 +103,7 @@ export function Pricing() {
                 <span className="italic text-amber-iris">Fully refundable for 30 days.</span>
               </div>
               <div className="mt-1 text-[13.5px] text-bone-soft max-w-[70ch] text-pretty">
-                A one-off £495 for 30 days on one environment — it runs on Standalone, not a
+                A one-off £495 covers 30 days on one environment at the Standalone tier, so there is no
                 second monthly charge. Every alert investigated, a full report at week 4.
                 If it doesn&apos;t earn its keep, ask for a refund. No questions, no clauses.
               </div>

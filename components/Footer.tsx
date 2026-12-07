@@ -12,11 +12,10 @@ export function Footer() {
           <div className="lg:col-span-2 max-w-md">
             <BrandLockup height={32} className="mb-6" />
             <p className="text-bone-soft text-[14.5px] leading-relaxed text-pretty">
-              OwlSOC &mdash; owl plus SOC, for Security Operations Centre &mdash; is a UK-based
-              AI Security Operations Center. It plugs into the security
-              tools you already run, Microsoft Sentinel, Defender and AWS, triages
-              every alert and investigates each one, typically in under
-              two minutes. 24/7.
+              OwlSOC (owl plus SOC, for Security Operations Centre) is a UK-based AI SOC. It
+              plugs into the security tools you already run: Microsoft Sentinel, Defender and
+              AWS. It triages every alert and investigates each one, typically in under two
+              minutes, 24/7.
             </p>
             <p className="mt-6 font-mono text-[11px] uppercase tracking-widest-sm text-bone-faint">
               Watching, while you sleep.
@@ -37,12 +36,11 @@ export function Footer() {
           <nav aria-label="Footer learn links">
             <h2 className="h-eyebrow mb-4">Learn</h2>
             <ul className="space-y-2.5">
+              <FooterLink href="/alert-playbooks/">Alert triage runbooks</FooterLink>
               <FooterLink href="/blog/">Blog</FooterLink>
               <FooterLink href="/ai-soc/">What is an AI SOC?</FooterLink>
               <FooterLink href="/ai-soc-vs-mdr/">AI SOC vs MDR</FooterLink>
               <FooterLink href="/ai-soc-vs-soc-team/">AI SOC vs a SOC team</FooterLink>
-              <FooterLink href="/ai-soc-vs-soar/">AI SOC vs SOAR</FooterLink>
-              <FooterLink href="/ai-soc-vs-xdr/">AI SOC vs XDR</FooterLink>
               <FooterLink href="/microsoft-security-copilot-alternative/">Security Copilot alternative</FooterLink>
               <FooterLink href="/is-an-autonomous-soc-safe/">Is an autonomous SOC safe?</FooterLink>
               <FooterLink href="/ai-soc-pricing/">How much does an AI SOC cost?</FooterLink>
@@ -59,6 +57,17 @@ export function Footer() {
             <ul className="space-y-2.5">
               <FooterLink href="/about/">About OwlSOC</FooterLink>
               <FooterLink href={`mailto:${CONTACT_EMAIL}`}>Contact</FooterLink>
+              {/* rel="me" ties this profile to the site, matching sameAs in the
+                  Organization schema, so the entity link runs both ways. */}
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/owlsoc"
+                  rel="me noopener"
+                  className="text-bone-soft hover:text-amber-iris text-[14px] link-underline"
+                >
+                  LinkedIn
+                </a>
+              </li>
               <FooterLink href="/#contact">Start your pilot</FooterLink>
               <FooterLink href="/privacy/">Privacy policy</FooterLink>
               <FooterLink href="/terms/">Terms of service</FooterLink>
@@ -69,12 +78,6 @@ export function Footer() {
         <div className="mt-14 pt-8 border-t border-ink-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="font-mono text-[11px] uppercase tracking-widest-sm text-bone-faint">
             © {YEAR} OwlSOC · All rights reserved
-          </div>
-          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest-sm text-bone-faint">
-            <span className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-teal-bright animate-pulse" />
-              Night Watch · operational
-            </span>
           </div>
         </div>
       </div>

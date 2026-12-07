@@ -8,11 +8,11 @@ const PROMISES = [
   {
     title: 'You stay in control.',
     body:
-      "OwlSOC recommends; humans approve. Nothing reaches your environment without a green light from someone on your team, and only when you've granted that write scope. Reversible actions undo in one click; the few that can't be reversed are flagged and need an explicit extra confirmation.",
+      "OwlSOC recommends; humans approve. Nothing reaches your environment unless someone on your team gives the green light, and only inside the write scope you've granted. Reversible actions undo in one click; the few that can't be reversed are flagged and need an explicit extra confirmation.",
     proof: ['Human-in-the-loop on every action', 'One-click undo on reversible actions', 'Non-reversible actions clearly flagged', 'Full audit trail on every action'],
   },
   {
-    title: 'Your data, handled like data.',
+    title: 'Your logs are not training data.',
     body:
       "We read what we need to investigate the alert, nothing more. Read-only access by default. UK/EU data residency. We don't train models on customer logs, and every sub-processor in our pipeline is contractually bound by the same no-training commitment.",
     proof: ['UK / EU data residency', 'Read-only by default', 'No model training, across every sub-processor', 'Encryption in transit and at rest', 'DPA available on request'],
@@ -26,7 +26,7 @@ const PROMISES = [
   {
     title: '30 days. Money back. No clauses.',
     body:
-      "Pilot OwlSOC for £495 across one environment for 30 days. If you don't believe it earns its keep, ask for a refund. We don't ask why. We don't have a clause about it.",
+      "Pilot OwlSOC for £495 across one environment for 30 days. If you're not convinced, email us and we refund the £495. We don't ask why, and there's no clause about it.",
     proof: ['Fully refundable for 30 days', 'No minimum term, no auto-renew tricks', 'Cancel any time after, by email'],
   },
 ]
@@ -84,17 +84,17 @@ export function Trust() {
       >
         <div className="h-eyebrow mb-3 text-amber-iris">How we know it works</div>
         <p className="text-bone-soft text-[14.5px] leading-relaxed text-pretty max-w-[80ch]">
-          Before we connect to anyone&apos;s tenant, we validate each release against a fixed
-          set of real-world attack scenarios: adversary-in-the-middle token theft,
-          encoded-PowerShell execution, OAuth consent abuse, mass exfiltration, and others.
-          Most reach the expected hedged verdict — likely true positive, likely false positive,
-          or needs review — with the sourced timeline behind it. And where a tier falls short of
-          our own bar, we publish that too: today the deterministic tier doesn&apos;t yet meet our
-          false-positive target, and we say so rather than round it up. It&apos;s a defined test
-          set, not a promise about your environment. The 30-day pilot is the real test, on your
-          own alerts.{' '}
+          Before we connect to anyone&apos;s tenant, we run each release against a fixed set of
+          30 labelled cases: credential stuffing that ends in a successful sign-in, impossible
+          travel on a privileged account, encoded PowerShell launched from an Office process, a
+          high-risk OAuth consent, anomalous data egress, and others. On the latest run the
+          deterministic triage tier escalated all 15 true positives and missed no criticals. It
+          also escalated 2 of 10 false positives, 20% against our own 15% target, so that bar is
+          currently failed. The AI investigation tier has not been run against the set yet, and
+          we publish no accuracy figures for it. The cases are synthetic and say nothing about
+          your environment. The 30-day pilot is the test on your own alerts.{' '}
           <a href="/evaluation/" className="text-amber-iris link-underline">
-            See how we evaluate OwlSOC
+            See the full results
           </a>
           .
         </p>

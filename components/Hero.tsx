@@ -63,9 +63,17 @@ export function Hero() {
             <span className="text-bone-soft">Typically in under two minutes.</span>
           </h1>
 
+          {/* Category line: what this is, in the words people search for */}
+          <h2
+            className="hero-rise mt-6 font-mono text-[12px] sm:text-[12.5px] uppercase tracking-widest-sm text-bone-muted text-balance"
+            style={{ animationDelay: '0.3s' }}
+          >
+            AI alert triage and investigation for Microsoft Sentinel, Defender and AWS Security Hub
+          </h2>
+
           {/* Sub */}
           <p
-            className="hero-rise mt-8 mx-auto max-w-[56ch] text-[17px] sm:text-lg leading-relaxed text-bone-soft text-pretty"
+            className="hero-rise mt-6 mx-auto max-w-[56ch] text-[17px] sm:text-lg leading-relaxed text-bone-soft text-pretty"
             style={{ animationDelay: '0.35s' }}
           >
             OwlSOC is an AI Security Operations Center that plugs into the tools you
@@ -94,7 +102,7 @@ export function Hero() {
           >
             <Pill>30-day refundable</Pill>
             <span className="hidden sm:inline text-ink-divider">·</span>
-            <Pill>Live in 48h of access</Pill>
+            <Pill>Live within 48h of access</Pill>
             <span className="hidden sm:inline text-ink-divider">·</span>
             <Pill>Read-only first</Pill>
           </div>

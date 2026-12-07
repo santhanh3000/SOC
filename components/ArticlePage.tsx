@@ -4,7 +4,10 @@ import { Button } from './ui/Button'
 import { SITE_URL } from '@/lib/site'
 import { jsonLd } from '@/lib/schema'
 
-export type ArticleSection = { h2: string; paragraphs: string[]; bullets?: string[] }
+export type ArticleCode = { caption: string; content: string }
+// A section renders its paragraphs, then an optional code block (queries in the
+// alert runbooks), then optional bullets.
+export type ArticleSection = { h2: string; paragraphs: string[]; bullets?: string[]; code?: ArticleCode }
 export type ArticleFaq = { q: string; a: string }
 export type ArticleLink = { label: string; href: string }
 
@@ -21,6 +24,10 @@ export type ArticleContent = {
   basePath?: string
   datePublished?: string
   dateModified?: string
+  // Evergreen pages only: the date the facts on the page were last reviewed.
+  // Shown on the page and emitted as dateModified, so search and answer engines
+  // can tell a maintained page from a stale one. Bump it only on a real review.
+  updated?: string
 }
 
 // One layout for every content/SEO page and blog post: renders the structured copy
@@ -38,6 +45,7 @@ export function ArticlePage({
   basePath,
   datePublished,
   dateModified,
+  updated,
 }: ArticleContent) {
   const pageUrl = basePath ? `${SITE_URL}/${basePath}/${slug}/` : `${SITE_URL}/${slug}/`
   const parentUrl = basePath ? `${SITE_URL}/${basePath}/` : null
@@ -76,6 +84,8 @@ export function ArticlePage({
         url: pageUrl,
         name: h1,
         description: lede,
+        ...(updated ? { dateModified: updated } : {}),
+        publisher: { '@id': `${SITE_URL}/#organization` },
         isPartOf: { '@id': `${SITE_URL}/#website` },
         inLanguage: 'en-GB',
       }
@@ -129,6 +139,11 @@ export function ArticlePage({
               )}
             </p>
           )}
+          {!datePublished && updated && (
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-widest-sm text-bone-faint">
+              Last reviewed <time dateTime={updated}>{dateLabel(updated)}</time>
+            </p>
+          )}
           <p className="mt-6 text-bone-soft text-[18px] sm:text-[20px] leading-relaxed text-pretty max-w-[64ch]">
             {lede}
           </p>
@@ -144,6 +159,19 @@ export function ArticlePage({
                     <p key={j}>{p}</p>
                   ))}
                 </div>
+                {s.code && (
+                  <figure className="mt-5 max-w-[76ch]">
+                    <figcaption className="mb-2 font-mono text-[10.5px] uppercase tracking-widest-sm text-bone-muted">
+                      {s.code.caption}
+                    </figcaption>
+                    <pre
+                      tabIndex={0}
+                      className="panel-elevated overflow-x-auto p-4 font-mono text-[12.5px] leading-relaxed text-bone-soft"
+                    >
+                      <code>{s.code.content}</code>
+                    </pre>
+                  </figure>
+                )}
                 {s.bullets && s.bullets.length > 0 && (
                   <ul className="mt-4 space-y-2 max-w-[68ch]">
                     {s.bullets.map((b, j) => (

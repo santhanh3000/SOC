@@ -14,7 +14,7 @@ export function Features() {
           <span className="text-bone-muted italic font-display">Without the headcount.</span>
         </>
       }
-      intro="Six things every investigation gives your team. Packaged so a non-specialist can act on it, and a specialist can audit the reasoning."
+      intro="Six parts of what OwlSOC does with an alert. Baseline signals and in-product approvals start at Core; the rest are in every tier. Packaged so a non-specialist can act on it, and a specialist can audit the reasoning."
     >
       <div className="grid lg:grid-cols-6 gap-4 lg:auto-rows-[238px]">
         {/* Featured: AI Investigation */}
@@ -68,7 +68,7 @@ export function Features() {
           delay={0.24}
           eyebrow="Adaptive baseline"
           title="Knows what's normal for you."
-          body="Learns the rhythms of your estate: who logs in from where, which tools run when. So it tells a benign anomaly from a real one without drowning you in noise."
+          body="Learns the rhythms of your estate: who logs in from where, which tools run when. Deviations from that baseline feed the investigation as signals, so the verdict accounts for what is normal in your estate."
         />
 
         <FeatureCard
@@ -84,7 +84,7 @@ export function Features() {
           delay={0.4}
           eyebrow="Client portal"
           title="One place for the whole picture."
-          body="A live view of open investigations, the queue, recent decisions, and an export-ready audit trail. Built for the security lead, not the analyst. Analysts get the depth too."
+          body="A live view of open investigations, the queue, recent decisions, and an export-ready audit trail. A security lead can read it without an analyst translating."
         />
       </div>
 

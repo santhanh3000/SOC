@@ -11,7 +11,7 @@ export function VideoTour() {
       title={
         <>
           A one-minute tour.{' '}
-          <span className="text-bone-muted italic font-display">Real product, real investigation.</span>
+          <span className="text-bone-muted italic font-display">One alert, start to finish.</span>
         </>
       }
       intro="Recorded in the OwlSOC app: an alert comes in, gets correlated into an evidence-linked timeline with a plain-language verdict and MITRE mapping, and a human approves the containment. No slideware."
@@ -42,7 +42,7 @@ export function VideoTour() {
             href="#contact"
             className="text-[13.5px] text-bone-soft link-underline hover:text-amber-iris"
           >
-            See it on your own alerts — start a 30-day pilot →
+            Start a 30-day pilot on your own alerts →
           </a>
         </figcaption>
       </figure>

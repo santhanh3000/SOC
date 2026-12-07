@@ -36,3 +36,6 @@ next-env.d.ts
 
 # internal parity working notes (reference the private product repo — keep local)
 /docs/parity-reference/
+
+# internal marketing working docs (strategy, outreach drafts) — keep local, never publish
+/docs/internal/

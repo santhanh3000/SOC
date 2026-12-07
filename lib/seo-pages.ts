@@ -38,7 +38,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "How we try to work",
         "paragraphs": [
-          "The thing we care most about is being straight with you, because security tooling is a category full of confident claims that do not survive contact with a real environment.",
+          "Being straight with you matters more to us than sounding certain, because security tooling is full of confident claims that do not survive contact with a real environment.",
           "So verdicts are hedged rather than asserted as confirmed. Containment is human-approved, never autonomous. We publish our evaluation method and current results, including a false-positive bar our deterministic tier does not yet meet. And we publish our pricing instead of hiding it behind a demo."
         ],
         "bullets": [
@@ -53,7 +53,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "Where we are, and how to reach us",
         "paragraphs": [
           "OwlSOC is based in the United Kingdom and serves UK and EU organisations, with data processed in the UK or EU. We are early-stage and founder-led; formal company and contract details are provided before any paid pilot begins.",
-          "For anything at all — enquiries, security questions, a DPA request, or procurement paperwork — email info@owlsoc.com and you will get a reply from someone who works on the product."
+          "Email info@owlsoc.com with enquiries, security questions, a DPA request or procurement paperwork, and you will get a reply from someone who works on the product."
         ]
       }
     ],
@@ -84,11 +84,24 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       }
     ],
     "related": [
-      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
-      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" },
-      { "label": "UK AI SOC & data residency", "href": "/uk-ai-soc/" },
-      { "label": "How much does an AI SOC cost?", "href": "/ai-soc-pricing/" }
-    ]
+      {
+        "label": "What is an AI SOC?",
+        "href": "/ai-soc/"
+      },
+      {
+        "label": "How we evaluate OwlSOC",
+        "href": "/evaluation/"
+      },
+      {
+        "label": "UK AI SOC & data residency",
+        "href": "/uk-ai-soc/"
+      },
+      {
+        "label": "How much does an AI SOC cost?",
+        "href": "/ai-soc-pricing/"
+      }
+    ],
+    "updated": "2026-12-07"
   },
   "ai-soc-vs-soar": {
     "slug": "ai-soc-vs-soar",
@@ -115,7 +128,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "The core difference: fixed rules versus reasoning",
         "paragraphs": [
-          "This is the line that matters. Automation executes predefined steps; an AI SOC investigates and explains. A SOAR playbook is deterministic and blind to anything off its path. An AI SOC reads the evidence and reasons, which is exactly what triage of a novel or ambiguous alert requires."
+          "Automation executes predefined steps; an AI SOC investigates and explains. A SOAR playbook is deterministic and blind to anything off its path. An AI SOC reads the evidence and reasons about it, which is what a novel or ambiguous alert needs."
         ],
         "bullets": [
           "Coverage: SOAR handles the alerts you scripted for; an AI SOC investigates every alert, scripted or not.",
@@ -127,7 +140,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Where SOAR still wins, and how they work together",
         "paragraphs": [
-          "SOAR is the better tool for deterministic, repeatable orchestration: standardised enrichment, ticket routing, notifications, and well-understood response steps that you genuinely want to run the same way every time. That is real value an AI SOC does not replace.",
+          "SOAR is the better tool for deterministic, repeatable orchestration: standardised enrichment, ticket routing, notifications, and well-understood response steps that you genuinely want to run the same way every time. An AI SOC does not replace any of that.",
           "The two are complementary. An AI SOC does the investigation and hands a human a sourced verdict and a recommended action; SOAR can carry out the mechanical steps around that decision. A common shape is AI SOC for triage and investigation, SOAR for the orchestrated response once a human approves."
         ]
       },
@@ -154,15 +167,28 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Why can't a SOAR playbook just do the investigation?",
-        "a": "Because a playbook executes fixed, predefined steps and cannot reason about an alert it was not scripted for or weigh ambiguous evidence. Investigation of a novel or unclear alert needs reasoning over the actual logs, which is what an AI SOC does and a deterministic playbook cannot."
+        "a": "Because a playbook only runs the branches someone wrote for it. Investigating a novel or unclear alert means reasoning over the actual logs and weighing ambiguous evidence, which an AI SOC does and a deterministic playbook cannot."
       }
     ],
     "related": [
-      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
-      { "label": "AI SOC vs XDR", "href": "/ai-soc-vs-xdr/" },
-      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" },
-      { "label": "Is an autonomous SOC safe?", "href": "/is-an-autonomous-soc-safe/" }
-    ]
+      {
+        "label": "What is an AI SOC?",
+        "href": "/ai-soc/"
+      },
+      {
+        "label": "AI SOC vs XDR",
+        "href": "/ai-soc-vs-xdr/"
+      },
+      {
+        "label": "AI SOC vs MDR",
+        "href": "/ai-soc-vs-mdr/"
+      },
+      {
+        "label": "Is an autonomous SOC safe?",
+        "href": "/is-an-autonomous-soc-safe/"
+      }
+    ],
+    "updated": "2026-12-07"
   },
   "ai-soc-vs-xdr": {
     "slug": "ai-soc-vs-xdr",
@@ -189,11 +215,11 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Why they are complementary, not competing",
         "paragraphs": [
-          "Better detection and better investigation compound. A strong XDR raises higher-quality alerts; an AI SOC then investigates every one of them consistently, at any hour, without the analyst-hours constraint that leaves lower-priority alerts in a queue. You get XDR's signal quality and an investigation on every alert it raises."
+          "A strong XDR raises higher-quality alerts; an AI SOC then investigates every one of them consistently, at any hour, without the analyst-hours constraint that leaves lower-priority alerts in a queue. You get XDR's signal quality and an investigation on every alert it raises."
         ],
         "bullets": [
           "XDR improves what gets alerted on; an AI SOC investigates what was alerted.",
-          "XDR spans detection layers; an AI SOC spans the investigation of each resulting alert.",
+          "XDR correlates across endpoint, identity, email and cloud; an AI SOC pulls the logs behind each alert, resolves entities and maps MITRE ATT&CK.",
           "Together: high-quality detections, each fully investigated and explained.",
           "Neither removes the human decision on containment."
         ]
@@ -225,11 +251,24 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       }
     ],
     "related": [
-      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
-      { "label": "AI SOC vs SOAR", "href": "/ai-soc-vs-soar/" },
-      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" },
-      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" }
-    ]
+      {
+        "label": "What is an AI SOC?",
+        "href": "/ai-soc/"
+      },
+      {
+        "label": "AI SOC vs SOAR",
+        "href": "/ai-soc-vs-soar/"
+      },
+      {
+        "label": "Microsoft Defender investigation",
+        "href": "/microsoft-defender/"
+      },
+      {
+        "label": "AI SOC vs MDR",
+        "href": "/ai-soc-vs-mdr/"
+      }
+    ],
+    "updated": "2026-12-07"
   },
   "microsoft-security-copilot-alternative": {
     "slug": "microsoft-security-copilot-alternative",
@@ -242,26 +281,26 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What Microsoft Security Copilot is",
         "paragraphs": [
-          "Microsoft Security Copilot is a generative-AI assistant embedded across Microsoft's security products. An analyst prompts it to summarise an incident, draft a query, or get guided next steps, and it draws on Microsoft's security signal to help. It is a capable assistant, tightly integrated with the Microsoft ecosystem, and backed by Microsoft.",
-          "The model is analyst-led: Copilot helps a person work faster. Its value shows up when someone is already sitting with an incident and wants assistance. This is a genuinely useful shape, and for Microsoft-centric teams with analysts to drive it, it can be the right tool."
+          "Microsoft Security Copilot is a generative-AI assistant embedded across Microsoft's security products. An analyst prompts it to summarise an incident, draft a query, or get guided next steps, and it draws on Microsoft's security signal to help. It is a capable assistant, tightly integrated with Microsoft's own security products.",
+          "The model is analyst-led: Copilot helps a person work faster. Its value shows up when someone is already sitting with an incident and wants assistance. For Microsoft-centric teams with analysts to drive it, Copilot can be the right tool."
         ]
       },
       {
         "h2": "What OwlSOC is",
         "paragraphs": [
           "OwlSOC is an AI SOC. Rather than waiting to be prompted, it investigates every alert as it fires — pulling the relevant logs, correlating across sources, mapping MITRE ATT&CK, and returning a hedged verdict with an evidence-linked timeline, typically in under two minutes, 24/7. The first-pass investigation is done by the time a human looks, not driven by one.",
-          "That is the core difference in shape: an assistant helps an analyst investigate; an AI SOC does the first-pass investigation and hands the analyst a sourced verdict and a recommended action to approve."
+          "An assistant helps an analyst investigate. An AI SOC does the first-pass investigation itself, then hands the analyst a sourced verdict and a recommended action to approve."
         ]
       },
       {
         "h2": "How the two differ",
         "paragraphs": [
-          "Neither is simply better; they are built around different assumptions. The honest way to choose is to be clear about what each assumes and what you actually need."
+          "Neither is simply better; they assume different things about who does the investigating."
         ],
         "bullets": [
           "Interaction: Copilot is prompted by an analyst; OwlSOC investigates every alert without being asked.",
           "Coverage: Copilot helps with the incident in front of a person; OwlSOC investigates all of them, including the 3am alert nobody is awake for.",
-          "Scope: Copilot is Microsoft-centric; OwlSOC investigates Microsoft Sentinel and Defender and AWS Security Hub.",
+          "Scope: Copilot is Microsoft-centric; OwlSOC investigates alerts from Microsoft Sentinel, Microsoft Defender and AWS Security Hub.",
           "Pricing: OwlSOC publishes its prices, from £495 per environment per month; evaluate Copilot on its current Microsoft licensing terms.",
           "Data: OwlSOC connects read-only by default, offers UK/EU data residency, and does not train models on your data."
         ]
@@ -276,7 +315,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Trying OwlSOC",
         "paragraphs": [
-          "OwlSOC connects read-only to Microsoft Sentinel, Microsoft Defender (Endpoint and Office) and AWS Security Hub, with no agents to install, and is usually investigating live alerts within about 48 hours of access. Every verdict is hedged and every claim is sourced, so your team keeps full ownership of the decision, and containment stays human-approved.",
+          "OwlSOC connects read-only to Microsoft Sentinel, Microsoft Defender (Endpoint and Office) and AWS Security Hub, with no agents to install, and is usually investigating live alerts within about 48 hours of access. Every verdict is hedged and every claim is sourced. Containment stays human-approved, so the decision is always your team's.",
           "It starts with a £495, 30-day fully-refundable pilot on one environment, so you can compare it against your current approach on your own alerts before committing."
         ]
       }
@@ -300,11 +339,24 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       }
     ],
     "related": [
-      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
-      { "label": "Microsoft Sentinel alert triage", "href": "/microsoft-sentinel/" },
-      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" },
-      { "label": "UK AI SOC & data residency", "href": "/uk-ai-soc/" }
-    ]
+      {
+        "label": "What is an AI SOC?",
+        "href": "/ai-soc/"
+      },
+      {
+        "label": "Microsoft Sentinel alert triage",
+        "href": "/microsoft-sentinel/"
+      },
+      {
+        "label": "Microsoft Defender investigation",
+        "href": "/microsoft-defender/"
+      },
+      {
+        "label": "UK AI SOC & data residency",
+        "href": "/uk-ai-soc/"
+      }
+    ],
+    "updated": "2026-12-07"
   },
   "investigate-aitm-token-theft": {
     "slug": "investigate-aitm-token-theft",
@@ -367,11 +419,24 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       }
     ],
     "related": [
-      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" },
-      { "label": "Investigating OAuth consent grant abuse", "href": "/oauth-consent-grant-abuse/" },
-      { "label": "Investigating impossible-travel alerts", "href": "/impossible-travel-alert/" },
-      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" }
-    ]
+      {
+        "label": "Microsoft Defender investigation",
+        "href": "/microsoft-defender/"
+      },
+      {
+        "label": "Investigating OAuth consent grant abuse",
+        "href": "/oauth-consent-grant-abuse/"
+      },
+      {
+        "label": "Investigating impossible-travel alerts",
+        "href": "/impossible-travel-alert/"
+      },
+      {
+        "label": "How we evaluate OwlSOC",
+        "href": "/evaluation/"
+      }
+    ],
+    "updated": "2026-12-06"
   },
   "oauth-consent-grant-abuse": {
     "slug": "oauth-consent-grant-abuse",
@@ -434,11 +499,24 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       }
     ],
     "related": [
-      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" },
-      { "label": "Investigating AiTM token theft", "href": "/investigate-aitm-token-theft/" },
-      { "label": "Microsoft Sentinel alert triage", "href": "/microsoft-sentinel/" },
-      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" }
-    ]
+      {
+        "label": "Microsoft Defender investigation",
+        "href": "/microsoft-defender/"
+      },
+      {
+        "label": "Investigating AiTM token theft",
+        "href": "/investigate-aitm-token-theft/"
+      },
+      {
+        "label": "Microsoft Sentinel alert triage",
+        "href": "/microsoft-sentinel/"
+      },
+      {
+        "label": "How we evaluate OwlSOC",
+        "href": "/evaluation/"
+      }
+    ],
+    "updated": "2026-12-06"
   },
   "impossible-travel-alert": {
     "slug": "impossible-travel-alert",
@@ -501,11 +579,24 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       }
     ],
     "related": [
-      { "label": "Microsoft Sentinel alert triage", "href": "/microsoft-sentinel/" },
-      { "label": "Investigating AiTM token theft", "href": "/investigate-aitm-token-theft/" },
-      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" },
-      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" }
-    ]
+      {
+        "label": "Microsoft Sentinel alert triage",
+        "href": "/microsoft-sentinel/"
+      },
+      {
+        "label": "Investigating AiTM token theft",
+        "href": "/investigate-aitm-token-theft/"
+      },
+      {
+        "label": "How we evaluate OwlSOC",
+        "href": "/evaluation/"
+      },
+      {
+        "label": "Microsoft Defender investigation",
+        "href": "/microsoft-defender/"
+      }
+    ],
+    "updated": "2026-12-06"
   },
   "encoded-powershell-alert": {
     "slug": "encoded-powershell-alert",
@@ -568,87 +659,131 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       }
     ],
     "related": [
-      { "label": "Microsoft Defender investigation", "href": "/microsoft-defender/" },
-      { "label": "Investigating AiTM token theft", "href": "/investigate-aitm-token-theft/" },
-      { "label": "Is an autonomous SOC safe?", "href": "/is-an-autonomous-soc-safe/" },
-      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" }
-    ]
+      {
+        "label": "Microsoft Defender investigation",
+        "href": "/microsoft-defender/"
+      },
+      {
+        "label": "Investigating AiTM token theft",
+        "href": "/investigate-aitm-token-theft/"
+      },
+      {
+        "label": "Is an autonomous SOC safe?",
+        "href": "/is-an-autonomous-soc-safe/"
+      },
+      {
+        "label": "How we evaluate OwlSOC",
+        "href": "/evaluation/"
+      }
+    ],
+    "updated": "2026-12-06"
   },
   "evaluation": {
     "slug": "evaluation",
     "eyebrow": "Evaluation",
-    "metaTitle": "How We Evaluate OwlSOC, Including Where It Falls Short",
-    "metaDescription": "How OwlSOC is evaluated before it touches your tenant: the scenario set, how we score, and current results including a false-positive bar we do not yet meet.",
-    "h1": "How we evaluate OwlSOC, including where it falls short",
-    "lede": "Most security vendors publish the numbers that flatter them. We would rather show you how we test OwlSOC, what it gets right, and where it currently falls short — because a tool you are about to give access to your tenant deserves that. This is the durable version; the running commentary lives on our blog.",
+    "metaTitle": "OwlSOC Evaluation Results: 30 Cases, One Failed Bar",
+    "metaDescription": "OwlSOC's published evaluation: 30 labelled cases, 15 of 15 true positives escalated, and a false-positive bar we fail at 20% against a 15% target.",
+    "h1": "OwlSOC evaluation results, including the bar we fail",
+    "lede": "We run OwlSOC's triage against 30 labelled cases before each release and publish what comes back. On the latest run the deterministic triage tier escalated 15 of 15 true positives and missed no criticals. It also escalated 2 of 10 false positives, a 20% rate against our own 15% target, so that bar is currently failed.",
     "sections": [
       {
-        "h2": "Why we publish this",
+        "h2": "What was tested",
         "paragraphs": [
-          "Every AI SOC claims accuracy. Almost none show their working, and none we have seen publish a bar they fail. We think that is backwards. If you are evaluating a tool that will read your security data and recommend containment, you should be able to see how it is tested and where its limits are before you commit.",
-          "So we publish our evaluation method and our current results, including the parts that are not finished. It is the same standard we would want from a vendor asking for access to our environment."
-        ]
-      },
-      {
-        "h2": "The evaluation set",
-        "paragraphs": [
-          "Before any release, we validate OwlSOC against a fixed set of real-world attack scenarios built from the kinds of alerts our connectors actually surface. They are synthetic — no customer data — but modelled on real techniques across identity, endpoint and cloud."
+          "The evaluation set is 30 synthetic cases. Each one is labelled in advance with the outcome a careful analyst would expect: a priority band, the MITRE ATT&CK technique families involved, and notes on why. OwlSOC is pre-customer, so no customer data is used. The cases are modelled on the alert types our connectors surface."
         ],
         "bullets": [
-          "Adversary-in-the-middle (AiTM) token theft",
-          "Encoded and obfuscated PowerShell execution",
-          "Malicious OAuth consent grants",
-          "Mass exfiltration and unusual data access",
-          "Impossible-travel and anomalous sign-ins, including benign look-alikes",
-          "And other identity, endpoint and AWS scenarios"
+          "15 true positives, including credential stuffing that ends in a successful sign-in, impossible travel on a privileged account, encoded PowerShell launched from an Office process, a high-risk OAuth consent, anomalous data egress, MFA fatigue ending in an accepted prompt, and a ransomware precursor pattern.",
+          "10 false positives, including a business traveller already in the baseline, an administrator running an approved bulk operation, a scheduled scanner, vendor single sign-on, an expected OAuth renewal, and shared-inbox polling.",
+          "5 ambiguous cases, such as a first sign-in with no baseline, gradual location drift, and an unknown file hash with only partial indicators."
         ]
       },
       {
-        "h2": "How we score it",
+        "h2": "The bars, fixed before the run",
         "paragraphs": [
-          "For each scenario there is an expected outcome: the right hedged verdict — likely true positive, likely false positive, or uncertain and needs review — supported by a correctly sourced timeline. We check both. A right verdict for the wrong reasons, or with a timeline that does not trace back to real evidence, does not pass.",
-          "We also care about false positives specifically — flagging benign activity as malicious — because a tool that cries wolf is a tool teams learn to ignore. So the benign look-alikes in the set matter as much as the attacks."
+          "Each metric has a pass mark set in advance. Missing a real attack is the costliest failure, so the recall bar is 95% and the bar for missed criticals is zero. Escalating a false positive wastes analyst time but is recoverable, so that bar is 15%.",
+          "A case counts as escalated when triage places it in one of the top two priority bands. An ambiguous case passes when it is held below that line for review, neither escalated nor closed as benign."
         ]
       },
       {
-        "h2": "The current results, including the bar we fail",
+        "h2": "Results for the deterministic triage tier",
         "paragraphs": [
-          "Most scenarios reach the expected verdict with a sourced timeline behind them. But we run OwlSOC in two tiers, and they do not perform equally. The AI investigation tier does the deeper reasoning; the standard deterministic tier scores every alert with repeatable rules and no calibrated confidence.",
-          "As of today, the deterministic tier does not yet meet our own false-positive target — it flags more benign cases than we are willing to accept as the finished bar. We are not rounding that up. It is on the roadmap, it is measured every release, and we would rather you knew it now than discovered it later."
+          "These figures come from the latest run of the deterministic tier, the rules-based triage that scores every alert. They were last checked against the run output on 7 December 2026."
+        ],
+        "bullets": [
+          "Every alert produced a case: 30 of 30 (bar 100%). Pass.",
+          "True positives escalated: 15 of 15 (bar 95%). Pass.",
+          "Missed criticals: 0 (bar 0). Pass.",
+          "False positives escalated: 2 of 10, a 20% rate (bar 15% or lower). Fail.",
+          "Ambiguous cases held for review: 5 of 5 (bar 100%). Pass.",
+          "MITRE ATT&CK family recall on true positives: 15 of 15 (bar 90%). Pass.",
+          "Time to a deterministic verdict: 43 ms median, 56 ms at the 95th percentile.",
+          "Run with the AI tier unavailable: 30 of 30 cases still produced, none dropped and none closed as benign."
         ]
       },
       {
-        "h2": "What this does and does not tell you",
+        "h2": "The bar we fail, and why",
         "paragraphs": [
-          "A fixed test set proves the reasoning works on known scenarios. It does not prove anything about your environment, your alerts, or your baseline — no benchmark can. That is not a hedge to duck the question; it is the reason the pilot exists.",
-          "The £495, 30-day, fully-refundable pilot is the real test: OwlSOC runs on your own alerts for a month, and if it does not earn its keep, you ask for the money back. The evaluation set is how we hold ourselves to a standard between releases; the pilot is how you hold us to one on your data."
+          "Two of the ten false-positive cases were escalated when they should have stayed low priority. One is a domain administrator running an approved bulk user-provisioning operation. The other is an administrator signing in from a country already in their baseline.",
+          "The same rule fires in both. A privileged identity raises the potential blast radius, so triage raises the priority. That rule is sound in general and wrong in these two cases, because it cannot know that the bulk operation was approved or that this administrator signs in from that country every week.",
+          "For a buyer, a 20% false-positive rate on this tier means an analyst will sometimes be asked to look at privileged-account activity that turns out to be routine. We have left the number as it is."
+        ]
+      },
+      {
+        "h2": "What has not been measured",
+        "paragraphs": [
+          "The AI investigation tier produces the calibrated confidence, the written narrative and the hedged verdict of likely true positive, likely false positive, or uncertain and needs review. It has not yet been run against this set. We publish no accuracy figures for it, and nothing on this page should be read as one. When that run is complete, the results will be added here, including any bar it fails.",
+          "The set is also small and synthetic. Thirty cases show how triage behaves on known patterns. They cannot show how it behaves on your alerts, your baseline or your mix of sources."
+        ]
+      },
+      {
+        "h2": "Checking it on your own alerts",
+        "paragraphs": [
+          "The pilot is the test that counts. OwlSOC runs read-only against one of your environments for 30 days at £495, refunded in full on request. Every verdict is hedged and every claim in a timeline cites its source log, so your team can check the reasoning case by case and disagree with it.",
+          "If you are comparing vendors, the same questions work on any of them: ask for the labelled set, ask which bars were fixed before the run, and ask which cases failed."
         ]
       }
     ],
     "faqs": [
       {
-        "q": "How is OwlSOC evaluated before it connects to my environment?",
-        "a": "Each release is validated against a fixed set of synthetic, real-world attack scenarios across identity, endpoint and cloud. For each, OwlSOC must reach the expected hedged verdict with a correctly sourced timeline. It is a defined test set, not a guarantee about any specific environment, which is why the refundable pilot exists."
+        "q": "What are OwlSOC's evaluation results?",
+        "a": "On the latest run against 30 labelled synthetic cases, the deterministic triage tier escalated 15 of 15 true positives, missed no criticals, matched MITRE ATT&CK technique families on 15 of 15, and held 5 of 5 ambiguous cases for review. It escalated 2 of 10 false positives, a 20% rate against a 15% target, which is a failed bar."
       },
       {
-        "q": "Does OwlSOC pass every scenario in the evaluation set?",
-        "a": "Most scenarios reach the expected verdict with a sourced timeline. But the standard deterministic tier does not yet meet our own false-positive target, and we publish that rather than hide it. The AI investigation tier does the deeper reasoning; the deterministic bar is measured every release and is on the roadmap."
+        "q": "Which evaluation bar does OwlSOC currently fail?",
+        "a": "The false-positive bar. The deterministic triage tier escalated 2 of 10 false-positive cases, a 20% rate against its own 15% target. Both cases involve a privileged account doing legitimate work: an approved bulk user-provisioning operation, and a sign-in from a country already in the administrator's baseline."
       },
       {
-        "q": "Why publish a bar you currently fail?",
-        "a": "Because a tool you are about to give access to your tenant deserves an honest account of its limits, and because no other AI SOC we have seen publishes one. Showing where OwlSOC falls short is how we earn the trust to say where it does well."
+        "q": "Has the AI investigation tier been evaluated?",
+        "a": "Not yet. The published figures cover the deterministic triage tier only. The AI investigation tier, which produces the calibrated confidence, narrative and hedged verdict, has not been run against the evaluation set, so OwlSOC publishes no accuracy figures for it. Results will be added to the evaluation page when that run is complete."
       },
       {
-        "q": "What if OwlSOC gets an investigation wrong on my data?",
-        "a": "It will sometimes, the same way an analyst will, which is why every verdict is hedged and every claim is sourced. Your team can open the exact log line behind any conclusion and disagree with it. Ambiguous cases are flagged as needs review rather than miscalled, and the refundable pilot means the proof sits on your data before you commit."
+        "q": "Does the evaluation use real customer data?",
+        "a": "No. The 30 cases are synthetic and labelled in advance: 15 true positives, 10 false positives and 5 ambiguous cases. OwlSOC is pre-customer. The set shows how triage behaves on known patterns and is not a guarantee about any specific environment, which is what the 30-day refundable pilot is for."
+      },
+      {
+        "q": "How fast is OwlSOC's triage verdict?",
+        "a": "On the evaluation set, the deterministic triage verdict took 43 ms at the median and 56 ms at the 95th percentile. The AI investigation, which pulls the surrounding logs and writes up the case, typically completes in under two minutes."
       }
     ],
     "related": [
-      { "label": "How we test OwlSOC (blog)", "href": "/blog/how-we-test-our-ai-soc/" },
-      { "label": "Is an autonomous SOC safe?", "href": "/is-an-autonomous-soc-safe/" },
-      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
-      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" }
-    ]
+      {
+        "label": "How we test OwlSOC (the full write-up)",
+        "href": "/blog/how-we-test-our-ai-soc/"
+      },
+      {
+        "label": "Is an autonomous SOC safe?",
+        "href": "/is-an-autonomous-soc-safe/"
+      },
+      {
+        "label": "Alert triage runbooks",
+        "href": "/alert-playbooks/"
+      },
+      {
+        "label": "What is an AI SOC?",
+        "href": "/ai-soc/"
+      }
+    ],
+    "updated": "2026-12-07"
   },
   "is-an-autonomous-soc-safe": {
     "slug": "is-an-autonomous-soc-safe",
@@ -656,7 +791,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "metaTitle": "Is an Autonomous SOC Safe? The Case for a Human | OwlSOC",
     "metaDescription": "Autonomous and agentic SOC tools promise to investigate and act alone. The honest safety case for a human in the loop, and how OwlSOC draws the line.",
     "h1": "Is an autonomous SOC safe?",
-    "lede": "Autonomous, or agentic, SOC tools promise to investigate alerts and take action without a human. The investigation part is a genuine step forward. The action part is where safety is won or lost. This is the honest case for keeping a human in the loop on anything that changes your environment, and how OwlSOC draws that line by default.",
+    "lede": "Autonomous, or agentic, SOC tools promise to investigate alerts and take action without a human. Investigating alerts without a human is a step forward. Acting on them without one is where the risk sits. This is the honest case for keeping a human in the loop on anything that changes your environment, and how OwlSOC draws that line by default.",
     "sections": [
       {
         "h2": "What people mean by an autonomous SOC",
@@ -668,8 +803,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Where autonomy helps, and where it bites",
         "paragraphs": [
-          "The useful question is not \"autonomous or not\" but \"autonomous at which step\". Investigation is bounded: the worst case is a wrong verdict a human can overrule. Containment is unbounded: the worst case is real-world disruption that is hard to undo and happens while everyone is asleep.",
-          "That asymmetry is why a blanket \"it acts on its own\" is a red flag, not a feature. The blast radius of an automated action is the whole point to reason about: how reversible is it, who is affected if it fires on a false positive, and can you get it back."
+          "The question is which step the autonomy applies to. Investigation is bounded: the worst case is a wrong verdict a human can overrule. Containment is unbounded: the worst case is real-world disruption that is hard to undo and happens while everyone is asleep.",
+          "That asymmetry is why a blanket \"it acts on its own\" is a red flag, not a feature. What matters for any automated action is its blast radius: how reversible it is, and who is affected if it fires on a false positive."
         ],
         "bullets": [
           "Low blast radius, safe to automate: reading logs, correlating, writing a verdict, opening a case.",
@@ -680,7 +815,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "The safety case for a human in the loop",
         "paragraphs": [
-          "Keeping a person on the approval step is not nostalgia for manual work. It is three concrete safeguards. Reversibility: a human can weigh whether an action can be undone before it runs. Least privilege: the tool can only do what you have explicitly granted, so an over-confident verdict cannot reach beyond its scope. Accountability: every recommended and approved action is logged, so there is an audit trail rather than a black-box decision.",
+          "Keeping a person on the approval step buys three safeguards. Reversibility: a human can weigh whether an action can be undone before it runs. Least privilege: the tool can only do what you have explicitly granted, so an over-confident verdict cannot reach beyond its scope. Accountability: every recommended and approved action is logged, so there is an audit trail rather than a black-box decision.",
           "Done well, the human step does not cost you much time. The investigation is already finished and written up; the person is approving a recommended action with the evidence in front of them, not redoing the work. The slow part of security is the investigation, and that is the part the AI removes."
         ]
       },
@@ -688,13 +823,13 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "How OwlSOC draws the line",
         "paragraphs": [
           "OwlSOC investigates autonomously and stops at the point of action. It connects read-only by default, so out of the box it cannot change anything in your environment at all. It produces a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with an evidence-linked timeline, and recommends a next action.",
-          "That action only runs after a human on your team approves the specific action, and only on the write scopes you have explicitly granted. The API enforces this, not the interface. Everything is logged. Reversible actions can be undone in one click; the few that cannot be reversed are flagged and need an explicit extra confirmation before approval. It is not autonomous at the point where autonomy would be dangerous."
+          "That action only runs after a human on your team approves the specific action, and only on the write scopes you have explicitly granted. The API enforces this, not the interface. Everything is logged. Reversible actions can be undone in one click; the few that cannot be reversed are flagged and need an explicit extra confirmation before approval."
         ]
       },
       {
         "h2": "Questions to ask any \"autonomous\" vendor",
         "paragraphs": [
-          "If you are evaluating a tool that markets autonomy, these questions separate a safe design from a risky one. The answers matter more than the demo."
+          "If you are evaluating a tool that markets autonomy, ask these questions before you watch the demo."
         ],
         "bullets": [
           "By default, can the tool change my environment, or is it read-only until I grant more?",
@@ -708,15 +843,15 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "The honest limits",
         "paragraphs": [
-          "A human-in-the-loop design does not make the investigation infallible. OwlSOC will get cases wrong, the same way an analyst will, which is why the verdict stays hedged and ambiguous cases are surfaced as needs review rather than miscalled. The safeguard is not that it is always right; it is that a person decides before anything changes, and can trace every claim back to the source log.",
-          "It also depends on that person acting. Keeping a human in the loop means the loop has to close — someone reviews the recommendation and approves or rejects it. OwlSOC shortens the path from alert to an informed decision; it does not, by design, make the containment decision for you."
+          "A human-in-the-loop design does not make the investigation infallible. OwlSOC will get cases wrong, the same way an analyst will, which is why the verdict stays hedged and ambiguous cases are surfaced as needs review rather than miscalled. The safeguard is procedural: a person decides before anything changes, and can trace every claim back to the source log.",
+          "It also depends on that person acting. Someone has to review the recommendation and approve or reject it. OwlSOC shortens the path from alert to an informed decision. By design, it does not make the containment call for you."
         ]
       }
     ],
     "faqs": [
       {
         "q": "Is an autonomous SOC safe?",
-        "a": "Autonomous investigation is safe and useful — the worst case is a wrong verdict a human can overrule. Autonomous action is the risk: a tool that isolates devices or disables accounts on its own can disrupt real users on a false positive, at a time when nobody is watching. The safe pattern is autonomous investigation with a human approving anything that changes your environment. OwlSOC works this way and is read-only by default."
+        "a": "Autonomous investigation is safe and useful — the worst case is a wrong verdict a human can overrule. Autonomous action is the risk: a tool that isolates devices or disables accounts on its own can disrupt real users out of hours on a false positive. The safe pattern is autonomous investigation with a human approving anything that changes your environment. OwlSOC works this way and is read-only by default."
       },
       {
         "q": "What is the difference between an autonomous and a human-in-the-loop SOC?",
@@ -736,11 +871,24 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       }
     ],
     "related": [
-      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
-      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" },
-      { "label": "Why we gave our AI SOC no write access", "href": "/blog/autonomous-soc-human-approval/" },
-      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" }
-    ]
+      {
+        "label": "What is an AI SOC?",
+        "href": "/ai-soc/"
+      },
+      {
+        "label": "AI SOC vs MDR",
+        "href": "/ai-soc-vs-mdr/"
+      },
+      {
+        "label": "Why we gave our AI SOC no write access",
+        "href": "/blog/autonomous-soc-human-approval/"
+      },
+      {
+        "label": "How we evaluate OwlSOC",
+        "href": "/evaluation/"
+      }
+    ],
+    "updated": "2026-12-07"
   },
   "ai-soc-pricing": {
     "slug": "ai-soc-pricing",
@@ -774,7 +922,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "What actually drives the cost",
         "paragraphs": [
           "Whatever the unit, the number tends to move with a few things: how many environments or endpoints you are covering, how many alerts you generate, which integrations you need, and how much of the response workflow the tool is expected to own. Add-ons like long log retention, compliance reporting, or a managed human layer are where an advertised \"from\" price and the real invoice tend to diverge.",
-          "The honest advice is to price against your real volume, not a headline. Ask what a typical month looks like for an estate like yours, and what makes the number go up."
+          "Price against your real volume rather than a headline figure. Ask what a typical month looks like for an estate like yours, and what makes the number go up."
         ]
       },
       {
@@ -782,7 +930,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "paragraphs": [
           "OwlSOC is priced per monitored environment, per month, billed monthly with no minimum term. We publish it because hiding it does not help you.",
           "Standalone is £495 a month per environment: AI investigation on every alert, evidence-linked timelines, MITRE ATT&CK mapping, and the read-only client portal. Core is £1,495 a month per environment: everything in Standalone plus multi-environment support, baseline-deviation signals, recommended actions with human approval, and a full audit trail with undo. Compliance is £2,995 a month per environment: everything in Core plus exportable case reports for your SOC 2, ISO 27001 or GDPR evidence, audit log export, a monthly executive review, and direct founder access.",
-          "Every tier starts with a £495, 30-day, fully-refundable pilot on one environment. That is not free — it is a real, refundable commitment — but if OwlSOC does not earn its keep in 30 days, you ask for the money back, by email, with no clause about why."
+          "Every tier starts with a £495, 30-day, fully-refundable pilot on one environment. It is not free: you pay £495, and you get all of it back if you ask within 30 days. One email, no reason required."
         ]
       },
       {
@@ -816,11 +964,24 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       }
     ],
     "related": [
-      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" },
-      { "label": "AI SOC vs hiring a SOC team", "href": "/ai-soc-vs-soc-team/" },
-      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
-      { "label": "UK AI SOC & data residency", "href": "/uk-ai-soc/" }
-    ]
+      {
+        "label": "AI SOC vs MDR",
+        "href": "/ai-soc-vs-mdr/"
+      },
+      {
+        "label": "AI SOC vs hiring a SOC team",
+        "href": "/ai-soc-vs-soc-team/"
+      },
+      {
+        "label": "What is an AI SOC?",
+        "href": "/ai-soc/"
+      },
+      {
+        "label": "UK AI SOC & data residency",
+        "href": "/uk-ai-soc/"
+      }
+    ],
+    "updated": "2026-12-07"
   },
   "uk-ai-soc": {
     "slug": "uk-ai-soc",
@@ -833,7 +994,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Why residency and location matter",
         "paragraphs": [
-          "For a UK organisation, where security data is processed is not a detail — it shows up in your UK GDPR obligations, your procurement questionnaires, and often your own customers' requirements. Many of the AI SOC tools on the market are US-based and process data in US regions by default, which can turn a quick evaluation into a data-transfer and due-diligence exercise.",
+          "For a UK organisation, where security data is processed shows up in your UK GDPR obligations, your procurement questionnaires, and often your own customers' requirements. Many of the AI SOC tools on the market are US-based and process data in US regions by default, which can turn a quick evaluation into a data-transfer and due-diligence exercise.",
           "OwlSOC is built to make that part boring. UK-based team, UK/EU data residency, and a data-handling posture designed to answer a procurement questionnaire honestly rather than around it."
         ]
       },
@@ -853,22 +1014,22 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "We do not train models on your data",
         "paragraphs": [
-          "OwlSOC does not train any model on customer data — ours or a third party's — and that is a contractual commitment that extends to every sub-processor in our pipeline. Investigation happens against your data without learning from it. This is the question that most often trips up AI tooling in procurement, and the answer here is a plain no.",
-          "We are happy to walk your security or procurement team through the architecture, the sub-processor list, and the data-processing agreement before you sign anything."
+          "OwlSOC does not train any model on customer data — ours or a third party's — and that is a contractual commitment that extends to every sub-processor in our pipeline. Investigation happens against your data without learning from it. This is the question that most often trips up AI tooling in procurement.",
+          "Bring your security or procurement team to the intro call and we will go through the architecture, the sub-processor list and the data-processing agreement before anything is signed."
         ]
       },
       {
         "h2": "How this maps to UK GDPR and procurement",
         "paragraphs": [
           "Residency, read-only access, a no-training commitment, and a DPA cover most of what a UK data-protection review asks about a processor. If your organisation works to frameworks like Cyber Essentials, or falls under regimes such as NIS2 or DORA, OwlSOC's posture is designed to slot into that evidence rather than complicate it.",
-          "To be clear about what those frameworks are: they are your obligations and your context, not certifications OwlSOC is claiming on your behalf. We will support your evidence-gathering, and we are straight about our own certification status below."
+          "Those frameworks are your obligations, not certifications OwlSOC claims on your behalf. We will support your evidence-gathering, and we are straight about our own certification status below."
         ]
       },
       {
         "h2": "What OwlSOC is, and is not, certified for",
         "paragraphs": [
-          "Honesty matters more than a badge here. OwlSOC is not yet SOC 2 or ISO 27001 certified, and we will not imply otherwise. What we can do today is share our current security posture, our sub-processor list, and our data-processing agreement, and answer your questionnaire directly.",
-          "On the Compliance tier, OwlSOC also produces exportable case reports and audit-log exports you can fold into your own SOC 2, ISO 27001 or GDPR evidence — helping you meet your obligations, on the tools you already run."
+          "OwlSOC is not yet SOC 2 or ISO 27001 certified, and we will not imply otherwise. What we can do today is share our current security posture, our sub-processor list, and our data-processing agreement, and answer your questionnaire directly.",
+          "On the Compliance tier, OwlSOC also produces exportable case reports and audit-log exports you can fold into your own SOC 2, ISO 27001 or GDPR evidence."
         ]
       }
     ],
@@ -887,7 +1048,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Is OwlSOC SOC 2 or ISO 27001 certified?",
-        "a": "Not yet, and we say so plainly rather than imply otherwise. We are glad to share our current security posture, sub-processor list and data-processing agreement before you sign. On the Compliance tier, OwlSOC also exports case reports and audit logs to support your own SOC 2, ISO 27001 or GDPR evidence."
+        "a": "No, neither certification is in place yet. We are glad to share our current security posture, sub-processor list and data-processing agreement before you sign. On the Compliance tier, OwlSOC also exports case reports and audit logs to support your own SOC 2, ISO 27001 or GDPR evidence."
       },
       {
         "q": "Can you sign a DPA?",
@@ -895,11 +1056,24 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       }
     ],
     "related": [
-      { "label": "What is an AI SOC?", "href": "/ai-soc/" },
-      { "label": "AI SOC vs MDR", "href": "/ai-soc-vs-mdr/" },
-      { "label": "Microsoft Sentinel alert triage", "href": "/microsoft-sentinel/" },
-      { "label": "How we evaluate OwlSOC", "href": "/evaluation/" }
-    ]
+      {
+        "label": "What is an AI SOC?",
+        "href": "/ai-soc/"
+      },
+      {
+        "label": "AI SOC vs MDR",
+        "href": "/ai-soc-vs-mdr/"
+      },
+      {
+        "label": "Microsoft Sentinel alert triage",
+        "href": "/microsoft-sentinel/"
+      },
+      {
+        "label": "How we evaluate OwlSOC",
+        "href": "/evaluation/"
+      }
+    ],
+    "updated": "2026-12-07"
   },
   "ai-soc": {
     "slug": "ai-soc",
@@ -920,7 +1094,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "How it differs from a traditional SOC and from plain automation",
         "paragraphs": [
           "A traditional SOC is constrained by analyst hours. Not every alert gets a full investigation; depth and consistency vary by shift and by how busy the queue is. An AI SOC removes the hours constraint from triage: every alert is investigated the same way, whether it fires at 11am on a Tuesday or 3am on a Sunday.",
-          "It is also more than a SOAR playbook. Automation runs fixed if-this-then-that rules; it cannot reason about an alert it has not seen before or explain why a signal matters. An AI SOC reads the actual evidence, reasons across sources, and produces a narrative a human can check line by line. The difference that matters: automation executes predefined steps, while an AI SOC investigates and explains."
+          "It is also more than a SOAR playbook. Automation runs fixed if-this-then-that rules; it cannot reason about an alert it has not seen before or explain why a signal matters. An AI SOC reads the actual evidence, reasons across sources, and produces a narrative a human can check line by line."
         ],
         "bullets": [
           "Coverage: every alert investigated, not a sample or a nine-second glance.",
@@ -946,7 +1120,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Where the human stays in the loop",
         "paragraphs": [
-          "An AI SOC should investigate and recommend; a human approves anything that touches your environment. The verdict is deliberately hedged — likely true positive, likely false positive, or uncertain — because a calibrated maybe is more honest, and more useful, than a false certainty.",
+          "An AI SOC should investigate and recommend; a human approves anything that touches your environment. The verdict is deliberately hedged: likely true positive, likely false positive, or uncertain and needs review. A hedge your team can check is worth more than a false certainty.",
           "Containment is the line that matters most. A safe AI SOC does not act on its own. Any action — isolating a device, revoking a session — runs only after a person approves that specific action, and only on the write access you have explicitly granted. Everything is logged. Reversible actions can be undone; the few that cannot are flagged before approval."
         ]
       },
@@ -962,7 +1136,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "paragraphs": [
           "OwlSOC is an AI SOC that sits read-only on top of the tools you already run — Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub — with no agents to install. (AWS GuardDuty and Entra ID are scoped on request, not shipped today.) It works in two tiers. Standard deterministic triage runs on every alert and returns a score. The AI investigation — calibrated confidence, a root-cause narrative, and the hedged true-positive/false-positive verdict — is the deeper step included in the paid tiers.",
           "Each AI investigation produces an evidence-linked timeline, MITRE ATT&CK mapping, resolved entities, a plain-language verdict, and a recommended action, typically in under two minutes, 24/7. A human on your team approves any containment before it runs; execution is write-grant-gated. You can review every case in the client portal, where each claim pivots back to its source log, and export case reports (incl. PDF) to support your own SOC 2, ISO 27001, or GDPR reporting.",
-          "It starts with a £495, 30-day fully refundable pilot, then from £495 a month per monitored environment — monthly, no minimum term, read-only by default, and live within roughly 48 hours of access."
+          "It starts with a £495, 30-day fully refundable pilot, then from £495 a month per monitored environment, billed monthly with no minimum term. Connections are read-only by default, and you are live within roughly 48 hours of access."
         ]
       }
     ],
@@ -1017,20 +1191,21 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "label": "AI SOC vs XDR",
         "href": "/ai-soc-vs-xdr/"
       }
-    ]
+    ],
+    "updated": "2026-12-07"
   },
   "ai-soc-vs-mdr": {
     "slug": "ai-soc-vs-mdr",
     "eyebrow": "Comparison",
-    "metaTitle": "AI SOC vs MDR: A Fair Comparison | OwlSOC",
+    "metaTitle": "AI SOC vs MDR: Coverage, Transparency and Cost | OwlSOC",
     "metaDescription": "AI SOC vs MDR: coverage, latency, transparency, where it runs, who approves actions, and cost. An honest MDR alternative for Sentinel, Defender and AWS.",
-    "h1": "AI SOC vs MDR: how the two models actually differ",
+    "h1": "AI SOC vs MDR: how the two models differ",
     "lede": "An AI SOC investigates every alert in minutes on top of the security tools you already run; traditional MDR pairs human analysts with a managed platform, often triaging a sample under an SLA. The right choice depends on whether you want full coverage and visible reasoning on your existing Sentinel, Defender or AWS estate, or a mature, human-led service you outsource end to end.",
     "sections": [
       {
         "h2": "What each model is",
         "paragraphs": [
-          "MDR (Managed Detection and Response) is a mature, human-led service. A provider runs a SOC for you: analysts, often a managed detection platform, defined SLAs, and a contract. It is broad, proven, and has been the default outsourced-security answer for years.",
+          "MDR (Managed Detection and Response) is a mature, human-led service. A provider runs a SOC for you: analysts, often a managed detection platform, defined SLAs, and a contract. It has been the default outsourced-security answer for years.",
           "An AI SOC is a different shape. OwlSOC connects read-only to the tooling you already run and investigates the alerts it produces. When an alert fires, it pulls the relevant logs, builds an evidence-linked timeline, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in under two minutes, 24/7. It investigates and recommends; a human on your team approves any action before it runs."
         ]
       },
@@ -1044,7 +1219,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Latency and transparency",
         "paragraphs": [
-          "On latency, an AI SOC returns a full investigation typically in under two minutes, at any hour, because it does not wait for an analyst to pick the ticket up. MDR latency varies by tier and SLA, and human review adds judgement that automation cannot fully replace.",
+          "On latency, an AI SOC returns a full investigation typically in under two minutes, at any hour, because it does not wait for an analyst to pick the ticket up. MDR latency varies by tier and SLA. Human review adds judgement that automation cannot fully replace.",
           "Transparency is where the gap is widest. With MDR you usually receive a summary-level finding from the provider's platform. With OwlSOC you see the reasoning and the source logs: every claim in the timeline cites a source log line or pivot ID, so your team can open any step, check it, and disagree with the verdict. Verdicts stay hedged, likely true positive, likely false positive, or uncertain and needs review, rather than asserting a confirmed threat."
         ],
         "bullets": [
@@ -1064,13 +1239,13 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "Cost shape",
         "paragraphs": [
           "The commercial models differ as much as the technical ones. MDR is commonly priced in five figures a year and structured around annual or multi-year contracts. That can be the right fit for an organisation that wants a full service it does not have to operate.",
-          "OwlSOC starts from £495 a month per monitored environment, billed monthly with no minimum term. You begin with a £495, 30-day, fully-refundable pilot on one environment, so the proof sits on your own alerts before any commitment. Read-only by default, no agents, live within roughly 48 hours of access."
+          "OwlSOC starts from £495 a month per monitored environment, billed monthly with no minimum term. You begin with a £495, 30-day, fully-refundable pilot on one environment, so the proof sits on your own alerts before any commitment."
         ]
       },
       {
         "h2": "When MDR still makes sense",
         "paragraphs": [
-          "MDR is the better answer in several cases, and it would be dishonest to pretend otherwise. If you want to fully outsource security operations and have a provider own response end to end, that is what MDR is built for. If your estate spans tooling well beyond Microsoft and AWS, or you need broad coverage across many heterogeneous sources today, a mature MDR may fit better.",
+          "MDR is the better answer in several cases. If you want to fully outsource security operations and have a provider own response end to end, that is what MDR is built for. If your estate spans tooling well beyond Microsoft and AWS, or you need broad coverage across many heterogeneous sources today, a mature MDR may fit better.",
           "Human-led services also bring seasoned analyst judgement, threat-hunting, and relationships that a young product is still building. Some organisations have procurement or regulatory reasons to prefer an established, contracted managed service. The two models are not mutually exclusive: OwlSOC can do first-pass triage so analysts, in-house or via MDR, only handle the cases that warrant a human."
         ],
         "bullets": [
@@ -1088,7 +1263,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Does an AI SOC replace human analysts?",
-        "a": "No. OwlSOC does the first-pass investigation on every alert and recommends an action, but a human on your team approves anything before it touches your environment. It is human-approval-gated and write-grant-gated, not autonomous. If you have analysts, it handles triage so they focus on the cases that warrant a human."
+        "a": "No. OwlSOC does the first-pass investigation on every alert and recommends an action, but a human on your team approves anything before it touches your environment. It is human-approval-gated and write-grant-gated, not autonomous. If you have analysts, it handles triage so their hours go to the judgement calls."
       },
       {
         "q": "How is AI SOC pricing different from MDR pricing?",
@@ -1120,7 +1295,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "label": "Nobody is watching at 3am: four honest options",
         "href": "/blog/24-7-security-coverage-small-team/"
       }
-    ]
+    ],
+    "updated": "2026-12-07"
   },
   "ai-soc-vs-soc-team": {
     "slug": "ai-soc-vs-soc-team",
@@ -1128,7 +1304,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "metaTitle": "AI SOC vs Hiring a SOC Team | OwlSOC",
     "metaDescription": "AI SOC vs building an in-house 24/7 SOC team: compare cost, time to live, and coverage. £500k+/year vs from £495/month, live in days.",
     "h1": "AI SOC vs hiring a SOC team: build vs buy",
-    "lede": "An in-house 24/7 SOC team costs north of £500k a year fully loaded and takes 6 to 12 months to hire and ramp. An AI SOC gives you 24/7 alert coverage on top of your existing stack from £495 a month, live within days. For most small-to-mid teams, the AI SOC is the faster, cheaper way to get coverage, and if you already have analysts it hands them confirmed, evidence-linked cases instead of raw alerts.",
+    "lede": "An in-house 24/7 SOC team costs north of £500k a year fully loaded and takes 6 to 12 months to hire and ramp. An AI SOC gives you 24/7 alert coverage on top of your existing stack from £495 a month, live within days. For most small-to-mid teams, the AI SOC is the faster, cheaper way to get coverage, and if you already have analysts it hands them evidence-linked cases with a hedged verdict instead of raw alerts.",
     "sections": [
       {
         "h2": "What a 24/7 in-house SOC team actually costs",
@@ -1147,19 +1323,19 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What an AI SOC does instead",
         "paragraphs": [
-          "An AI SOC does the first-pass triage and investigation work at machine speed, on top of the tooling you already run. OwlSOC connects to Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub, read-only by default, with no agents to install. When an alert fires, standard deterministic triage scores every alert, and the AI investigation step pulls the relevant logs, builds an evidence-linked timeline where every claim cites a source log or pivot ID, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in under two minutes, 24/7.",
-          "Verdicts are hedged on purpose: likely true positive, likely false positive, or uncertain and needs review. The AI investigation, which carries the calibrated confidence and the root-cause narrative, is a separate step included in the paid tiers, not the base output. OwlSOC investigates and recommends; a human on your team approves any action before it runs, and execution is write-grant-gated through a write connector. It is not autonomous."
+          "An AI SOC does the first-pass triage and investigation work at machine speed, on top of the tooling you already run. OwlSOC connects to Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub, read-only by default, with no agents to install. Deterministic triage scores every alert as it fires. The AI investigation step then pulls the relevant logs, builds an evidence-linked timeline where every claim cites a source log or pivot ID, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in under two minutes, 24/7.",
+          "Verdicts are hedged on purpose: likely true positive, likely false positive, or uncertain and needs review. The AI investigation, which carries the calibrated confidence and the root-cause narrative, is a separate step included in the paid tiers, not the base output. OwlSOC investigates and recommends; a human on your team approves any action before it runs, and execution is write-grant-gated. It is not autonomous."
         ]
       },
       {
         "h2": "Build vs buy, side by side",
         "paragraphs": [
-          "The honest comparison is not feature-for-feature, it is what you are committing to and how fast you get coverage. A team gives you deep human judgement and the ability to handle anything, at a high fixed cost and a long lead time. An AI SOC gives you consistent 24/7 triage and investigation across every alert, live in days, billed monthly with no minimum term."
+          "What separates the two options is the commitment you take on and how fast coverage starts. A team gives you deep human judgement and the ability to handle anything, at a high fixed cost and a long lead time. An AI SOC gives you consistent 24/7 triage and investigation across every alert, live in days, billed monthly with no minimum term."
         ],
         "bullets": [
           "Cost: £500k+/year for a team vs from £495/month per monitored environment",
           "Time to live: 6 to 12 months to hire vs within ~48 hours of access",
-          "Coverage: depth and consistency vary by shift vs every alert triaged, with AI investigation on each",
+          "Coverage: depth and consistency vary by shift vs every alert triaged, with paid-tier AI investigation on each",
           "Existing stack: a team works with it; OwlSOC sits on top of Sentinel, Defender, or AWS, read-only first",
           "Commitment: permanent headcount vs monthly billing, no minimum term, 30-day fully-refundable pilot",
           "Who approves containment: your team in both cases; with OwlSOC every action is human-approved and logged"
@@ -1168,14 +1344,14 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "It augments a security function, it does not replace one",
         "paragraphs": [
-          "Be clear-eyed about the boundary. An AI SOC does first-pass triage and investigation; it does not replace a security function, threat hunting, detection engineering, or incident command. If you have no security capability today, OwlSOC gives you 24/7 coverage you would otherwise have no way to afford, and a human still approves anything that touches your environment.",
-          "If you already have analysts, the value is different. Instead of working a queue of raw alerts, your team receives confirmed, evidence-linked cases with the timeline, the MITRE mapping, the affected entities already resolved, and a recommended action ready for approval. The repetitive triage that burns out analysts gets handled before it reaches them, so their time goes to the cases that genuinely need a human."
+          "An AI SOC does first-pass triage and investigation; it does not replace a security function, threat hunting, detection engineering, or incident command. If you have no security capability today, OwlSOC gives you 24/7 coverage you would otherwise have no way to afford, and a human still approves anything that touches your environment.",
+          "If you already have analysts, the value is different. Instead of working a queue of raw alerts, your team receives evidence-linked cases: the timeline, the MITRE mapping, the affected entities already resolved, a hedged verdict, and a recommended action ready for approval. The repetitive triage that burns out analysts gets handled before it reaches them, so their time goes to the cases that genuinely need a human."
         ]
       },
       {
         "h2": "When each option makes sense",
         "paragraphs": [
-          "Build an in-house 24/7 SOC when the scale, regulatory posture, or risk profile justifies a permanent team and you can absorb the cost and the hiring timeline. Buy an AI SOC when you need coverage now, you run Sentinel, Defender, or AWS, and you want to prove value before committing budget. The two are not mutually exclusive: many teams run OwlSOC as the always-on first pass and keep their analysts for the work that needs them."
+          "Build an in-house 24/7 SOC when the scale, regulatory posture, or risk profile justifies a permanent team and you can absorb the cost and the hiring timeline. Buy an AI SOC when you need coverage now, you run Sentinel, Defender, or AWS, and you want to prove value before committing budget. You can do both: run OwlSOC as the always-on first pass and keep analysts for the work that needs them."
         ]
       }
     ],
@@ -1186,7 +1362,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Can an AI SOC replace my SOC analysts?",
-        "a": "No. An AI SOC does first-pass triage and investigation; it does not replace a security function, threat hunting, or incident command. If you already have analysts, OwlSOC hands them confirmed, evidence-linked cases with a recommended action instead of raw alerts, so their time goes to the cases that need a human."
+        "a": "No. An AI SOC does first-pass triage and investigation; it does not replace a security function, threat hunting, or incident command. If you already have analysts, OwlSOC hands them evidence-linked cases with a hedged verdict and a recommended action instead of raw alerts, so their time goes to the cases that need a human."
       },
       {
         "q": "How fast can an AI SOC be running compared with hiring?",
@@ -1194,7 +1370,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Does the AI take containment actions on its own?",
-        "a": "No. OwlSOC investigates and recommends; a human on your team approves any action before it runs, and execution is write-grant-gated through a write connector. Verdicts are hedged as likely true positive, likely false positive, or uncertain and needs review, never as a confirmed threat."
+        "a": "No. OwlSOC investigates and recommends; a human on your team approves any action before it runs, and execution is write-grant-gated. Verdicts are hedged as likely true positive, likely false positive, or uncertain and needs review, never as a confirmed threat."
       },
       {
         "q": "Which tools does an AI SOC work with?",
@@ -1218,7 +1394,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "label": "Nobody is watching at 3am: four honest options",
         "href": "/blog/24-7-security-coverage-small-team/"
       }
-    ]
+    ],
+    "updated": "2026-12-07"
   },
   "microsoft-sentinel": {
     "slug": "microsoft-sentinel",
@@ -1226,7 +1403,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "metaTitle": "Automate Microsoft Sentinel Alert Triage | OwlSOC",
     "metaDescription": "AI triage and investigation for Microsoft Sentinel incidents. Read-only OAuth, MITRE ATT&CK mapping, evidence-linked verdicts, human-approved containment.",
     "h1": "Automate Microsoft Sentinel alert triage with OwlSOC",
-    "lede": "OwlSOC connects to Microsoft Sentinel read-only over OAuth, then triages and investigates every incident it raises. For each one it pulls the relevant logs, correlates across your sources, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a hedged verdict with a recommended action, typically in under two minutes. A human on your team approves any containment before it runs.",
+    "lede": "OwlSOC connects to Microsoft Sentinel read-only over OAuth, then triages and investigates every incident it raises. For each one it pulls the relevant logs, correlates across your sources, resolves the affected entities and maps the activity to MITRE ATT&CK. It returns a hedged verdict with a recommended action, typically in under two minutes. A human on your team approves any containment before it runs.",
     "sections": [
       {
         "h2": "How OwlSOC connects to Microsoft Sentinel",
@@ -1245,7 +1422,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "What OwlSOC does with each Sentinel incident",
         "paragraphs": [
           "Every incident gets two layers of work. First, standard deterministic triage runs on every alert and scores it, with no calibrated confidence. Then the AI investigation, included in the paid tiers, does the work an analyst would: it pulls the relevant logs from Sentinel and your other connected sources, correlates the signals, and resolves the user, device, and network entities involved.",
-          "The output reads like an analyst's write-up, not a raw alert. You get a chronological, evidence-linked timeline, MITRE ATT&CK technique mapping, the resolved affected entities, and a plain-language verdict with a recommended next action. The verdict is hedged on purpose: likely true positive, likely false positive, or uncertain and flagged for review. The AI investigation also carries a calibrated confidence figure and a root-cause narrative."
+          "The output reads like an analyst's write-up, not a raw alert. You get a chronological, evidence-linked timeline, MITRE ATT&CK technique mapping, the resolved affected entities, and a plain-language verdict with a recommended next action. OwlSOC never returns a confirmed verdict: only likely true positive, likely false positive, or uncertain and flagged for review. The AI investigation also carries a calibrated confidence figure and a root-cause narrative."
         ],
         "bullets": [
           "Pulls and correlates the logs behind the incident, across sources",
@@ -1259,7 +1436,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "Every claim links back to the Sentinel console",
         "paragraphs": [
           "The timeline is evidence-linked. Each line cites the source log or pivot ID it came from, and those IDs trace back to the original record in the Sentinel console. Your analyst can click through from any claim in the verdict to the exact log line that supports it, then disagree with it if the evidence does not hold up.",
-          "That matters because an investigation you cannot check is just another alert. OwlSOC shows its working so your team keeps full ownership of the decision."
+          "An investigation you cannot check is just another alert. OwlSOC shows its working, so your team keeps full ownership of the decision."
         ]
       },
       {
@@ -1327,7 +1504,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "label": "SOC 2: what your auditor actually samples",
         "href": "/blog/soc-2-alert-triage-evidence/"
       }
-    ]
+    ],
+    "updated": "2026-12-07"
   },
   "microsoft-defender": {
     "slug": "microsoft-defender",
@@ -1361,14 +1539,14 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Verdicts you can check, not just trust",
         "paragraphs": [
-          "Every case gets standard deterministic triage: a score and a one-line summary on each alert. The AI investigation — a calibrated confidence percentage, a root-cause narrative, alternative hypotheses and the verdict — is a separate step included in the paid tiers.",
+          "Every case gets standard deterministic triage: a score and a one-line summary on each alert. The AI investigation is a separate step included in the paid tiers, and it adds a calibrated confidence percentage, a root-cause narrative, alternative hypotheses and the verdict.",
           "Verdicts are hedged on purpose. OwlSOC returns likely true positive, likely false positive, or uncertain — needs review. There is no green tick that says confirmed. Ambiguous cases are flagged for review rather than miscalled, and because the timeline is fully sourced, your team can disagree with any conclusion and see exactly why OwlSOC reached it."
         ]
       },
       {
         "h2": "Containment stays under your control",
         "paragraphs": [
-          "OwlSOC does not act on your tenant by itself. It investigates and recommends; a human approves. For a confirmed phishing-driven compromise it might recommend revoking the session and blocking the indicator — but those actions only execute through a write connector after someone on your team approves the specific action, and only if you have granted the write scope. The API enforces this regardless of what the portal shows.",
+          "OwlSOC does not act on your tenant by itself. It investigates and recommends; a human approves. For a suspected phishing-driven compromise it might recommend revoking the session and blocking the indicator. Those actions only execute through a write connector after someone on your team approves the specific action, and only if you have granted the write scope. The API enforces this regardless of what the portal shows.",
           "By default OwlSOC connects read-only. Every recommended and approved action is logged in an action trail; reversible actions can be undone, and the few that cannot are flagged before approval."
         ]
       },
@@ -1429,7 +1607,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "label": "How we test OwlSOC, including the bar we fail",
         "href": "/blog/how-we-test-our-ai-soc/"
       }
-    ]
+    ],
+    "updated": "2026-12-07"
   },
   "aws-security-hub": {
     "slug": "aws-security-hub",
@@ -1462,7 +1641,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Verdict, then human-approved containment",
         "paragraphs": [
-          "OwlSOC investigates and recommends; a human approves. For a Security Hub finding it will tell you what it thinks happened, how confident it is, and the action it would take, but it does not act on its own.",
+          "For a Security Hub finding, OwlSOC tells you what it thinks happened, how confident it is, and the action it would take. Nothing runs until someone on your team approves it.",
           "Containment is human-approval-gated and write-grant-gated. An action only runs after someone on your team approves the specific action, and only on the write scopes you have granted. Everything is logged. Reversible actions can be undone; the few that cannot are flagged before you approve. By default OwlSOC is read-only and takes no action at all."
         ]
       },
@@ -1481,7 +1660,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What you get and how it runs",
         "paragraphs": [
-          "The output is built to be checked, not trusted blindly. Your team can open any line of the timeline and see the exact log or finding behind it, disagree with the verdict, and follow the reasoning in the client portal. OwlSOC can also export case reports (incl. PDF) to support your own SOC 2, ISO 27001, or GDPR reporting.",
+          "Your team can open any line of the timeline and see the exact log or finding behind it, disagree with the verdict, and follow the reasoning in the client portal. OwlSOC can also export case reports, including PDF, to support your own SOC 2, ISO 27001, or GDPR reporting.",
           "Setup is light. Connection is read-only by default, there are no agents to install, and most pilots run their first investigations within about 48 hours of access. It starts with a £495, 30-day fully-refundable pilot, then from £495 per month per monitored environment, billed monthly with no minimum term."
         ]
       }
@@ -1521,7 +1700,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "label": "SOC 2: what your auditor actually samples",
         "href": "/blog/soc-2-alert-triage-evidence/"
       }
-    ]
+    ],
+    "updated": "2026-12-07"
   }
 }
 

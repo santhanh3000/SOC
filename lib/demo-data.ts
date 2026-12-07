@@ -64,13 +64,13 @@ export const SAMPLE_ALERTS: SampleAlert[] = [
     severity: 'medium',
     priority: 'P2',
     title: 'Impossible travel for privileged account',
-    oneLiner: 'admin@constellation: London → Singapore in 86 min',
+    oneLiner: 'admin@constellation.io: London → Singapore in 86 min',
     verdict: 'true-positive',
     confidence: 94,
-    confidenceRationale: 'Multiple independent signals converge: the phishing click, the token issuance, and the geographically impossible replay form a coherent AiTM chain with no plausible benign explanation.',
+    confidenceRationale: 'The phishing click, the token issuance and the geographically impossible replay form one coherent AiTM chain, and we found no benign explanation that fits all three.',
     investigatedIn: '01:47',
     summary:
-      'A privileged admin account signed in from London at 11:42 UTC and from Singapore at 13:08 UTC. That journey isn\'t physically possible in 86 minutes. The second session reuses a refresh token issued earlier the same day and bypassed MFA via the existing token. The pattern matches recent adversary-in-the-middle (AiTM) phishing campaigns targeting the Microsoft 365 admin role. Containment recommended.',
+      'A privileged admin account signed in from London at 11:42 UTC and from Singapore at 13:08 UTC. That journey isn\'t physically possible in 86 minutes. The second session replayed a refresh token issued earlier the same day, which let it bypass MFA. The pattern matches recent adversary-in-the-middle (AiTM) phishing campaigns targeting the Microsoft 365 admin role. Containment recommended.',
     rootCauseHypothesis: 'Adversary-in-the-middle phishing campaign captured a refresh token, which was then replayed from a different geography to access the admin account without triggering MFA.',
     timeline: [
       { time: '08:14', kind: 'signal', label: 'Sign-in from London office (10.0.4.22) — MFA satisfied', evidence: 'SigninLogs · CorrelationId 7f3a…' },
@@ -94,7 +94,7 @@ export const SAMPLE_ALERTS: SampleAlert[] = [
     entities: [
       { kind: 'user', name: 'admin@constellation.io', meta: 'Global Administrator · Tier-0' },
       { kind: 'token', name: 'refresh_token · 0xA31F…', meta: 'Issued 11:42 · replayed 13:08' },
-      { kind: 'address', name: '45.77.214.108', meta: 'Singapore · DigitalOcean · first-seen tenant' },
+      { kind: 'address', name: '45.77.214.108', meta: 'Singapore · DigitalOcean · first seen in this tenant' },
       { kind: 'app', name: 'm365-admln.co', meta: 'Lookalike domain · registered 4 days ago' },
     ],
     actions: [
@@ -115,7 +115,7 @@ export const SAMPLE_ALERTS: SampleAlert[] = [
     oneLiner: 'WS-2104 (sarah.kane): base64 PS → credential harvester pattern',
     verdict: 'true-positive',
     confidence: 96,
-    confidenceRationale: 'The decoded payload matches the Atlas-7 TTP cluster with high structural similarity. The execution chain (email → macro → encoded PowerShell → credential harvester) is a well-documented pattern with minimal false-positive surface.',
+    confidenceRationale: 'The decoded payload matches the Atlas-7 TTP cluster with high structural similarity. The execution chain (email → macro → encoded PowerShell → credential harvester) is a well-documented pattern that rarely fires on benign activity.',
     investigatedIn: '01:32',
     summary:
       'Encoded PowerShell was launched by winword.exe on finance workstation WS-2104. The decoded payload is a known credential-harvester pattern that drops a Mimikatz-style helper into %APPDATA% and exfiltrates LSASS-derived material to a hard-coded URL. The user opened a macro-enabled attachment four minutes earlier from a sender impersonating a known supplier. Network containment recommended now; the device can be restored from snapshot afterwards.',
@@ -143,7 +143,7 @@ export const SAMPLE_ALERTS: SampleAlert[] = [
       { kind: 'user',   name: 'sarah.kane@constellation.io', meta: 'Finance · Senior · last sign-in 13:54' },
       { kind: 'device', name: 'WS-2104', meta: 'Windows 11 23H2 · last patched 4 days ago' },
       { kind: 'mail',   name: 'msg-id 0x9F3…', meta: 'From supplier-billings@flowsystems.co · subject: Invoice overdue' },
-      { kind: 'address', name: '193.27.x.x', meta: 'Exfil target · seen across 11 unrelated incidents' },
+      { kind: 'address', name: '193.27.x.x', meta: 'Exfil target · flagged in threat intel' },
     ],
     actions: [
       { action: 'Isolate device', target: 'WS-2104', rationale: 'Defender for Endpoint network isolation. Reversible in one click.', requires_approval: true, reversible: true },
@@ -166,7 +166,7 @@ export const SAMPLE_ALERTS: SampleAlert[] = [
     confidenceRationale: 'The ITSM change ticket independently corroborates the download activity. No outbound traffic anomalies observed during or after the window.',
     investigatedIn: '01:18',
     summary:
-      'The activity is explained by an approved compliance audit. A ticket in the customer\'s ITSM (CHG-2026-0418) authorised an audit team to bulk-export the Vendor Contracts library this week. The user, the time window, the library, and the destination all match the change record. No exfil-grade outbound traffic was observed during or after the download. No action required; we\'ve added the context to the alert so future bulk-downloads tied to this change won\'t page anyone.',
+      'The activity is explained by an approved compliance audit. A ticket in the customer\'s ITSM (CHG-2026-0418) authorised an audit team to bulk-export the Vendor Contracts library this week. The user, the time window, the library, and the destination all match the change record. No exfil-grade outbound traffic was observed during or after the download. No action required; we\'ve recommended adding this context to the alert so bulk downloads tied to this change stay suppressed for the next 5 days.',
     rootCauseHypothesis: 'Approved compliance audit (CHG-2026-0418) authorised bulk export of the Vendor Contracts library. All signals match the change record.',
     timeline: [
       { time: '09:02', kind: 'signal', label: 'User signed in from London office IP · MFA satisfied' },
@@ -189,7 +189,7 @@ export const SAMPLE_ALERTS: SampleAlert[] = [
       { kind: 'device', name: 'WS-2104', meta: 'Same device used yesterday for the same library' },
     ],
     actions: [
-      { action: 'Close as false positive', target: 'Sentinel incident', rationale: 'Suppress future bulk-downloads tied to CHG-2026-0418 for the next 5 days.', requires_approval: false, reversible: true },
+      { action: 'Close as false positive', target: 'Sentinel incident', rationale: 'Suppress future bulk-downloads tied to CHG-2026-0418 for the next 5 days.', requires_approval: true, reversible: true },
     ],
     unresolvedQuestions: [],
   },

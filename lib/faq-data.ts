@@ -9,7 +9,7 @@ export type FAQItem = { q: string; a: string; anchor?: string }
 export const FAQS: FAQItem[] = [
   {
     q: 'What is OwlSOC?',
-    a: 'OwlSOC is an AI-powered Security Operations Center (SOC) service that investigates security alerts from Microsoft Sentinel, Microsoft Defender and AWS. When an alert fires, OwlSOC pulls the relevant logs, builds an evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a plain-language verdict with a recommended action, typically in under two minutes, 24/7. A human on your team approves any action before it runs. It connects read-only with no agents to install, and starts with a £495 30-day refundable pilot. In practice it automates alert triage for Microsoft Sentinel, Defender and AWS: every alert is triaged and fully investigated rather than sampled.',
+    a: 'OwlSOC is an AI-powered Security Operations Center (SOC) service that investigates security alerts from Microsoft Sentinel, Microsoft Defender and AWS. When an alert fires, OwlSOC pulls the relevant logs, builds an evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a plain-language verdict — likely true positive, likely false positive, or uncertain — with a recommended action. It does this 24/7, typically in under two minutes. A human on your team approves any action before it runs. It connects read-only with no agents to install, and starts with a £495 30-day refundable pilot. In practice it automates alert triage for Microsoft Sentinel, Defender and AWS: every alert is triaged and fully investigated rather than sampled.',
   },
   {
     q: 'What is an AI SOC?',
@@ -17,7 +17,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'Is OwlSOC an alternative to hiring a SOC team or buying MDR?',
-    a: "Most teams need 24/7 alert coverage; far fewer can justify a 24/7 team on payroll. For many teams, yes. Compared to hiring: a 24/7 in-house SOC team typically costs north of £500k a year fully loaded and takes months to staff; OwlSOC starts at £495 a month and is investigating within days. Compared to traditional MDR: OwlSOC sits on top of the Microsoft and AWS tooling you already run, so there is no migration and no multi-year contract, and your team keeps full visibility into every investigation's reasoning. If you already have analysts, OwlSOC does the first-pass triage so they only handle confirmed incidents.",
+    a: "For many teams, yes. Most need 24/7 alert coverage; far fewer can justify a round-the-clock team on payroll. Compared to hiring: a 24/7 in-house SOC team typically costs north of £500k a year fully loaded and takes months to staff; OwlSOC starts at £495 a month and is investigating within days. Compared to traditional MDR: OwlSOC sits on top of the Microsoft and AWS tooling you already run, so there is no migration and no multi-year contract, and your team keeps full visibility into every investigation's reasoning. If you already have analysts, OwlSOC does the first-pass triage so they only see the alerts that still need a human decision.",
   },
   {
     q: 'Which tools does OwlSOC connect to?',
@@ -25,7 +25,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'How does the 30-day pilot work?',
-    a: "You pay £495 up front, we kick off on a Monday, and within 48 hours of the OAuth grant OwlSOC is investigating live alerts from one environment of your choice. At the end of week 4 we run a joint review. If you don't believe OwlSOC earns its keep, you ask for a refund. By email. No form, no clause about why. We've designed it so saying \"no\" is genuinely easy.",
+    a: "You pay £495 up front, we kick off on a Monday, and within 48 hours of the OAuth grant OwlSOC is investigating live alerts from one environment of your choice. At the end of week 4 we run a joint review. If you don't believe OwlSOC earns its keep, email us and we refund the £495 in full. We don't ask for a form or a reason. We've designed it so saying \"no\" is genuinely easy.",
   },
   {
     q: 'What data does OwlSOC actually access?',
@@ -41,7 +41,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'How do you know it works before I connect it?',
-    a: "Before we touch anyone's tenant, we validate each release against a fixed set of real-world attack scenarios: adversary-in-the-middle token theft, encoded-PowerShell execution, OAuth consent abuse, mass exfiltration, and others. Most reach the expected hedged verdict with a fully sourced timeline, and where a tier falls short of our own bar we publish that too — today the deterministic tier doesn't yet meet our false-positive target, and we say so rather than round it up. It's a defined test set, not a guarantee about your environment, which is exactly why the pilot exists. Thirty days on your own alerts, fully refundable, so the proof sits on your data rather than our slides.",
+    a: "Before we touch anyone's tenant, we run each release against a fixed set of 30 labelled cases: credential stuffing that ends in a successful sign-in, impossible travel on a privileged account, encoded PowerShell launched from an Office process, a high-risk OAuth consent, anomalous data egress, and others. On the latest run the deterministic triage tier escalated all 15 true positives and missed no criticals. It also escalated 2 of 10 false positives, 20% against our own 15% target, so we currently fail that bar. The AI investigation tier has not been run against the set yet, and we publish no accuracy figures for it. The cases are synthetic, so they cannot tell you how OwlSOC behaves on your alerts. The pilot does that: thirty days on your own data, fully refundable.",
   },
   {
     q: 'What if OwlSOC gets an investigation wrong?',
@@ -53,7 +53,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'What happens after the 30-day pilot?',
-    a: "Either you ask for a refund at the week-4 review (one email, no clauses) or you continue on the tier that fits, whether that's Standalone, Core, or Compliance, billed monthly with no minimum term. We don't auto-roll pilots into annual contracts. If you want one for procurement reasons, we'll do that; if you don't, you don't have to.",
+    a: "Either you ask for a refund at the week-4 review (one email, no clauses) or you continue on the tier that fits, whether that's Standalone, Core, or Compliance, billed monthly with no minimum term. We don't auto-roll pilots into annual contracts. If you want one for procurement reasons, we'll do that.",
   },
   {
     q: 'Can I cancel anytime after the pilot?',
@@ -62,6 +62,6 @@ export const FAQS: FAQItem[] = [
   {
     anchor: 'about',
     q: 'Who is behind OwlSOC?',
-    a: "A small, founder-led team with backgrounds in offensive security, detection engineering, and Microsoft and AWS security architecture. We've been on the wrong end of a 4am Slack message ourselves, and built the product we wished we'd had. On the intro call you meet the people building the product, not a sales rep, and we're glad to share our backgrounds and references.",
+    a: "A small, founder-led team with backgrounds in offensive security, detection engineering, and Microsoft and AWS security architecture. We've been the ones woken at 4am by an alert nobody had triaged, and built OwlSOC to take that first pass. On the intro call you meet the people building the product, not a sales rep, and we're glad to share our backgrounds and references.",
   },
 ]

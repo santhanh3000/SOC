@@ -139,6 +139,14 @@ export function Demo() {
               </div>
             </div>
           </div>
+
+          <a
+            href="/alert-playbooks/"
+            className="mt-3 flex items-center justify-between gap-3 panel p-4 text-[12.5px] text-bone-soft hover:border-amber-line hover:text-bone transition-colors"
+          >
+            <span>Triaging one of these by hand? The runbooks have the queries.</span>
+            <span aria-hidden="true" className="text-amber-iris">→</span>
+          </a>
         </div>
 
         {/* Investigation viewer */}

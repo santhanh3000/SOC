@@ -31,8 +31,8 @@ export function FinalCTA() {
 
           <p className="mt-7 mx-auto max-w-[52ch] text-bone-soft text-[16px] sm:text-lg leading-relaxed text-pretty">
             Start with a £495 30-day pilot. We&apos;re typically live in your environment
-            within 48 hours of the OAuth grant, investigating every alert from day one.
-            If it doesn&apos;t earn its keep, ask for it back.
+            within 48 hours of the OAuth grant and investigating every alert from day one.
+            If you want the £495 back at the end, one email is enough.
           </p>
 
           <div className="mt-10 text-left">

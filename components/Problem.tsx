@@ -14,9 +14,9 @@ const PAINS = [
   },
   {
     n: '02',
-    title: 'Attackers do their best work between 2am Saturday and 6am Sunday.',
+    title: 'Your estate is least watched between Friday evening and Monday morning.',
     body:
-      "An overnight token-theft becomes a Monday-morning incident. By the time anyone's looked, the dwell time is already measured in days, not minutes.",
+      "An overnight token-theft becomes a Monday-morning incident. By the time anyone looks, dwell time is already measured in days.",
     stat: '~63h',
     statLabel: 'Fri evening to Mon morning, uncovered',
   },
@@ -82,8 +82,8 @@ export function Problem() {
 
       <div className="mt-16 sm:mt-20 max-w-3xl mx-auto text-center">
         <p className="font-display italic text-2xl sm:text-3xl text-bone-soft text-balance leading-snug">
-          &ldquo;The breach that hurts you isn&apos;t the one you missed.
-          It&apos;s the one you triaged in nine seconds at 4pm on Friday.&rdquo;
+          The alert that becomes a breach is often the one that got nine seconds
+          at 4pm on a Friday.
         </p>
       </div>
     </Section>
