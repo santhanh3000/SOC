@@ -51,7 +51,7 @@ export function Comparison() {
           <span className="text-bone-muted italic font-display">Most teams talk themselves out of the right one.</span>
         </>
       }
-      intro="OwlSOC is built for the team that already runs Sentinel, Defender, or AWS and wants the depth and coverage of a 24/7 SOC team, without the cost, the migration, or the multi-year contract."
+      intro="OwlSOC is built for the team that already runs Microsoft Sentinel or AWS Security Hub and wants the depth and coverage of a 24/7 SOC team, without the cost, the migration, or the multi-year contract."
     >
       {/* Honest comparison, as a real table: cleanly machine-extractable */}
       <motion.div

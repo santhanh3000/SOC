@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
+  "redirects": [
+    { "source": "/blog/how-we-test-our-ai-soc", "destination": "/evaluation/", "permanent": true },
+    { "source": "/blog/how-we-test-our-ai-soc/", "destination": "/evaluation/", "permanent": true },
+    { "source": "/blog/autonomous-soc-human-approval", "destination": "/is-an-autonomous-soc-safe/", "permanent": true },
+    { "source": "/blog/autonomous-soc-human-approval/", "destination": "/is-an-autonomous-soc-safe/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(owlsoc-tour.mp4|owlsoc-tour-poster.jpg|owlsoc-og-card.png|icon-192.png|icon-512.png)",

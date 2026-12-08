@@ -10,9 +10,9 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "slug": "about",
     "eyebrow": "About",
     "metaTitle": "About OwlSOC — a UK AI SOC for Sentinel & AWS",
-    "metaDescription": "OwlSOC (owl + SOC, for Security Operations Centre) is a UK-based AI SOC that investigates every Sentinel, Defender and AWS alert. Who we are and what we build.",
+    "metaDescription": "OwlSOC (owl + SOC, for Security Operations Centre) is a UK-based AI SOC that investigates every Microsoft Sentinel and AWS Security Hub alert. Who we are.",
     "h1": "About OwlSOC",
-    "lede": "OwlSOC is a UK-based AI SOC: it investigates every alert from Microsoft Sentinel, Microsoft Defender and AWS Security Hub, and hands your team a sourced verdict with a recommended action. The name is \"owl\" plus SOC, as in Security Operations Centre. We are a small, founder-led team, and this page is the plain account of who we are and what we build.",
+    "lede": "OwlSOC is a UK-based AI SOC: it investigates every alert from Microsoft Sentinel and AWS Security Hub, including the Microsoft Defender alerts Sentinel collects, and hands your team a sourced verdict with a recommended action. The name is \"owl\" plus SOC, as in Security Operations Centre. We are a small, founder-led team, and this page is the plain account of who we are and what we build.",
     "sections": [
       {
         "h2": "What OwlSOC is",
@@ -68,7 +68,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "How is OwlSOC spelled?",
-        "a": "OwlSOC — one word, with SOC in capitals, as in Security Operations Center. It is sometimes written as \"Owl SOC\", which refers to the same product. The website is owlsoc.com and enquiries go to info@owlsoc.com."
+        "a": "OwlSOC is one word, with SOC in capitals, as in Security Operations Centre. It is sometimes written as \"Owl SOC\", which refers to the same product. The website is owlsoc.com and enquiries go to info@owlsoc.com."
       },
       {
         "q": "Who is behind OwlSOC?",
@@ -273,10 +273,10 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   "microsoft-security-copilot-alternative": {
     "slug": "microsoft-security-copilot-alternative",
     "eyebrow": "Comparison",
-    "metaTitle": "A Microsoft Security Copilot Alternative | OwlSOC",
-    "metaDescription": "A Microsoft Security Copilot alternative: OwlSOC investigates every alert on its own, with published pricing, UK/EU data residency and read-only access.",
-    "h1": "Looking for a Microsoft Security Copilot alternative?",
-    "lede": "Microsoft Security Copilot and OwlSOC both bring AI to security operations, but they are different shapes. Copilot is an assistant an analyst prompts for help across Microsoft's security products. OwlSOC is an AI SOC that investigates every alert on its own and hands you a sourced verdict. If you want investigation that happens without prompting, with published pricing and UK/EU data residency, here is an honest comparison.",
+    "metaTitle": "Microsoft Security Copilot Alternative: an AI SOC | OwlSOC",
+    "metaDescription": "Microsoft Security Copilot (Copilot for Security) alternative: OwlSOC investigates every Sentinel and AWS alert unprompted. Read-only, published prices.",
+    "h1": "A Microsoft Security Copilot alternative that investigates every alert",
+    "lede": "If you are weighing alternatives to Microsoft Security Copilot (also known as Microsoft Copilot for Security), start with who does the investigating. Copilot is an assistant an analyst prompts for help across Microsoft's security products. OwlSOC is an AI SOC: it investigates every alert from Microsoft Sentinel and AWS Security Hub without being asked, and hands your team a hedged, sourced verdict. Below is how the two compare on scope, pricing and data handling, and where Copilot may be the better choice.",
     "sections": [
       {
         "h2": "What Microsoft Security Copilot is",
@@ -300,7 +300,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "bullets": [
           "Interaction: Copilot is prompted by an analyst; OwlSOC investigates every alert without being asked.",
           "Coverage: Copilot helps with the incident in front of a person; OwlSOC investigates all of them, including the 3am alert nobody is awake for.",
-          "Scope: Copilot is Microsoft-centric; OwlSOC investigates alerts from Microsoft Sentinel, Microsoft Defender and AWS Security Hub.",
+          "Scope: Copilot is Microsoft-centric; OwlSOC investigates alerts from Microsoft Sentinel and AWS Security Hub, including Defender alerts that reach Sentinel through the Defender XDR data connector.",
           "Pricing: OwlSOC publishes its prices, from £495 per environment per month; evaluate Copilot on its current Microsoft licensing terms.",
           "Data: OwlSOC connects read-only by default, offers UK/EU data residency, and does not train models on your data."
         ]
@@ -1068,7 +1068,15 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "Checking it on your own alerts",
         "paragraphs": [
           "The pilot is the test that counts. OwlSOC runs read-only against one of your environments for 30 days at £495, refunded in full on request. Every verdict is hedged and every claim in a timeline cites its source log, so your team can check the reasoning case by case and disagree with it.",
-          "If you are comparing vendors, the same questions work on any of them: ask for the labelled set, ask which bars were fixed before the run, and ask which cases failed."
+          "If you are comparing vendors, the same questions work on any of them: ask for the labelled set, ask which bars were fixed before the run, and ask which cases failed.",
+          "You can also run a smaller version of this test yourself on any AI triage tool:"
+        ],
+        "bullets": [
+          "Start with two weeks of alerts your team has already dispositioned. Their outcomes are your ground truth.",
+          "For each alert, record what your team concluded and what the tool concluded. Agreement with your own analysts tells you more than any vendor accuracy figure.",
+          "Count the disagreements in each direction separately. A tool that escalates everything has a different problem from one that misses attacks. A single accuracy figure hides which one you have.",
+          "Note how many alerts came back uncertain and read two of them. If none did, ask what happened to the alerts where the evidence was thin.",
+          "Trace one claim in each verdict back to its source log. If you cannot check the reasoning, you are being asked to trust a score."
         ]
       }
     ],
@@ -1092,12 +1100,16 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "q": "How fast is OwlSOC's triage verdict?",
         "a": "On the evaluation set, the deterministic triage verdict took 43 ms at the median and 56 ms at the 95th percentile. The AI investigation, which pulls the surrounding logs and writes up the case, typically completes in minutes. It has not been timed end to end, so no figure is published for it."
+      },
+      {
+        "q": "Can you tell whether an AI SOC works before connecting it?",
+        "a": "Only partly, because a fixed test set says nothing about your own alert mix. Before connecting anything, check whether the vendor publishes its labelled test set with pass marks fixed before the run, whether it can show you a case its tool got wrong, and whether every verdict traces back to a source log. Then test it on your own alerts. OwlSOC's pilot runs read-only against one of your environments for 30 days at £495, refunded in full on request."
       }
     ],
     "related": [
       {
-        "label": "How we test OwlSOC (the full write-up)",
-        "href": "/blog/how-we-test-our-ai-soc/"
+        "label": "Impossible travel alert runbook",
+        "href": "/impossible-travel-alert/"
       },
       {
         "label": "Is an autonomous SOC safe?",
@@ -1138,6 +1150,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "bullets": [
           "Low blast radius, safe to automate: reading logs, correlating, writing a verdict, opening a case.",
           "High blast radius, needs a human: isolating a device, disabling an account, revoking sessions, blocking at the edge.",
+          "Never safe to automate: closing a case as benign without a person ever seeing it. Nobody reviews that decision afterwards.",
           "The test for any action: if it fired right now on a false positive, what breaks, and how fast can you reverse it?"
         ]
       },
@@ -1166,7 +1179,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
           "Is every action scoped to permissions I explicitly grant, and enforced server-side?",
           "Which actions are reversible, and how do I undo one?",
           "Is there a complete, exportable audit trail of what it did and why?",
-          "When it is unsure, does it act anyway or flag for review?"
+          "When it is unsure, does it act anyway or flag for review?",
+          "Can you show me an investigation where the tool was wrong, and what would have happened if it had been allowed to act?"
         ]
       },
       {
@@ -1197,6 +1211,10 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "q": "Is OwlSOC an autonomous SOC?",
         "a": "OwlSOC is autonomous at investigation and human-approved at action. It triages and investigates every alert on its own and returns a sourced verdict, but it does not contain threats by itself: a human approves any action, execution is write-grant-gated, and the default connection is read-only. It is deliberately not autonomous at the point where autonomy carries real-world risk."
+      },
+      {
+        "q": "Is read-only access enough to investigate an alert?",
+        "a": "Yes. Investigating an alert is a reading job: the alert itself, the surrounding logs, and the identity, device and network signals needed to reconstruct what happened. All of that is available with read-only access. Write access is only needed to change something, and that is the step a person should approve anyway. You can grant it later and limit it to specific scopes."
       }
     ],
     "related": [
@@ -1209,8 +1227,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/ai-soc-vs-mdr/"
       },
       {
-        "label": "Why we gave our AI SOC no write access",
-        "href": "/blog/autonomous-soc-human-approval/"
+        "label": "AI SOC vs SOAR",
+        "href": "/ai-soc-vs-soar/"
       },
       {
         "label": "How we evaluate OwlSOC",
@@ -1222,10 +1240,10 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   "ai-soc-pricing": {
     "slug": "ai-soc-pricing",
     "eyebrow": "Pricing",
-    "metaTitle": "How Much Does an AI SOC Cost? Pricing Guide | OwlSOC",
-    "metaDescription": "Most AI SOC vendors hide pricing behind a demo. An honest map of how AI SOC and MDR tools charge, and exactly what OwlSOC costs per environment.",
+    "metaTitle": "AI SOC Pricing: How It's Charged and What It Costs | OwlSOC",
+    "metaDescription": "AI SOC pricing explained: per-alert, per-endpoint and per-environment models, what drives cost, and OwlSOC's prices, from £495 per environment a month.",
     "h1": "How much does an AI SOC cost?",
-    "lede": "Most AI SOC vendors will not show you a price until you have sat through a demo. That makes the category hard to compare and easy to overspend in. Here is an honest map of how these tools actually charge, what drives the number, and exactly what OwlSOC costs — published, because we think you should be able to see it before you talk to us.",
+    "lede": "Most AI SOC vendors will not show you a price until you have sat through a demo. That makes AI SOC pricing hard to compare and easy to overspend on. This page covers the pricing models you will meet, what drives the cost, and what OwlSOC charges: £495, £1,495 or £2,995 per monitored environment per month, billed monthly with no minimum term. We publish it so you can see the number before you talk to us.",
     "sections": [
       {
         "h2": "Why AI SOC pricing is hard to compare",
@@ -1316,9 +1334,9 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "slug": "uk-ai-soc",
     "eyebrow": "UK & data residency",
     "metaTitle": "UK AI SOC with UK/EU Data Residency | OwlSOC",
-    "metaDescription": "A UK-based AI SOC for Microsoft Sentinel, Defender and AWS, with UK/EU data residency and no model training. What that means for UK GDPR and procurement.",
+    "metaDescription": "A UK-based AI SOC for Microsoft Sentinel and AWS Security Hub, with UK/EU data residency and no model training. What it means for UK GDPR and procurement.",
     "h1": "A UK-based AI SOC, with UK/EU data residency",
-    "lede": "OwlSOC is a UK-based, founder-led AI SOC that investigates alerts from Microsoft Sentinel, Microsoft Defender and AWS. Data stays in the UK or EU, access is read-only by default, and we do not train models on your data. If your security or procurement team cares where alerts are processed and by whom, here is exactly how OwlSOC handles it.",
+    "lede": "OwlSOC is a UK-based, founder-led AI SOC that investigates alerts from Microsoft Sentinel and AWS Security Hub, including the Microsoft Defender alerts Sentinel collects. Data stays in the UK or EU, access is read-only by default, and we do not train models on your data. If your security or procurement team cares where alerts are processed and by whom, here is exactly how OwlSOC handles it.",
     "sections": [
       {
         "h2": "Why residency and location matter",
@@ -1365,7 +1383,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "faqs": [
       {
         "q": "Is OwlSOC UK-based?",
-        "a": "Yes. OwlSOC is a UK-based, founder-led team, and it processes alert data in the UK or EU. It investigates alerts from Microsoft Sentinel, Microsoft Defender and AWS Security Hub for UK and EU organisations."
+        "a": "Yes. OwlSOC is a UK-based, founder-led team, and it processes alert data in the UK or EU. It investigates alerts from Microsoft Sentinel and AWS Security Hub, including the Microsoft Defender alerts Sentinel collects, for UK and EU organisations."
       },
       {
         "q": "Where is my data stored?",
@@ -1408,9 +1426,9 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "slug": "ai-soc",
     "eyebrow": "AI SOC",
     "metaTitle": "What Is an AI SOC? Definition & How It Works | OwlSOC",
-    "metaDescription": "An AI SOC triages and investigates every alert at machine speed; a human approves any action. What it is, how it differs from a traditional SOC, and its limits.",
+    "metaDescription": "An AI SOC (AI security operations centre) investigates every alert, typically in minutes, and a human approves any action. How it works, and its limits.",
     "h1": "What is an AI SOC?",
-    "lede": "An AI SOC is a security operations capability that uses AI to triage and investigate every security alert at machine speed, then hands a human a clear verdict and a recommended action to approve. The AI does the investigation work; a person stays in control of anything that changes your environment.",
+    "lede": "An AI SOC (AI security operations centre) uses AI to triage and investigate every security alert, typically in minutes, then hands your team a hedged verdict and a recommended action to approve. The AI does the investigation work; a person stays in control of anything that changes your environment.",
     "sections": [
       {
         "h2": "AI SOC, defined",
@@ -1472,7 +1490,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "faqs": [
       {
         "q": "What is an AI SOC?",
-        "a": "An AI SOC is a security operations capability that uses AI to triage and investigate security alerts at machine speed — correlating logs, building an evidence-linked timeline, mapping MITRE ATT&CK, and returning a hedged verdict with a recommended action. Every alert gets a full investigation in minutes, day or night. A human approves any action before it touches your environment."
+        "a": "An AI SOC is a security operations capability that uses AI to triage and investigate security alerts. It correlates logs, builds an evidence-linked timeline, maps the activity to MITRE ATT&CK and returns a hedged verdict with a recommended action. Every alert gets a full investigation, typically in minutes, day or night. A human approves any action before it touches your environment."
       },
       {
         "q": "Is an AI SOC the same as MDR?",
@@ -1509,8 +1527,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/microsoft-sentinel/"
       },
       {
-        "label": "Why we gave our AI SOC no write access",
-        "href": "/blog/autonomous-soc-human-approval/"
+        "label": "Is an autonomous SOC safe?",
+        "href": "/is-an-autonomous-soc-safe/"
       },
       {
         "label": "AI SOC vs SOAR",
@@ -1526,16 +1544,23 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   "ai-soc-vs-mdr": {
     "slug": "ai-soc-vs-mdr",
     "eyebrow": "Comparison",
-    "metaTitle": "AI SOC vs MDR: Coverage, Transparency and Cost | OwlSOC",
-    "metaDescription": "AI SOC vs MDR: coverage, latency, transparency, where it runs, who approves actions, and cost. An honest MDR alternative for Sentinel, Defender and AWS.",
+    "metaTitle": "AI SOC vs MDR vs SOC: How the Three Differ | OwlSOC",
+    "metaDescription": "AI SOC vs MDR vs an in-house SOC: alert coverage, SLAs, what you can see, who approves actions, and cost. For teams on Microsoft Sentinel or AWS.",
     "h1": "AI SOC vs MDR: how the two models differ",
-    "lede": "An AI SOC investigates every alert in minutes on top of the security tools you already run; traditional MDR pairs human analysts with a managed platform, often triaging a sample under an SLA. The right choice depends on whether you want full coverage and visible reasoning on your existing Sentinel, Defender or AWS estate, or a mature, human-led service you outsource end to end.",
+    "lede": "You can have alerts investigated by your own SOC team, by a managed detection and response (MDR) provider, or by an AI SOC. An AI SOC investigates every alert on top of the security tools you already run, typically in minutes. Traditional MDR pairs human analysts with a managed platform, often triaging a sample under an SLA. The right choice depends on whether you can staff a 24/7 rota yourself, want a human-led service you outsource end to end, or want full coverage and visible reasoning on your existing Sentinel or AWS estate.",
     "sections": [
       {
         "h2": "What each model is",
         "paragraphs": [
           "MDR (Managed Detection and Response) is a mature, human-led service. A provider runs a SOC for you: analysts, often a managed detection platform, defined SLAs, and a contract. It has been the default outsourced-security answer for years.",
           "An AI SOC is a different shape. OwlSOC connects read-only to the tooling you already run and investigates the alerts it produces. When an alert fires, it pulls the relevant logs, builds an evidence-linked timeline, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in minutes, 24/7. It investigates and recommends; a human on your team approves any action before it runs."
+        ]
+      },
+      {
+        "h2": "MDR vs SOC: what the two terms mean",
+        "paragraphs": [
+          "A SOC (security operations centre) is the function that watches your alerts, investigates them and coordinates the response: people, process and tooling. You can staff it in-house with your own analysts, or buy it as a service, and MDR is one of the most common ways to buy it. An MDR provider runs that function for you under an SLA and a contract.",
+          "So MDR vs SOC is mostly a build-or-buy decision. An in-house SOC keeps the context and the decisions with people who know your estate, but genuine 24/7 cover means five or more analysts on a rota plus a lead, and months of hiring. MDR gets you a staffed service sooner, with less visibility into how each alert was handled and usually a longer contract. An AI SOC sits between the two: it does the investigation on every alert on top of your existing tools, and your own team makes the decisions."
         ]
       },
       {
@@ -1555,6 +1580,20 @@ export const SEO_PAGES: Record<string, SeoPage> = {
           "Coverage: every alert investigated vs sampled or SLA-queued",
           "Latency: typically in minutes, 24/7 vs varies by SLA and analyst availability",
           "Transparency: source-linked reasoning you can audit vs summary-level findings"
+        ]
+      },
+      {
+        "h2": "Comparing MDR SLAs",
+        "paragraphs": [
+          "MDR providers can quote similar response times while measuring different things, so read each SLA's definitions before comparing the headline numbers. The points below are where providers tend to differ.",
+          "OwlSOC has no analysts on shift, so compare it on what happens to each alert. It investigates alerts as they arrive, typically in minutes, and sends case alerts to your team by email. Any response action waits for a person on your team to approve it."
+        ],
+        "bullets": [
+          "The clock: whether it stops at acknowledgement, at triage complete, or when you are notified",
+          "Severity scope: which severities the SLA covers, and what happens to low and informational alerts",
+          "Hours: whether the SLA applies 24/7 or only in business hours",
+          "Response: whether it means a notification to you or an action the provider takes in your environment",
+          "Evidence: what arrives with each notification, and whether you can see how the alert was investigated"
         ]
       },
       {
@@ -1652,7 +1691,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What an AI SOC does instead",
         "paragraphs": [
-          "An AI SOC does the first-pass triage and investigation work at machine speed, on top of the tooling you already run. OwlSOC connects read-only by default to Microsoft Sentinel and AWS Security Hub, with no agents to install. Microsoft Defender alerts are covered once they reach your Sentinel workspace. Deterministic triage scores every alert as it fires. The AI investigation step then pulls the relevant logs, builds an evidence-linked timeline where every claim cites a source log or pivot ID, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in minutes, 24/7.",
+          "An AI SOC does the first-pass triage and investigation work on top of the tooling you already run. OwlSOC connects read-only by default to Microsoft Sentinel and AWS Security Hub, with no agents to install. Microsoft Defender alerts are covered once they reach your Sentinel workspace. Deterministic triage scores every alert as it fires. The AI investigation step then pulls the relevant logs, builds an evidence-linked timeline where every claim cites a source log or pivot ID, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in minutes, 24/7.",
           "Verdicts are hedged on purpose: likely true positive, likely false positive, or uncertain and needs review. The AI investigation, which carries the calibrated confidence and the root-cause narrative, is a separate step included in the paid tiers, not the base output. OwlSOC investigates and recommends; a human on your team approves any action before it runs, and execution is write-grant-gated. It is not autonomous."
         ]
       },
@@ -1729,10 +1768,10 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   "microsoft-sentinel": {
     "slug": "microsoft-sentinel",
     "eyebrow": "Use case",
-    "metaTitle": "Automate Microsoft Sentinel Alert Triage | OwlSOC",
-    "metaDescription": "AI triage and investigation for Microsoft Sentinel incidents. Read-only OAuth, MITRE ATT&CK mapping, evidence-linked verdicts, human-approved containment.",
+    "metaTitle": "Microsoft Sentinel Alert Triage Automation | OwlSOC",
+    "metaDescription": "Automate Microsoft Sentinel alert triage. OwlSOC connects read-only, investigates every alert and returns a hedged, sourced verdict. You approve actions.",
     "h1": "Automate Microsoft Sentinel alert triage with OwlSOC",
-    "lede": "OwlSOC connects to Microsoft Sentinel read-only over OAuth, then triages and investigates every incident it raises. For each one it pulls the relevant logs, correlates across your sources, resolves the affected entities and maps the activity to MITRE ATT&CK. It returns a hedged verdict with a recommended action, typically in minutes. A human on your team approves any containment before it runs.",
+    "lede": "OwlSOC automates alert triage for Microsoft Sentinel. It connects read-only over OAuth, reads every alert Sentinel writes to the SecurityAlert table, and triages and investigates each one. For each alert it pulls the relevant logs, correlates across your sources, resolves the affected entities and maps the activity to MITRE ATT&CK. It returns a hedged verdict with a recommended action, typically in minutes. A human on your team approves any containment before it runs.",
     "sections": [
       {
         "h2": "How OwlSOC connects to Microsoft Sentinel",
@@ -1748,13 +1787,13 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         ]
       },
       {
-        "h2": "What OwlSOC does with each Sentinel incident",
+        "h2": "What OwlSOC does with each Sentinel alert",
         "paragraphs": [
-          "Every incident gets two layers of work. First, standard deterministic triage runs on every alert and scores it, with no calibrated confidence. Then the AI investigation, included in the paid tiers, does the work an analyst would: it pulls the relevant logs from Sentinel and your other connected sources, correlates the signals, and resolves the user, device, and network entities involved.",
+          "Every alert gets two layers of work. First, standard deterministic triage scores it, with no calibrated confidence. Then the AI investigation, included in the paid tiers, does the work an analyst would: it pulls the relevant logs from Sentinel and your other connected sources, correlates the signals, and resolves the user, device, and network entities involved.",
           "The output reads like an analyst's write-up, not a raw alert. You get a chronological, evidence-linked timeline, MITRE ATT&CK technique mapping, the resolved affected entities, and a plain-language verdict with a recommended next action. OwlSOC never returns a confirmed verdict: only likely true positive, likely false positive, or uncertain and flagged for review. The AI investigation also carries a calibrated confidence figure and a root-cause narrative."
         ],
         "bullets": [
-          "Pulls and correlates the logs behind the incident, across sources",
+          "Pulls and correlates the logs behind the alert, across sources",
           "Resolves affected users, devices, and network entities",
           "Maps observed activity to MITRE ATT&CK techniques",
           "Hedged verdict plus a recommended action, typically in minutes",
@@ -1778,7 +1817,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "For a team drowning in Sentinel alerts",
         "paragraphs": [
-          "A mid-sized estate can fire hundreds of Sentinel incidents a day. Most are noise, a few are not, and a small team cannot fully investigate all of them, so alerts get a nine-second glance or a place in a queue. OwlSOC investigates every one to the same depth, so triage stops being a sampling exercise.",
+          "A mid-sized estate can fire hundreds of Sentinel alerts a day. Most are noise, a few are not, and a small team cannot fully investigate all of them, so alerts get a nine-second glance or a place in a queue. OwlSOC investigates every one to the same depth, so triage stops being a sampling exercise.",
           "If you already have analysts, OwlSOC does the first-pass investigation and hands them a sourced write-up, so they spend their time on the cases that warrant a human rather than on clearing the queue. It sits on top of the Sentinel you already run, so there is no migration."
         ]
       },
@@ -1796,8 +1835,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "a": "Over OAuth, through an Entra app registration you create with the read-only Log Analytics Reader or Microsoft Sentinel Reader role on your workspace. OwlSOC reads the SecurityAlert table, plus SigninLogs for context. There are no agents to install and nothing in your traffic path. Most environments are investigating live alerts within roughly 48 hours of access being approved."
       },
       {
-        "q": "Does OwlSOC investigate every Sentinel incident or just a sample?",
-        "a": "Every incident. Standard deterministic triage scores every alert, and the AI investigation, included in the paid tiers, runs a full investigation on each one: pulling the relevant logs, correlating across sources, resolving entities, mapping MITRE ATT&CK, and returning a hedged verdict, typically in minutes, 24/7."
+        "q": "Does OwlSOC investigate every Sentinel alert or just a sample?",
+        "a": "Every alert. Standard deterministic triage scores every alert, and the AI investigation, included in the paid tiers, runs a full investigation on each one: pulling the relevant logs, correlating across sources, resolving entities, mapping MITRE ATT&CK, and returning a hedged verdict, typically in minutes, 24/7."
       },
       {
         "q": "Can OwlSOC contain a threat in Sentinel automatically?",
@@ -1933,8 +1972,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/ai-soc/"
       },
       {
-        "label": "How we test OwlSOC, including the bar we fail",
-        "href": "/blog/how-we-test-our-ai-soc/"
+        "label": "OwlSOC evaluation results, including the bar we fail",
+        "href": "/evaluation/"
       }
     ],
     "dateModified": "2026-12-08"
@@ -2047,6 +2086,8 @@ export function seoMetadata(slug: string): Metadata {
       title: p.metaTitle,
       description: p.metaDescription,
       url: path,
+      siteName: 'OwlSOC',
+      locale: 'en_GB',
       // Evergreen reference pages, not dated posts — 'website', not 'article'.
       type: 'website',
       images: [{ url: BRAND.ogCard, width: BRAND.ogCardWidth, height: BRAND.ogCardHeight, alt: p.h1 }],

@@ -6,6 +6,8 @@ export const metadata = {
   alternates: { canonical: '/terms/' },
   openGraph: {
     url: '/terms/',
+    siteName: 'OwlSOC',
+    locale: 'en_GB',
     title: 'Terms of service | OwlSOC',
     description: 'The terms that apply when you use OwlSOC.',
   },

@@ -10,6 +10,7 @@ const PROMISES = [
     body:
       "OwlSOC recommends; humans approve. Nothing reaches your environment unless someone on your team gives the green light, and only inside the write scope you've granted. Reversible actions undo in one click; the few that can't be reversed are flagged and need an explicit extra confirmation.",
     proof: ['Human-in-the-loop on every action', 'One-click undo on reversible actions', 'Non-reversible actions clearly flagged', 'Full audit trail on every action'],
+    link: { href: '/is-an-autonomous-soc-safe/', label: 'Is an autonomous SOC safe?' },
   },
   {
     title: 'Your logs are not training data.',
@@ -20,7 +21,7 @@ const PROMISES = [
   {
     title: 'No rip-and-replace.',
     body:
-      "OwlSOC sits on top of the Sentinel, Defender, and AWS tooling you already pay for. No agents pushed to endpoints. Nothing in your traffic path. You can switch us off in an hour.",
+      "OwlSOC sits on top of the Microsoft Sentinel and AWS Security Hub tooling you already pay for, including the Defender alerts Sentinel collects. No agents pushed to endpoints. Nothing in your traffic path. You can switch us off in an hour.",
     proof: ['Sits on existing stack', 'No endpoint agents', 'Off in under an hour, end of contract or not'],
   },
   {
@@ -60,6 +61,11 @@ export function Trust() {
                 <p className="mt-3 text-bone-soft text-[14.5px] leading-relaxed text-pretty">
                   {p.body}
                 </p>
+                {p.link && (
+                  <a href={p.link.href} className="mt-3 inline-block text-[14px] text-amber-iris link-underline">
+                    {p.link.label}
+                  </a>
+                )}
                 <ul className="mt-5 pt-5 border-t border-ink-border space-y-1.5">
                   {p.proof.map((q) => (
                     <li key={q} className="flex items-start gap-2 font-mono text-[11.5px] text-bone-muted">

@@ -6,6 +6,8 @@ export const metadata = {
   alternates: { canonical: '/privacy/' },
   openGraph: {
     url: '/privacy/',
+    siteName: 'OwlSOC',
+    locale: 'en_GB',
     title: 'Privacy policy | OwlSOC',
     description: 'How OwlSOC collects, uses, and protects your information.',
   },

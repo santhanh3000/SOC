@@ -74,8 +74,10 @@ export function ArticlePage({
       }
     : {
         '@context': 'https://schema.org',
-        '@type': 'WebPage',
+        '@type': slug === 'about' ? 'AboutPage' : 'WebPage',
         '@id': `${pageUrl}#webpage`,
+        // The About page describes the company: point it at the Organization node.
+        ...(slug === 'about' ? { mainEntity: { '@id': `${SITE_URL}/#organization` } } : {}),
         url: pageUrl,
         name: h1,
         description: lede,

@@ -26,7 +26,7 @@ export const ORGANIZATION_JSONLD = {
   // The decisive signal is still sameAs — add real profile URLs the day they exist.
   alternateName: 'Owl SOC',
   disambiguatingDescription:
-    'OwlSOC — from "owl" and SOC, meaning Security Operations Center (Centre) — is a UK-based AI SOC service for Microsoft Sentinel, Microsoft Defender and AWS Security Hub. Spelled OwlSOC, with SOC as in Security Operations Center.',
+    'OwlSOC is a UK-based AI SOC service for Microsoft Sentinel and AWS Security Hub. The name joins "owl" and SOC (Security Operations Centre). It is written as one word with SOC in capitals.',
   // Topics the entity is known for. Ties the brand to the category queries it should win
   // ("AI SOC for Sentinel") rather than leaving the name to be read in isolation.
   knowsAbout: [
@@ -41,7 +41,7 @@ export const ORGANIZATION_JSONLD = {
   logo: `${SITE_URL}/icon-512.png`,
   email: CONTACT_EMAIL,
   description:
-    'OwlSOC (owl + SOC, for Security Operations Center) is a UK-based AI Security Operations Center as a service for Microsoft Sentinel, Microsoft Defender and AWS.',
+    'OwlSOC (owl plus SOC, for Security Operations Centre) is a UK-based AI SOC. It investigates alerts from Microsoft Sentinel and AWS Security Hub, and the Microsoft Defender alerts that Sentinel collects.',
   // Country + contact only. Deliberately NO legalName / foundingDate / founder:
   // those assert registration/entity facts (and name a person) we are not making
   // pre-launch. addressCountry GB is the same "UK-based" fact stated site-wide.
@@ -76,7 +76,7 @@ export const WEBSITE_JSONLD = {
   name: 'OwlSOC',
   alternateName: 'Owl SOC',
   description:
-    'OwlSOC (owl + SOC, for Security Operations Center) is a UK-based AI Security Operations Center as a service for Microsoft Sentinel, Microsoft Defender and AWS.',
+    'OwlSOC (owl plus SOC, for Security Operations Centre) is a UK-based AI SOC. It investigates alerts from Microsoft Sentinel and AWS Security Hub, and the Microsoft Defender alerts that Sentinel collects.',
   publisher: { '@id': ORG_ID },
   inLanguage: 'en-GB',
 }

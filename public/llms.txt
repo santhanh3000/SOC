@@ -5,9 +5,10 @@
 > https://www.owlsoc.com/ · contact: info@owlsoc.com. OwlSOC is a UK-based
 > company and is not affiliated with any similarly-named security brand.
 >
-> OwlSOC is an AI-powered Security Operations Center (SOC) service that
-> investigates security alerts from Microsoft Sentinel, Microsoft Defender and
-> AWS. When an alert fires, OwlSOC pulls the relevant logs, builds an
+> OwlSOC is a UK-based AI SOC (Security Operations Centre) service. It
+> investigates security alerts from Microsoft Sentinel and AWS Security Hub,
+> and the Microsoft Defender alerts that Sentinel collects. When an alert
+> fires, OwlSOC pulls the relevant logs, builds an
 > evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a
 > plain-language verdict with a recommended action, typically in
 > minutes, 24/7. A human on the customer's team approves any action before it
@@ -103,12 +104,8 @@
   - [Encoded PowerShell execution](https://www.owlsoc.com/encoded-powershell-alert/)
 - [Blog](https://www.owlsoc.com/blog/): honest writing on AI alert triage, out-of-hours
   coverage and audit evidence
-  - [We built an AI SOC and deliberately gave it no write access](https://www.owlsoc.com/blog/autonomous-soc-human-approval/)
   - [Nobody is watching at 3am. Here are the four honest options.](https://www.owlsoc.com/blog/24-7-security-coverage-small-team/)
   - [Your auditor will sample 25 alerts. Can you show what you checked?](https://www.owlsoc.com/blog/soc-2-alert-triage-evidence/)
-  - [How we test OwlSOC, including the bar we currently fail](https://www.owlsoc.com/blog/how-we-test-our-ai-soc/):
-    the 30-scenario evaluation set, methodology and published results, including the
-    false-positive bar the deterministic tier does not currently meet
 - [Privacy policy](https://www.owlsoc.com/privacy/)
 - [Terms of service](https://www.owlsoc.com/terms/)
 

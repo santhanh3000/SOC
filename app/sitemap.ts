@@ -15,7 +15,8 @@ const HOME_UPDATED = '2026-12-08'
 // The runbook hub page was first published on this date.
 const RUNBOOK_HUB_UPDATED = '2026-12-08'
 // Fallback for content pages without their own dateModified, and the blog index.
-const CONTENT_UPDATED = '2026-07-31'
+// The blog index last changed when two posts were merged into evergreen pages.
+const CONTENT_UPDATED = '2026-12-08'
 // Legal copy last changed when the placeholder legal pages were replaced.
 const LEGAL_UPDATED = '2026-06-18'
 

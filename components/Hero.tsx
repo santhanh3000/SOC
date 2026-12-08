@@ -76,7 +76,7 @@ export function Hero() {
             className="hero-rise mt-6 mx-auto max-w-[56ch] text-[17px] sm:text-lg leading-relaxed text-bone-soft text-pretty"
             style={{ animationDelay: '0.35s' }}
           >
-            OwlSOC is an AI Security Operations Center that plugs into the tools you
+            OwlSOC is an AI SOC (Security Operations Centre) that plugs into the tools you
             already run: Microsoft Sentinel, including the Defender alerts it collects, and AWS Security Hub. It connects without agents,
             replaces nothing, and gives your team an analyst-grade report on every
             alert, 24/7. You approve every action.
