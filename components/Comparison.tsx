@@ -19,11 +19,11 @@ const ROWS: Row[] = [
   },
   {
     dim: 'Alert coverage',
-    cells: ['Not every alert is investigated; depth and consistency vary by shift', 'No one triages them', 'Covered, but triage SLAs often 30–60 min', 'Every alert triaged automatically; AI investigation on each, typically under 2 min'],
+    cells: ['Not every alert is investigated; depth and consistency vary by shift', 'No one triages them', 'Covered, but triage SLAs often 30–60 min', 'Every alert triaged automatically; AI investigation on each, typically in minutes'],
   },
   {
     dim: 'Works with your existing stack',
-    cells: ['Yes', 'Yes', 'Often requires migrating tooling', 'Yes; sits on top of Sentinel / Defender / AWS, read-only first'],
+    cells: ['Yes', 'Yes', 'Often requires migrating tooling', 'Yes; sits on top of Sentinel (Defender alerts included) or AWS, read-only first'],
   },
   {
     dim: 'Contract',
@@ -106,6 +106,18 @@ export function Comparison() {
         </table>
       </motion.div>
       <p className="mt-3 px-1 text-[12px] text-bone-muted sm:hidden">Scroll the table sideways for all four options.</p>
+      <p className="mt-4 px-1 text-[13px] text-bone-muted text-pretty">
+        Full comparisons:{' '}
+        <a href="/ai-soc-vs-mdr/" className="link-underline text-bone-soft hover:text-amber-iris">AI SOC vs MDR</a>
+        {' · '}
+        <a href="/ai-soc-vs-soc-team/" className="link-underline text-bone-soft hover:text-amber-iris">AI SOC vs hiring a SOC team</a>
+        {' · '}
+        <a href="/ai-soc-vs-soar/" className="link-underline text-bone-soft hover:text-amber-iris">AI SOC vs SOAR</a>
+        {' · '}
+        <a href="/ai-soc-vs-xdr/" className="link-underline text-bone-soft hover:text-amber-iris">AI SOC vs XDR</a>
+        {' · '}
+        <a href="/microsoft-security-copilot-alternative/" className="link-underline text-bone-soft hover:text-amber-iris">Security Copilot alternative</a>
+      </p>
 
       {/* OwlSOC highlight */}
       <motion.div
@@ -126,9 +138,10 @@ export function Comparison() {
               OwlSOC. <span className="italic text-amber-iris">On top of</span> the stack you already pay for.
             </h3>
             <p className="mt-5 text-bone-soft text-[15.5px] leading-relaxed max-w-[60ch] text-pretty">
-              No migration. No headcount. No multi-year contract. A 30-day refundable
-              pilot, with first investigations running on your alerts within 48 hours
-              of access at kickoff. If it doesn&apos;t earn its keep, you get your money back.
+              Keep your current stack and your current team, and pay month to month. Start
+              with a 30-day refundable pilot, with first investigations running on your
+              alerts within 48 hours of access at kickoff. If it doesn&apos;t earn its keep,
+              you get your money back.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="#contact" variant="primary" size="lg" arrow>
@@ -141,7 +154,7 @@ export function Comparison() {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <Stat n="< 2 min" label="Typical investigation latency" />
+            <Stat n="Minutes" label="Typical investigation latency" />
             <Stat n="48 h" label="From access granted to live" />
             <Stat n="£495" label="Pilot, fully refundable" />
             <Stat n="Every alert" label="Triaged, not sampled" />

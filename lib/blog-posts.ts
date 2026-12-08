@@ -57,13 +57,13 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
           'Safe to automate: reading logs, correlating events across sources, resolving entities, mapping to MITRE ATT&CK, drafting a timeline, proposing a verdict. Nothing changes; a human can check the work.',
           'Reasonable to automate with a granted scope and an audit trail: reversible containment such as revoking a session or blocking an indicator, where undo is one click and the record shows who approved it.',
           'Not safe to automate: anything irreversible or high blast radius, such as disabling a privileged account, isolating a critical host, or deleting data. The cost of being wrong is an outage, and the tool cannot judge your business context.',
-          'Never safe to automate: closing a case as benign with no human ever seeing it. That is not efficiency, it is a silent unreviewed decision, and it is exactly the failure an auditor will find later.',
+          'Never safe to automate: closing a case as benign with no human ever seeing it. That is a silent, unreviewed decision, and it is exactly the failure an auditor will find later.',
         ],
       },
       {
         h2: 'What does OwlSOC do instead?',
         paragraphs: [
-          'OwlSOC connects read-only to Microsoft Sentinel, Microsoft Defender and AWS Security Hub, and investigates each alert automatically. It produces an evidence-linked timeline where every claim carries a source or pivot ID back to the origin log, a MITRE ATT&CK mapping, the resolved entities, and a plain-language verdict, typically in under two minutes.',
+          'OwlSOC connects read-only to Microsoft Sentinel (including Microsoft Defender alerts forwarded to it) and AWS Security Hub, and investigates each alert automatically. It produces an evidence-linked timeline where every claim carries a source or pivot ID back to the origin log, a MITRE ATT&CK mapping, the resolved entities, and a plain-language verdict, typically in minutes.',
           'The verdict is deliberately hedged: "likely true positive", "likely false positive", or "uncertain — needs review". It recommends containment actions but does not perform them. Execution only happens through a write connector after a human approves, and only if the tenant granted that specific write scope. Reversible actions can be undone; the few that cannot be reversed are flagged and require an explicit extra confirmation before they run.',
           'That is a design choice, not a missing feature. At 3am we would rather hand a security lead a defensible decision than make an indefensible one on their behalf.',
         ],
@@ -155,7 +155,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       {
         h2: 'Option 2: put your own people on call',
         paragraphs: [
-          'You can rota your existing team. It works, briefly. The cost is not the on-call allowance, it is attrition. A rota of two or three people, woken by a queue that is mostly false positives, degrades quickly, and the good ones leave first.',
+          'You can rota your existing team. It works, briefly. The cost that matters is attrition. A rota of two or three people, woken by a queue that is mostly false positives, degrades quickly, and the good ones leave first.',
           'If you do this, fix the paging threshold before the rota. Most teams page on severity, which is a property of the detection rule rather than of the situation. Paging on a high-severity alert that turns out to be a scheduled backup is how you train a team to ignore the pager.',
           'Genuine 24/7 in-house cover, with no single point of failure, needs roughly five analysts plus a lead. That is a headcount conversation, not a rota conversation, and for most small and mid-sized teams it is not affordable.',
         ],
@@ -172,7 +172,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         h2: 'Option 4: automate the investigation, keep the human decision',
         paragraphs: [
           'The fourth option separates two things that are usually bundled: working out what happened, and deciding what to do about it. The first can run at 3am without you. The second, arguably, should not.',
-          'This is what OwlSOC does. It connects read-only to Sentinel, Defender or AWS Security Hub, and when an alert fires at 3am it investigates immediately: pulls the related logs, correlates across sources, resolves the entities, maps the technique to MITRE ATT&CK, and produces an evidence-linked timeline with a hedged verdict, typically in under two minutes. It emails the result, with digest batching so a storm does not become a hundred emails.',
+          'This is what OwlSOC does. It connects read-only to Sentinel (including Defender alerts forwarded to it) or to AWS Security Hub. When an alert fires at 3am, it investigates without waiting for anyone: pulls the related logs, correlates across sources, resolves the entities, maps the technique to MITRE ATT&CK, and produces an evidence-linked timeline with a hedged verdict, typically in minutes. It emails the result, with digest batching so a storm does not become a hundred emails.',
           'Be clear about what that does and does not buy you. It does not contain the threat at 3am, and it does not wake anybody up on your behalf. What it does is change the question you face in the morning, or on the phone, from "here are 40 raw alerts" to "here is what happened, here is the evidence, here is what we suggest you approve". If you do choose to get up, you get up to a decision rather than to an investigation.',
         ],
       },
@@ -201,7 +201,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'Does OwlSOC respond to threats overnight?',
-        a: 'OwlSOC investigates overnight but does not respond on your behalf. When an alert fires it runs a full investigation automatically and emails an evidence-linked timeline with a hedged verdict and recommended actions, typically in under two minutes. Any action that would change your environment still requires a human on your team to approve it, and only runs on write scopes you have granted. It tells you whether something is worth getting up for; it does not get up for you.',
+        a: 'OwlSOC investigates overnight but does not respond on your behalf. When an alert fires it runs a full investigation automatically and emails an evidence-linked timeline with a hedged verdict and recommended actions, typically in minutes. Any action that would change your environment still requires a human on your team to approve it, and only runs on write scopes you have granted. It tells you whether something is worth getting up for; it does not get up for you.',
       },
       {
         q: 'Is an AI SOC a replacement for MDR for out-of-hours cover?',
@@ -247,7 +247,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         h2: 'Why does every alert need a disposition?',
         paragraphs: [
           'Not every alert becomes an incident. But every alert needs an outcome that someone recorded, because an alert with no recorded outcome is indistinguishable from an alert nobody looked at.',
-          'This is where the sample bites. If the auditor picks an alert from a Tuesday in March and your answer is "that one was a false positive", the follow-up is immediate: show me. If there is no record, the finding is not that you were wrong, it is that the control is not operating.',
+          'This is where the sample bites. If the auditor picks an alert from a Tuesday in March and your answer is "that one was a false positive", the follow-up is immediate: show me. If there is no record, the finding is that the control is not operating, whether or not the call was right.',
           'The trap is the closed-as-benign pile. It is by far the largest category, nobody documents it, and its size is exactly why an auditor is most likely to sample it. A high-severity alert that turned into a real incident usually has a paper trail. The 400 alerts you dismissed do not.',
         ],
       },
@@ -374,7 +374,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
           'False-positive rate on labelled false positives: 2 of 10, or 20%, against a bar of 15%. Failed.',
           'Ambiguous cases correctly not escalated: 5 of 5. Passed.',
           'MITRE ATT&CK family recall on true positives: 15 of 15, against a bar of 90%. Passed.',
-          'Time to a deterministic verdict: 43ms median, 56ms at the 95th percentile. The AI investigation is a separate, slower step that adds provider latency and typically completes in under two minutes.',
+          'Time to a deterministic verdict: 43ms median, 56ms at the 95th percentile. The AI investigation is a separate, slower step that adds provider latency and typically completes in minutes.',
           'Degraded-mode parity: 30 of 30, with no drops and nothing auto-closed as benign.',
         ],
       },
@@ -383,7 +383,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         paragraphs: [
           'The two cases it gets wrong are named in the results, because "we have some false positives" is not a useful disclosure. They are a domain admin performing an approved bulk user-provisioning operation, and an admin signing in normally from a country already in their baseline.',
           'In both, the same rule fires: a privileged identity is involved, which raises the blast radius and escalates the priority. The rule is correct in general. Privileged identities do warrant more scrutiny. It is wrong in these two specific cases because it has no way to know that this particular bulk operation was scheduled and approved, or that this particular admin logs in from that country every week.',
-          'That is the honest limitation of deterministic rules without organisational context, and it is not fixable by writing a cleverer rule. It is fixable by context: an investigation tier that can weigh the surrounding evidence, and a feedback loop where confirming a pattern as benign once changes how it is triaged next time. That is exactly why those layers exist in the product, and it is why we would rather show you the gap than hide it.',
+          'That is the limitation of deterministic rules without organisational context, and a cleverer rule will not fix it. Context does, which is why the product has two more layers: an investigation tier that can weigh the surrounding evidence, and a feedback loop where confirming a pattern as benign once changes how it is triaged next time.',
         ],
       },
       {
@@ -424,7 +424,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'How fast is a verdict?',
-        a: 'The deterministic triage verdict is effectively instant: 43ms median and 56ms at the 95th percentile on the evaluation set. That is the layer that runs on every alert. The AI investigation, which produces the calibrated confidence and the written narrative, is a separate and slower step that adds provider latency and typically completes in under two minutes. The two should not be conflated.',
+        a: 'The deterministic triage verdict is effectively instant: 43ms median and 56ms at the 95th percentile on the evaluation set. That is the layer that runs on every alert. The AI investigation, which produces the calibrated confidence and the written narrative, is a separate and slower step that adds provider latency and typically completes in minutes. The two should not be conflated.',
       },
       {
         q: 'Do these results predict how OwlSOC will perform in my environment?',

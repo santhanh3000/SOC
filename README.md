@@ -2,7 +2,7 @@
 
 A high-converting marketing site for **OwlSOC**, an AI Security Operations Center (SOC)
 as a service. It plugs into the security tools a company already runs (Microsoft
-Sentinel, Microsoft Defender, AWS) and investigates every alert in under two minutes,
+Sentinel, Microsoft Defender, AWS) and investigates every alert in minutes,
 24/7. Humans approve every action.
 
 Built as a fast, static, single-page site with separate legal pages. Dark "Night Watch"
@@ -34,7 +34,7 @@ npm run build    # static export to ./out
 
 Single page (`app/page.tsx`) composed of:
 
-1. **Hero** — owl mark, "Every alert, investigated. In under two minutes.", primary CTA, live alert ticker
+1. **Hero** — owl mark, "Every alert, investigated. In minutes.", primary CTA, live alert ticker
 2. **Problem** — alert overload, the nights/weekends gap, the cost of a real SOC team
 3. **How it works** — Connect → Investigate → Report → Approve
 4. **Demo** (centerpiece) — interactive sample investigation: pick a synthetic alert, watch a brief "investigating" reveal, then see the verdict + confidence, evidence-linked timeline, MITRE ATT&CK mapping, affected entities, and recommended actions (Approve / Defer / Reject are interactive). Clearly labelled **synthetic / illustrative**.

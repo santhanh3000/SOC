@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'OwlSOC',
     short_name: 'OwlSOC',
     description:
-      'AI Security Operations Center that investigates every alert from Sentinel, Defender and AWS, typically in under two minutes, 24/7.',
+      'AI Security Operations Center that investigates every alert from Sentinel, Defender and AWS, typically in minutes, 24/7.',
     start_url: '/',
     display: 'standalone',
     background_color: BRAND.themeColor,

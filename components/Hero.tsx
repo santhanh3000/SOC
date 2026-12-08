@@ -60,7 +60,7 @@ export function Hero() {
             Every alert,{' '}
             <span className="text-amber-iris italic font-display">investigated.</span>
             <br />
-            <span className="text-bone-soft">Typically in under two minutes.</span>
+            <span className="text-bone-soft">Typically in minutes.</span>
           </h1>
 
           {/* Category line: what this is, in the words people search for */}
@@ -77,9 +77,9 @@ export function Hero() {
             style={{ animationDelay: '0.35s' }}
           >
             OwlSOC is an AI Security Operations Center that plugs into the tools you
-            already run: Microsoft Sentinel, Defender, AWS. It gives your team an
-            analyst-grade report on every alert, 24/7. No agents. No rip-and-replace.
-            You approve every action.
+            already run: Microsoft Sentinel, including the Defender alerts it collects, and AWS Security Hub. It connects without agents,
+            replaces nothing, and gives your team an analyst-grade report on every
+            alert, 24/7. You approve every action.
           </p>
 
           {/* CTAs */}

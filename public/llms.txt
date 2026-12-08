@@ -9,19 +9,26 @@
 > investigates security alerts from Microsoft Sentinel, Microsoft Defender and
 > AWS. When an alert fires, OwlSOC pulls the relevant logs, builds an
 > evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a
-> plain-language verdict with a recommended action, typically in under two
+> plain-language verdict with a recommended action, typically in
 > minutes, 24/7. A human on the customer's team approves any action before it
 > runs. In practice it automates alert triage for Microsoft Sentinel, Defender
 > and AWS: every alert is triaged and fully investigated rather than sampled.
 
 ## Key facts
 
-- Connects to: Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and
-  AWS Security Hub at launch; other sources (e.g. AWS GuardDuty, Entra ID) scoped
+- Connects to: Microsoft Sentinel (reads the SecurityAlert table, and SigninLogs
+  for context during an investigation) and AWS Security Hub (reads findings) at
+  launch. Microsoft Defender for Endpoint and Defender for Office 365 alerts are
+  investigated when they reach the customer's Sentinel workspace through
+  Microsoft's Defender XDR data connector. There is no direct Defender alert
+  connector, so a customer running Defender without Sentinel cannot send Defender
+  alerts to OwlSOC today. A separate, optional read-only Defender for Endpoint
+  connection reads device inventory and internet exposure for an asset view; it
+  does not read alerts. Other sources (e.g. AWS GuardDuty, Entra ID) scoped
   on request. Read-only by default; no agents to install; nothing in the traffic
   path.
 - Speed: every alert is triaged automatically, and AI investigation typically
-  completes in under two minutes, around the clock.
+  completes in minutes, around the clock.
 - Human-in-the-loop: OwlSOC investigates and recommends; a human approves every
   action, and execution is gated by the write scopes the customer grants. All
   actions are logged; reversible actions can be undone, and the few that cannot
@@ -79,6 +86,8 @@
   autonomous/agentic SOC vs human-in-the-loop, and why containment stays human-approved
 - [How much does an AI SOC cost?](https://www.owlsoc.com/ai-soc-pricing/):
   AI SOC pricing models compared, and OwlSOC's published prices (price transparency, not ROI claims)
+- [Pricing, plain text](https://www.owlsoc.com/pricing.md): the three tiers, the pilot,
+  and what each tier includes, in a format agents can read directly
 - [UK AI SOC & data residency](https://www.owlsoc.com/uk-ai-soc/):
   UK-based, UK/EU data residency, no model training; not yet SOC 2 / ISO 27001 certified
 - [How we evaluate OwlSOC](https://www.owlsoc.com/evaluation/):

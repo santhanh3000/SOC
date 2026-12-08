@@ -105,7 +105,8 @@ export function Pricing() {
               <div className="mt-1 text-[13.5px] text-bone-soft max-w-[70ch] text-pretty">
                 A one-off £495 covers 30 days on one environment at the Standalone tier, so there is no
                 second monthly charge. Every alert investigated, a full report at week 4.
-                If it doesn&apos;t earn its keep, ask for a refund. No questions, no clauses.
+                If it doesn&apos;t earn its keep, ask for a refund and you&apos;ll get it, no
+                questions asked.
               </div>
               <div className="mt-2 font-mono text-[10.5px] uppercase tracking-widest-sm text-teal-bright">
                 Pilots kick off on Mondays · book by Thursday to start next week
@@ -198,6 +199,12 @@ export function Pricing() {
         </a>
         {' '}
         and we&apos;ll scope the pilot in a 20-minute call.
+      </div>
+      <div className="mt-3 text-center text-[13px] text-bone-muted">
+        Comparing vendors?{' '}
+        <a href="/ai-soc-pricing/" className="link-underline text-bone-soft hover:text-amber-iris">
+          How AI SOC pricing models compare
+        </a>
       </div>
     </Section>
   )

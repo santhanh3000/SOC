@@ -135,18 +135,25 @@ export function Demo() {
               <div className="text-[11.5px] leading-relaxed text-bone-muted">
                 <strong className="text-bone-soft">Illustrative data.</strong> The alerts, entities,
                 IPs and tenants are synthetic. The investigation format and depth match what your
-                team sees when OwlSOC is connected to your real Sentinel / Defender / AWS.
+                team sees when OwlSOC is connected to your real Sentinel workspace or AWS Security Hub.
               </div>
             </div>
           </div>
 
-          <a
-            href="/alert-playbooks/"
-            className="mt-3 flex items-center justify-between gap-3 panel p-4 text-[12.5px] text-bone-soft hover:border-amber-line hover:text-bone transition-colors"
-          >
-            <span>Triaging one of these by hand? The runbooks have the queries.</span>
-            <span aria-hidden="true" className="text-amber-iris">→</span>
-          </a>
+          <nav aria-label="Alert triage runbooks" className="mt-4 panel p-4">
+            <div className="font-mono text-[11px] uppercase tracking-widest-sm text-bone-muted mb-3">
+              Triaging one of these by hand?
+            </div>
+            <ul className="space-y-2 text-[13px] leading-snug">
+              <li><a href="/impossible-travel-alert/" className="text-bone-soft hover:text-amber-iris link-underline">Impossible travel alerts</a></li>
+              <li><a href="/encoded-powershell-alert/" className="text-bone-soft hover:text-amber-iris link-underline">Encoded PowerShell execution</a></li>
+              <li><a href="/oauth-consent-grant-abuse/" className="text-bone-soft hover:text-amber-iris link-underline">Illicit OAuth consent grants</a></li>
+              <li><a href="/investigate-aitm-token-theft/" className="text-bone-soft hover:text-amber-iris link-underline">AiTM token theft</a></li>
+            </ul>
+            <a href="/alert-playbooks/" className="mt-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest-sm text-bone-muted hover:text-amber-iris">
+              All runbooks, with the KQL <span aria-hidden="true">→</span>
+            </a>
+          </nav>
         </div>
 
         {/* Investigation viewer */}
@@ -244,7 +251,7 @@ function InvestigationViewer({
                     {v.label}
                   </div>
                   <div className="font-mono text-[12px] text-bone-muted">
-                    {alert.confidence}% confidence · investigated in {alert.investigatedIn} (illustrative)
+                    {alert.confidence}% confidence (illustrative)
                   </div>
                 </div>
                 {alert.confidenceRationale && (

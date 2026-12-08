@@ -24,10 +24,6 @@ export type ArticleContent = {
   basePath?: string
   datePublished?: string
   dateModified?: string
-  // Evergreen pages only: the date the facts on the page were last reviewed.
-  // Shown on the page and emitted as dateModified, so search and answer engines
-  // can tell a maintained page from a stale one. Bump it only on a real review.
-  updated?: string
 }
 
 // One layout for every content/SEO page and blog post: renders the structured copy
@@ -45,7 +41,6 @@ export function ArticlePage({
   basePath,
   datePublished,
   dateModified,
-  updated,
 }: ArticleContent) {
   const pageUrl = basePath ? `${SITE_URL}/${basePath}/${slug}/` : `${SITE_URL}/${slug}/`
   const parentUrl = basePath ? `${SITE_URL}/${basePath}/` : null
@@ -84,10 +79,11 @@ export function ArticlePage({
         url: pageUrl,
         name: h1,
         description: lede,
-        ...(updated ? { dateModified: updated } : {}),
         publisher: { '@id': `${SITE_URL}/#organization` },
         isPartOf: { '@id': `${SITE_URL}/#website` },
         inLanguage: 'en-GB',
+        // Evergreen pages carry only the date of their last real content change.
+        ...(dateModified ? { dateModified } : {}),
       }
 
   const dateLabel = (iso: string) =>
@@ -139,9 +135,9 @@ export function ArticlePage({
               )}
             </p>
           )}
-          {!datePublished && updated && (
+          {!datePublished && dateModified && (
             <p className="mt-4 font-mono text-[11px] uppercase tracking-widest-sm text-bone-faint">
-              Last reviewed <time dateTime={updated}>{dateLabel(updated)}</time>
+              Updated <time dateTime={dateModified}>{dateLabel(dateModified)}</time>
             </p>
           )}
           <p className="mt-6 text-bone-soft text-[18px] sm:text-[20px] leading-relaxed text-pretty max-w-[64ch]">

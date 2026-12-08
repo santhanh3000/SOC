@@ -5,24 +5,24 @@ import { BLOG_POSTS, BLOG_SLUGS } from '@/lib/blog-posts'
 
 export const dynamic = 'force-static'
 
-// lastmod must be TRUE per page. Each SEO page carries its own `updated` date
-// (the day its facts were last reviewed) in lib/seo-pages.ts, and that is what
-// we emit. Bing — which grounds ChatGPT — schedules crawls from lastmod, so a
-// wrong date is worse than none: the first version of this file stamped every
-// page with one constant, which told crawlers that pages first published in
-// December were already months stale. Never use new Date() here either; a
-// build-time "now" changes on every deploy and teaches crawlers to ignore it.
-//
-// The pages with no per-page date each get their own honest constant. Bump one
-// only when that page actually changes.
-const HOME_UPDATED = '2026-12-07'
-const BLOG_INDEX_UPDATED = '2026-12-07'
+// lastmod must be TRUE per page. Bing (which grounds ChatGPT) uses it for crawl
+// scheduling, so a wrong date is worse than none. Keep every date hardcoded,
+// NOT new Date(): a build-time "now" changes on every deploy and teaches
+// crawlers to ignore the field. Bump a date only when that page's copy changes.
+// Content pages carry their own dateModified in lib/seo-pages.ts; blog posts
+// carry theirs in lib/blog-posts.ts.
+const HOME_UPDATED = '2026-12-08'
+// The runbook hub page was first published on this date.
+const RUNBOOK_HUB_UPDATED = '2026-12-08'
+// Fallback for content pages without their own dateModified, and the blog index.
+const CONTENT_UPDATED = '2026-07-31'
+// Legal copy last changed when the placeholder legal pages were replaced.
 const LEGAL_UPDATED = '2026-06-18'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const content: MetadataRoute.Sitemap = SEO_SLUGS.map((slug) => ({
     url: `${SITE_URL}/${slug}/`,
-    lastModified: SEO_PAGES[slug].updated ?? HOME_UPDATED,
+    lastModified: SEO_PAGES[slug].dateModified ?? CONTENT_UPDATED,
     changeFrequency: 'monthly',
     priority: 0.8,
   }))
@@ -35,8 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, lastModified: HOME_UPDATED, changeFrequency: 'monthly', priority: 1 },
     ...content,
-    { url: `${SITE_URL}/alert-playbooks/`, lastModified: HOME_UPDATED, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE_URL}/blog/`, lastModified: BLOG_INDEX_UPDATED, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${SITE_URL}/alert-playbooks/`, lastModified: RUNBOOK_HUB_UPDATED, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/blog/`, lastModified: CONTENT_UPDATED, changeFrequency: 'weekly', priority: 0.7 },
     ...blog,
     { url: `${SITE_URL}/privacy/`, lastModified: LEGAL_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/terms/`, lastModified: LEGAL_UPDATED, changeFrequency: 'yearly', priority: 0.3 },

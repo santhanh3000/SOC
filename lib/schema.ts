@@ -27,6 +27,16 @@ export const ORGANIZATION_JSONLD = {
   alternateName: 'Owl SOC',
   disambiguatingDescription:
     'OwlSOC — from "owl" and SOC, meaning Security Operations Center (Centre) — is a UK-based AI SOC service for Microsoft Sentinel, Microsoft Defender and AWS Security Hub. Spelled OwlSOC, with SOC as in Security Operations Center.',
+  // Topics the entity is known for. Ties the brand to the category queries it should win
+  // ("AI SOC for Sentinel") rather than leaving the name to be read in isolation.
+  knowsAbout: [
+    'Microsoft Sentinel',
+    'Microsoft Defender for Endpoint',
+    'AWS Security Hub',
+    'AI SOC',
+    'Security Operations Center',
+    'MITRE ATT&CK',
+  ],
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/icon-512.png`,
   email: CONTACT_EMAIL,
@@ -80,11 +90,11 @@ export const SERVICE_JSONLD = {
   url: `${SITE_URL}/`,
   provider: { '@id': ORG_ID },
   description:
-    'OwlSOC investigates security alerts from Microsoft Sentinel, Microsoft Defender and AWS: it builds an evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a plain-language verdict with a recommended action, typically in under two minutes, 24/7. A human approves every action before it runs. Connects read-only; no agents to install. Starts with a £495 30-day refundable pilot.',
+    'OwlSOC investigates security alerts from Microsoft Sentinel and AWS Security Hub, including Microsoft Defender alerts forwarded to Sentinel. It builds an evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a plain-language verdict with a recommended action, typically in minutes, 24/7. A human approves every action before it runs. Connects read-only; no agents to install. Starts with a £495 30-day refundable pilot.',
   audience: {
     '@type': 'BusinessAudience',
     audienceType:
-      'Security and IT teams running Microsoft Sentinel, Microsoft Defender or AWS',
+      'Security and IT teams running Microsoft Sentinel or AWS Security Hub, including teams whose Microsoft Defender alerts flow into Sentinel',
   },
   areaServed: ['GB', 'EU'],
   offers: [
@@ -154,10 +164,10 @@ export const SOFTWAREAPPLICATION_JSONLD = {
   isPartOf: { '@id': `${SITE_URL}/#website` },
   inLanguage: 'en-GB',
   description:
-    'OwlSOC investigates every alert from Microsoft Sentinel, Microsoft Defender (Endpoint and Office) and AWS Security Hub. It connects read-only, builds an evidence-linked timeline, maps activity to MITRE ATT&CK, and returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with a recommended action. Containment is human-approved, not autonomous. Notifications are by email.',
+    'OwlSOC investigates every alert from Microsoft Sentinel and AWS Security Hub, including Microsoft Defender for Endpoint and Defender for Office 365 alerts that reach Sentinel through the Microsoft Defender XDR data connector. It connects read-only, builds an evidence-linked timeline, maps activity to MITRE ATT&CK, and returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with a recommended action. Containment is human-approved, not autonomous. Notifications are by email.',
   featureList: [
-    'Read-only investigation of Microsoft Sentinel incidents',
-    'Read-only investigation of Microsoft Defender for Endpoint and Office alerts',
+    'Read-only investigation of Microsoft Sentinel alerts (SecurityAlert table)',
+    'Read-only investigation of Microsoft Defender for Endpoint and Defender for Office 365 alerts via Microsoft Sentinel (requires the Microsoft Defender XDR data connector in Sentinel)',
     'Read-only investigation of AWS Security Hub findings',
     'Evidence-linked timeline for every alert',
     'MITRE ATT&CK technique mapping',

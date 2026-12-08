@@ -17,8 +17,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What OwlSOC is",
         "paragraphs": [
-          "OwlSOC is an AI Security Operations Center delivered as a service. It connects read-only to the security tools you already run — Microsoft Sentinel, Microsoft Defender for Endpoint and Office, and AWS Security Hub — with no agents to install and nothing in your traffic path.",
-          "When an alert fires, OwlSOC pulls the relevant logs, correlates the signals, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a plain-language verdict with an evidence-linked timeline, typically in under two minutes, around the clock. A human on your team approves any action before it touches your environment."
+          "OwlSOC is an AI Security Operations Center delivered as a service. It connects read-only to Microsoft Sentinel and AWS Security Hub, with no agents to install and nothing in your traffic path. Alerts from Microsoft Defender for Endpoint and Defender for Office 365 are investigated once Microsoft's Defender XDR data connector sends them into your Sentinel workspace. OwlSOC does not read Defender alerts directly, so Defender coverage needs Sentinel.",
+          "When an alert fires, OwlSOC pulls the relevant logs, correlates the signals, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a plain-language verdict with an evidence-linked timeline, typically in minutes, around the clock. A human on your team approves any action before it touches your environment."
         ]
       },
       {
@@ -60,7 +60,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "faqs": [
       {
         "q": "What is OwlSOC?",
-        "a": "OwlSOC is a UK-based AI SOC (Security Operations Center) delivered as a service. It connects read-only to Microsoft Sentinel, Microsoft Defender and AWS Security Hub, investigates every alert they raise, and returns a hedged verdict with an evidence-linked timeline and a recommended action, typically in under two minutes, 24/7. A human on your team approves any action before it runs."
+        "a": "OwlSOC is a UK-based AI SOC (Security Operations Center) delivered as a service. It connects read-only to Microsoft Sentinel and AWS Security Hub and investigates every alert they raise, including Microsoft Defender alerts that reach Sentinel. For each one it returns a hedged verdict with an evidence-linked timeline and a recommended action, typically in minutes, 24/7. A human on your team approves any action before it runs."
       },
       {
         "q": "What does the name OwlSOC mean?",
@@ -101,7 +101,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/ai-soc-pricing/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "ai-soc-vs-soar": {
     "slug": "ai-soc-vs-soar",
@@ -121,7 +121,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What an AI SOC does",
         "paragraphs": [
-          "An AI SOC investigates. When an alert fires, it pulls the relevant logs, correlates signals across sources, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a plain-language verdict with the evidence behind it — typically in under two minutes, on every alert. It reasons about the specific case in front of it rather than matching a fixed rule.",
+          "An AI SOC investigates. When an alert fires, it pulls the relevant logs, correlates signals across sources, resolves the affected entities, maps the activity to MITRE ATT&CK, and returns a plain-language verdict with the evidence behind it — typically in minutes, on every alert. It reasons about the specific case in front of it rather than matching a fixed rule.",
           "The output is a written investigation a human can audit line by line, not a workflow result. Where a playbook produces \"condition met, action taken\", an AI SOC produces \"here is what happened, here is the evidence, here is how sure I am, and here is what I would do\"."
         ]
       },
@@ -147,7 +147,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "How OwlSOC fits",
         "paragraphs": [
-          "OwlSOC is an AI SOC, not a SOAR platform. It connects read-only to Microsoft Sentinel, Microsoft Defender and AWS Security Hub, investigates every alert, and returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with an evidence-linked timeline. It recommends an action; a human on your team approves it before anything runs, and only on the write scopes you have granted.",
+          "OwlSOC is an AI SOC, not a SOAR platform. It connects read-only to Microsoft Sentinel and AWS Security Hub, and covers Microsoft Defender alerts once they reach Sentinel. It investigates every alert and returns a hedged verdict — likely true positive, likely false positive, or uncertain and needs review — with an evidence-linked timeline. It recommends an action; a human on your team approves it before anything runs, and only on the write scopes you have granted.",
           "It sits happily alongside a SOAR you already run. OwlSOC does the reasoning-heavy investigation SOAR cannot, and leaves the deterministic orchestration to the tool built for it. It starts with a £495, 30-day refundable pilot."
         ]
       }
@@ -163,7 +163,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Can OwlSOC run alongside my existing SOAR?",
-        "a": "Yes. OwlSOC connects read-only to Microsoft Sentinel, Defender and AWS Security Hub and does the investigation, returning a hedged verdict and a recommended action for a human to approve. It does not replace your SOAR; it does the reasoning-heavy triage SOAR cannot, and leaves orchestration to it."
+        "a": "Yes. OwlSOC connects read-only to Microsoft Sentinel and AWS Security Hub and does the investigation, returning a hedged verdict and a recommended action for a human to approve. It does not replace your SOAR; it does the reasoning-heavy triage SOAR cannot, and leaves orchestration to it."
       },
       {
         "q": "Why can't a SOAR playbook just do the investigation?",
@@ -188,7 +188,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/is-an-autonomous-soc-safe/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "ai-soc-vs-xdr": {
     "slug": "ai-soc-vs-xdr",
@@ -208,7 +208,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What an AI SOC does",
         "paragraphs": [
-          "An AI SOC is an investigation layer. It takes the alerts and incidents your detection tools raise and investigates each one: pulling the relevant logs, correlating across sources, resolving entities, mapping MITRE ATT&CK, and returning a hedged verdict with an evidence-linked timeline, typically in under two minutes. It does not replace your detection stack; it works the output of it.",
+          "An AI SOC is an investigation layer. It takes the alerts and incidents your detection tools raise and investigates each one: pulling the relevant logs, correlating across sources, resolving entities, mapping MITRE ATT&CK, and returning a hedged verdict with an evidence-linked timeline, typically in minutes. It does not replace your detection stack; it works the output of it.",
           "The distinction is detection versus investigation. XDR decides what to alert on. An AI SOC decides what each alert means, and shows its working so a human can check it."
         ]
       },
@@ -227,7 +227,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "How OwlSOC fits",
         "paragraphs": [
-          "OwlSOC is the investigation layer, and it sits on top of the detection you already run. It connects read-only to Microsoft Sentinel and Microsoft Defender — including Defender signals across Endpoint and Office — and to AWS Security Hub, then investigates the alerts they raise. There is no rip-and-replace of your detection stack and no agents to install.",
+          "OwlSOC is the investigation layer, and it sits on top of the detection you already run. It connects read-only to Microsoft Sentinel and AWS Security Hub, then investigates the alerts they raise. Defender for Endpoint and Defender for Office 365 alerts are covered once Microsoft's Defender XDR data connector sends them into your Sentinel workspace. OwlSOC has no direct Defender alert connector, so if you run Defender without Sentinel it cannot receive those alerts today. There is no rip-and-replace of your detection stack and no agents to install.",
           "For each alert OwlSOC returns a hedged verdict, an evidence-linked timeline where every claim cites its source, and a recommended action a human approves. It starts with a £495, 30-day refundable pilot, so you can see it working on your own alerts before committing."
         ]
       }
@@ -243,7 +243,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Does OwlSOC work with Microsoft Defender XDR?",
-        "a": "Yes. OwlSOC connects read-only to Microsoft Defender (Endpoint and Office) and Microsoft Sentinel, investigating the alerts those tools raise, and also to AWS Security Hub. It is an investigation layer on top of your detection stack, with no agents to install."
+        "a": "Yes, through Microsoft Sentinel. OwlSOC reads alerts from Sentinel and AWS Security Hub with read-only access. Defender XDR alerts, including those from Defender for Endpoint and Defender for Office 365, are investigated once Microsoft's Defender XDR data connector sends them into your Sentinel workspace. If you run Defender without Sentinel, OwlSOC cannot receive those alerts today. It is an investigation layer on top of your detection stack, with no agents to install."
       },
       {
         "q": "If I have XDR, do I still need an AI SOC?",
@@ -268,7 +268,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/ai-soc-vs-mdr/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "microsoft-security-copilot-alternative": {
     "slug": "microsoft-security-copilot-alternative",
@@ -288,7 +288,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What OwlSOC is",
         "paragraphs": [
-          "OwlSOC is an AI SOC. Rather than waiting to be prompted, it investigates every alert as it fires — pulling the relevant logs, correlating across sources, mapping MITRE ATT&CK, and returning a hedged verdict with an evidence-linked timeline, typically in under two minutes, 24/7. The first-pass investigation is done by the time a human looks, not driven by one.",
+          "OwlSOC is an AI SOC. Rather than waiting to be prompted, it investigates every alert as it fires — pulling the relevant logs, correlating across sources, mapping MITRE ATT&CK, and returning a hedged verdict with an evidence-linked timeline, typically in minutes, 24/7. The first-pass investigation is done by the time a human looks, not driven by one.",
           "An assistant helps an analyst investigate. An AI SOC does the first-pass investigation itself, then hands the analyst a sourced verdict and a recommended action to approve."
         ]
       },
@@ -315,7 +315,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Trying OwlSOC",
         "paragraphs": [
-          "OwlSOC connects read-only to Microsoft Sentinel, Microsoft Defender (Endpoint and Office) and AWS Security Hub, with no agents to install, and is usually investigating live alerts within about 48 hours of access. Every verdict is hedged and every claim is sourced. Containment stays human-approved, so the decision is always your team's.",
+          "OwlSOC connects read-only to Microsoft Sentinel and AWS Security Hub, with no agents to install, and is usually investigating live alerts within about 48 hours of access. Defender for Endpoint and Defender for Office 365 alerts are covered once they reach your Sentinel workspace. OwlSOC does not read Defender alerts directly, so a Defender-only estate needs Sentinel first. Every verdict is hedged and every claim is sourced. Containment stays human-approved, so the decision is always your team's.",
           "It starts with a £495, 30-day fully-refundable pilot on one environment, so you can compare it against your current approach on your own alerts before committing."
         ]
       }
@@ -327,7 +327,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Does OwlSOC only work with Microsoft, like Security Copilot?",
-        "a": "No. OwlSOC connects read-only to Microsoft Sentinel and Microsoft Defender (Endpoint and Office) and to AWS Security Hub, so it investigates alerts across Microsoft and AWS. It sits on top of the tools you already run rather than being tied to a single ecosystem."
+        "a": "No. OwlSOC connects read-only to Microsoft Sentinel and AWS Security Hub, so it investigates alerts across Microsoft and AWS. Microsoft Defender alerts are covered once they reach Sentinel; OwlSOC does not read them from Defender directly. It sits on top of the tools you already run rather than being tied to a single ecosystem."
       },
       {
         "q": "Is OwlSOC cheaper than Microsoft Security Copilot?",
@@ -356,7 +356,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/uk-ai-soc/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "investigate-aitm-token-theft": {
     "slug": "investigate-aitm-token-theft",
@@ -519,7 +519,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/microsoft-sentinel/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "oauth-consent-grant-abuse": {
     "slug": "oauth-consent-grant-abuse",
@@ -677,7 +677,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/microsoft-sentinel/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "impossible-travel-alert": {
     "slug": "impossible-travel-alert",
@@ -802,7 +802,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "How OwlSOC handles this alert",
         "paragraphs": [
-          "OwlSOC reads impossible travel alerts that reach Microsoft Sentinel through a read-only connector. A direct Entra ID connector is scoped on request. Deterministic triage scores each alert. The AI investigation included in the paid tiers is the deeper step and adds a written narrative.",
+          "OwlSOC reads impossible travel alerts from your Microsoft Sentinel workspace through a read-only connector. Alerts from Entra ID Protection and Defender for Cloud Apps reach Sentinel through Microsoft's data connectors. A direct Entra ID connector is scoped on request. Deterministic triage scores each alert. The AI investigation included in the paid tiers is the deeper step and adds a written narrative.",
           "The verdict is hedged: likely true positive, likely false positive, or uncertain and needs review. It comes with calibrated confidence. Any containment action OwlSOC recommends waits for a person on your team to approve it, and it runs only within the write scopes you have granted. Notifications are sent by email."
         ]
       }
@@ -843,7 +843,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/microsoft-sentinel/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "encoded-powershell-alert": {
     "slug": "encoded-powershell-alert",
@@ -964,7 +964,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "How OwlSOC handles this alert",
         "paragraphs": [
-          "OwlSOC connects to Microsoft Defender for Endpoint and is read-only by default. Deterministic triage scores this alert, as it does every alert. On the paid tiers, OwlSOC's AI investigation then goes deeper and writes a narrative of what it found.",
+          "Defender for Endpoint alerts reach OwlSOC through your Microsoft Sentinel workspace. Microsoft's Defender XDR data connector sends them to Sentinel, and OwlSOC reads them from the SecurityAlert table through a connector that is read-only by default. If you run Defender without Sentinel, OwlSOC cannot receive these alerts today. Deterministic triage scores this alert, as it does every alert. On the paid tiers, OwlSOC's AI investigation then goes deeper and writes a narrative of what it found.",
           "The result is a hedged verdict with calibrated confidence: likely true positive, likely false positive, or uncertain and needs review. If OwlSOC recommends a containment action, a person on your team approves it before it runs, within the write scopes you have granted. Reversible actions can be undone, and any that cannot are flagged before approval."
         ]
       }
@@ -1005,7 +1005,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/evaluation/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "evaluation": {
     "slug": "evaluation",
@@ -1091,7 +1091,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "How fast is OwlSOC's triage verdict?",
-        "a": "On the evaluation set, the deterministic triage verdict took 43 ms at the median and 56 ms at the 95th percentile. The AI investigation, which pulls the surrounding logs and writes up the case, typically completes in under two minutes."
+        "a": "On the evaluation set, the deterministic triage verdict took 43 ms at the median and 56 ms at the 95th percentile. The AI investigation, which pulls the surrounding logs and writes up the case, typically completes in minutes. It has not been timed end to end, so no figure is published for it."
       }
     ],
     "related": [
@@ -1112,7 +1112,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/ai-soc/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "is-an-autonomous-soc-safe": {
     "slug": "is-an-autonomous-soc-safe",
@@ -1192,7 +1192,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Does keeping a human in the loop make response slower?",
-        "a": "Not meaningfully. The slow part of security is the investigation, and that is done autonomously in minutes. By the time a human is involved, the case is fully written up with a hedged verdict and a recommended action, so they are approving with the evidence in front of them rather than redoing the work."
+        "a": "Not meaningfully. The slow part of security is the investigation, and that is done autonomously, typically in minutes. By the time a human is involved, the case is fully written up with a hedged verdict and a recommended action, so they are approving with the evidence in front of them rather than redoing the work."
       },
       {
         "q": "Is OwlSOC an autonomous SOC?",
@@ -1217,7 +1217,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/evaluation/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "ai-soc-pricing": {
     "slug": "ai-soc-pricing",
@@ -1310,7 +1310,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/uk-ai-soc/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "uk-ai-soc": {
     "slug": "uk-ai-soc",
@@ -1330,7 +1330,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Where your data lives",
         "paragraphs": [
-          "OwlSOC processes your alert data in the UK or EU, encrypted in transit and at rest. It connects to your Microsoft and AWS tooling read-only by default, reading only the security signal needed to investigate an alert — the alert, the surrounding logs, and the identity, device and network context — and nothing outside that scope.",
+          "OwlSOC processes your alert data in the UK or EU, encrypted in transit and at rest. It connects read-only by default to Microsoft Sentinel and AWS Security Hub. Microsoft Defender alerts reach OwlSOC through your Sentinel workspace, so you need Sentinel for those. For each alert it reads only the security signal needed to investigate it — the alert, the surrounding logs, and the identity, device and network context — and nothing outside that scope. If you also grant read access to Microsoft Defender for Endpoint, OwlSOC reads your device inventory and internet exposure to build an asset view.",
           "There are no agents to install and nothing sits in your traffic path. What OwlSOC can access is exactly what you grant when you onboard, and it is auditable from your side."
         ],
         "bullets": [
@@ -1402,7 +1402,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/evaluation/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "ai-soc": {
     "slug": "ai-soc",
@@ -1416,7 +1416,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "AI SOC, defined",
         "paragraphs": [
           "An AI SOC (AI security operations centre) is an AI-driven layer over your existing security tools that does the first-pass work of a security operations centre: it triages alerts, correlates the surrounding logs, builds a timeline, and writes up what it found. A traditional SOC does this with analysts on shift. An AI SOC does it on every alert, in minutes, around the clock.",
-          "The point is not to remove people. It is to change what the queue looks like by the time a person reads it. Instead of a raw alert with no context, an analyst gets a sourced investigation and a recommended next step, and decides from there."
+          "The aim is to change what the queue looks like by the time a person reads it. Instead of a raw alert with no context, an analyst gets a sourced investigation and a recommended next step, and decides from there."
         ]
       },
       {
@@ -1463,8 +1463,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "How OwlSOC does it",
         "paragraphs": [
-          "OwlSOC is an AI SOC that sits read-only on top of the tools you already run — Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub — with no agents to install. (AWS GuardDuty and Entra ID are scoped on request, not shipped today.) It works in two tiers. Standard deterministic triage runs on every alert and returns a score. The AI investigation — calibrated confidence, a root-cause narrative, and the hedged true-positive/false-positive verdict — is the deeper step included in the paid tiers.",
-          "Each AI investigation produces an evidence-linked timeline, MITRE ATT&CK mapping, resolved entities, a plain-language verdict, and a recommended action, typically in under two minutes, 24/7. A human on your team approves any containment before it runs; execution is write-grant-gated. You can review every case in the client portal, where each claim pivots back to its source log, and export case reports (incl. PDF) to support your own SOC 2, ISO 27001, or GDPR reporting.",
+          "OwlSOC is an AI SOC that sits read-only on top of the tools you already run, with no agents to install. It reads alerts from Microsoft Sentinel and findings from AWS Security Hub. Microsoft Defender for Endpoint and Defender for Office 365 alerts are investigated once Microsoft's Defender XDR data connector sends them to your Sentinel workspace. Without Sentinel, OwlSOC cannot read Defender alerts. (AWS GuardDuty and Entra ID are scoped on request, not shipped today.) It works in two tiers. Standard deterministic triage runs on every alert and returns a score. The AI investigation — calibrated confidence, a root-cause narrative, and the hedged true-positive/false-positive verdict — is the deeper step included in the paid tiers.",
+          "Each AI investigation produces an evidence-linked timeline, MITRE ATT&CK mapping, resolved entities, a plain-language verdict, and a recommended action, typically in minutes, 24/7. A human on your team approves any containment before it runs; execution is write-grant-gated. You can review every case in the client portal, where each claim pivots back to its source log, and export case reports (incl. PDF) to support your own SOC 2, ISO 27001, or GDPR reporting.",
           "It starts with a £495, 30-day fully refundable pilot, then from £495 a month per monitored environment, billed monthly with no minimum term. Connections are read-only by default, and you are live within roughly 48 hours of access."
         ]
       }
@@ -1476,7 +1476,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Is an AI SOC the same as MDR?",
-        "a": "Not quite. Managed detection and response (MDR) is usually a third-party team, often with its own tooling and a multi-year contract. An AI SOC is a capability that does the investigation work with AI and can sit on top of the security stack you already run. OwlSOC, for example, connects read-only to Microsoft Sentinel, Defender, and AWS rather than replacing them, and your team keeps full visibility into the reasoning behind every case."
+        "a": "Not quite. Managed detection and response (MDR) is usually a third-party team, often with its own tooling and a multi-year contract. An AI SOC is a capability that does the investigation work with AI and can sit on top of the security stack you already run. OwlSOC, for example, connects read-only to Microsoft Sentinel (including the Defender alerts sent to it) and AWS Security Hub rather than replacing them, and your team keeps full visibility into the reasoning behind every case."
       },
       {
         "q": "Does an AI SOC replace analysts?",
@@ -1492,7 +1492,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "How fast is an AI SOC?",
-        "a": "A good AI SOC investigates each alert typically in under two minutes, 24/7, rather than leaving it in a queue for an analyst. Speed is not the only point — coverage is. Because there is no analyst-hours constraint on triage, every alert gets the same full investigation regardless of the time of day or how busy the queue is."
+        "a": "A good AI SOC investigates each alert typically in minutes, 24/7, rather than leaving it in a queue for an analyst. Speed is not the only point — coverage is. Because there is no analyst-hours constraint on triage, every alert gets the same full investigation regardless of the time of day or how busy the queue is."
       }
     ],
     "related": [
@@ -1521,7 +1521,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/ai-soc-vs-xdr/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "ai-soc-vs-mdr": {
     "slug": "ai-soc-vs-mdr",
@@ -1535,7 +1535,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "What each model is",
         "paragraphs": [
           "MDR (Managed Detection and Response) is a mature, human-led service. A provider runs a SOC for you: analysts, often a managed detection platform, defined SLAs, and a contract. It has been the default outsourced-security answer for years.",
-          "An AI SOC is a different shape. OwlSOC connects read-only to the tooling you already run and investigates the alerts it produces. When an alert fires, it pulls the relevant logs, builds an evidence-linked timeline, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in under two minutes, 24/7. It investigates and recommends; a human on your team approves any action before it runs."
+          "An AI SOC is a different shape. OwlSOC connects read-only to the tooling you already run and investigates the alerts it produces. When an alert fires, it pulls the relevant logs, builds an evidence-linked timeline, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in minutes, 24/7. It investigates and recommends; a human on your team approves any action before it runs."
         ]
       },
       {
@@ -1548,19 +1548,19 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "Latency and transparency",
         "paragraphs": [
-          "On latency, an AI SOC returns a full investigation typically in under two minutes, at any hour, because it does not wait for an analyst to pick the ticket up. MDR latency varies by tier and SLA. Human review adds judgement that automation cannot fully replace.",
+          "On latency, an AI SOC returns a full investigation typically in minutes, at any hour, because it does not wait for an analyst to pick the ticket up. MDR latency varies by tier and SLA. Human review adds judgement that automation cannot fully replace.",
           "Transparency is where the gap is widest. With MDR you usually receive a summary-level finding from the provider's platform. With OwlSOC you see the reasoning and the source logs: every claim in the timeline cites a source log line or pivot ID, so your team can open any step, check it, and disagree with the verdict. Verdicts stay hedged, likely true positive, likely false positive, or uncertain and needs review, rather than asserting a confirmed threat."
         ],
         "bullets": [
           "Coverage: every alert investigated vs sampled or SLA-queued",
-          "Latency: typically under two minutes, 24/7 vs varies by SLA and analyst availability",
+          "Latency: typically in minutes, 24/7 vs varies by SLA and analyst availability",
           "Transparency: source-linked reasoning you can audit vs summary-level findings"
         ]
       },
       {
         "h2": "Where it runs, and who approves actions",
         "paragraphs": [
-          "An AI SOC sits on top of your existing stack. OwlSOC connects to Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub, read-only by default, with no agents to install and no migration. You are live within roughly 48 hours of granting access. MDR engagements more commonly involve onboarding the provider's tooling and a longer contract; this varies by vendor.",
+          "An AI SOC sits on top of your existing stack. OwlSOC connects read-only by default to Microsoft Sentinel and AWS Security Hub, with no agents to install and no migration. Microsoft Defender for Endpoint and Defender for Office 365 alerts are covered once Microsoft's Defender XDR connector sends them to your Sentinel workspace. Without Sentinel, OwlSOC cannot see Defender alerts today. You are live within roughly 48 hours of granting access. MDR engagements more commonly involve onboarding the provider's tooling and a longer contract; this varies by vendor.",
           "On response, OwlSOC is human-approval-gated and write-grant-gated. It can execute an approved action, such as revoking a session or isolating a device, but only after a human on your team approves the specific action and only on the write scopes you have granted. It is not autonomous. MDR providers typically take defined response actions on your behalf under the terms of the engagement, with their analysts in the loop."
         ]
       },
@@ -1600,7 +1600,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Do I have to migrate tools to use an AI SOC?",
-        "a": "No. OwlSOC connects read-only to Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub with no agents to install and no migration. You are typically live within roughly 48 hours of granting access. MDR engagements more often involve onboarding the provider's own tooling."
+        "a": "No. OwlSOC connects read-only to Microsoft Sentinel and AWS Security Hub with no agents to install and no migration. Microsoft Defender alerts are covered when they reach your Sentinel workspace. You are typically live within roughly 48 hours of granting access. MDR engagements more often involve onboarding the provider's own tooling."
       },
       {
         "q": "Can I see the reasoning behind a verdict, or just a summary?",
@@ -1625,7 +1625,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/blog/24-7-security-coverage-small-team/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "ai-soc-vs-soc-team": {
     "slug": "ai-soc-vs-soc-team",
@@ -1652,7 +1652,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "What an AI SOC does instead",
         "paragraphs": [
-          "An AI SOC does the first-pass triage and investigation work at machine speed, on top of the tooling you already run. OwlSOC connects to Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub, read-only by default, with no agents to install. Deterministic triage scores every alert as it fires. The AI investigation step then pulls the relevant logs, builds an evidence-linked timeline where every claim cites a source log or pivot ID, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in under two minutes, 24/7.",
+          "An AI SOC does the first-pass triage and investigation work at machine speed, on top of the tooling you already run. OwlSOC connects read-only by default to Microsoft Sentinel and AWS Security Hub, with no agents to install. Microsoft Defender alerts are covered once they reach your Sentinel workspace. Deterministic triage scores every alert as it fires. The AI investigation step then pulls the relevant logs, builds an evidence-linked timeline where every claim cites a source log or pivot ID, maps the activity to MITRE ATT&CK, and returns a plain-language verdict, typically in minutes, 24/7.",
           "Verdicts are hedged on purpose: likely true positive, likely false positive, or uncertain and needs review. The AI investigation, which carries the calibrated confidence and the root-cause narrative, is a separate step included in the paid tiers, not the base output. OwlSOC investigates and recommends; a human on your team approves any action before it runs, and execution is write-grant-gated. It is not autonomous."
         ]
       },
@@ -1665,7 +1665,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
           "Cost: £500k+/year for a team vs from £495/month per monitored environment",
           "Time to live: 6 to 12 months to hire vs within ~48 hours of access",
           "Coverage: depth and consistency vary by shift vs every alert triaged, with paid-tier AI investigation on each",
-          "Existing stack: a team works with it; OwlSOC sits on top of Sentinel, Defender, or AWS, read-only first",
+          "Existing stack: a team works with it; OwlSOC sits on top of Sentinel or AWS Security Hub, read-only first",
           "Commitment: permanent headcount vs monthly billing, no minimum term, 30-day fully-refundable pilot",
           "Who approves containment: your team in both cases; with OwlSOC every action is human-approved and logged"
         ]
@@ -1680,7 +1680,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "When each option makes sense",
         "paragraphs": [
-          "Build an in-house 24/7 SOC when the scale, regulatory posture, or risk profile justifies a permanent team and you can absorb the cost and the hiring timeline. Buy an AI SOC when you need coverage now, you run Sentinel, Defender, or AWS, and you want to prove value before committing budget. You can do both: run OwlSOC as the always-on first pass and keep analysts for the work that needs them."
+          "Build an in-house 24/7 SOC when the scale, regulatory posture, or risk profile justifies a permanent team and you can absorb the cost and the hiring timeline. Buy an AI SOC when you need coverage now, you run Microsoft Sentinel or AWS Security Hub, and you want to prove value before committing budget. You can do both: run OwlSOC as the always-on first pass and keep analysts for the work that needs them."
         ]
       }
     ],
@@ -1703,7 +1703,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "Which tools does an AI SOC work with?",
-        "a": "OwlSOC connects to Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub, sitting on top of the stack you already run. Other sources such as AWS GuardDuty or Entra ID can be scoped on request but are not shipped today."
+        "a": "OwlSOC connects to Microsoft Sentinel and AWS Security Hub, sitting on top of the stack you already run. Microsoft Defender for Endpoint and Defender for Office 365 alerts are covered when they reach your Sentinel workspace, so you need Sentinel for those. Other sources such as AWS GuardDuty or Entra ID can be scoped on request but are not shipped today."
       }
     ],
     "related": [
@@ -1724,7 +1724,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/blog/24-7-security-coverage-small-team/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "microsoft-sentinel": {
     "slug": "microsoft-sentinel",
@@ -1732,16 +1732,16 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "metaTitle": "Automate Microsoft Sentinel Alert Triage | OwlSOC",
     "metaDescription": "AI triage and investigation for Microsoft Sentinel incidents. Read-only OAuth, MITRE ATT&CK mapping, evidence-linked verdicts, human-approved containment.",
     "h1": "Automate Microsoft Sentinel alert triage with OwlSOC",
-    "lede": "OwlSOC connects to Microsoft Sentinel read-only over OAuth, then triages and investigates every incident it raises. For each one it pulls the relevant logs, correlates across your sources, resolves the affected entities and maps the activity to MITRE ATT&CK. It returns a hedged verdict with a recommended action, typically in under two minutes. A human on your team approves any containment before it runs.",
+    "lede": "OwlSOC connects to Microsoft Sentinel read-only over OAuth, then triages and investigates every incident it raises. For each one it pulls the relevant logs, correlates across your sources, resolves the affected entities and maps the activity to MITRE ATT&CK. It returns a hedged verdict with a recommended action, typically in minutes. A human on your team approves any containment before it runs.",
     "sections": [
       {
         "h2": "How OwlSOC connects to Microsoft Sentinel",
         "paragraphs": [
-          "Read-only, over OAuth, with nothing to install. You grant OwlSOC delegated read access to the Sentinel workspace and the Log Analytics tables behind it. There are no agents, no collectors, and nothing in your traffic path. OwlSOC reads the incidents Sentinel already raises and the logs it already holds.",
-          "Access is scoped to the security signal needed to investigate an alert, and it is auditable from your side. Most environments are live within roughly 48 hours of the OAuth grant being approved, which is usually the slowest part on your end."
+          "Read-only, over OAuth, with nothing to install. You create an Entra app registration with the Log Analytics Reader or Microsoft Sentinel Reader role on the workspace, and OwlSOC signs in as that app. There are no agents, no collectors, and nothing in your traffic path. OwlSOC reads the alerts Sentinel writes to the SecurityAlert table, plus the SigninLogs table for context during an investigation.",
+          "Access is scoped to the security signal needed to investigate an alert, and it is auditable from your side. Most environments are live within roughly 48 hours of access being approved, which is usually the slowest part on your end."
         ],
         "bullets": [
-          "OAuth delegated read access, no service accounts to manage",
+          "A read-only Entra app registration (Log Analytics Reader or Microsoft Sentinel Reader role)",
           "No agents, sensors, or log forwarding to deploy",
           "Read-only by default; write access is a separate, explicit grant",
           "UK / EU data residency, encrypted in transit and at rest"
@@ -1757,7 +1757,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
           "Pulls and correlates the logs behind the incident, across sources",
           "Resolves affected users, devices, and network entities",
           "Maps observed activity to MITRE ATT&CK techniques",
-          "Hedged verdict plus a recommended action, typically under two minutes",
+          "Hedged verdict plus a recommended action, typically in minutes",
           "Runs 24/7, including the 3am alert nobody is awake for"
         ]
       },
@@ -1786,18 +1786,18 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "h2": "Try it on your own Sentinel alerts",
         "paragraphs": [
           "OwlSOC starts with a £495, 30-day fully-refundable pilot on one monitored environment, so the proof sits on your own data rather than a slide. After that it is from £495 per month per monitored environment, billed monthly with no minimum term. Read-only by default, no agents to install, and live within roughly 48 hours of access.",
-          "Alongside Microsoft Sentinel, OwlSOC connects to Microsoft Defender for Endpoint and Office and to AWS Security Hub. If a source you depend on is not on that list, such as AWS GuardDuty or Entra ID, tell us and we will scope it."
+          "Alongside Microsoft Sentinel, OwlSOC reads findings from AWS Security Hub. Microsoft Defender for Endpoint and Defender for Office 365 alerts need no separate connection: once the Microsoft Defender XDR data connector sends them into your Sentinel workspace, OwlSOC investigates them with everything else. If a source you depend on is not on that list, such as AWS GuardDuty or Entra ID, tell us and we will scope it."
         ]
       }
     ],
     "faqs": [
       {
         "q": "How does OwlSOC connect to Microsoft Sentinel?",
-        "a": "Over OAuth with read-only delegated access to your Sentinel workspace and the underlying Log Analytics tables. There are no agents to install and nothing in your traffic path. Most environments are investigating live alerts within roughly 48 hours of the OAuth grant being approved."
+        "a": "Over OAuth, through an Entra app registration you create with the read-only Log Analytics Reader or Microsoft Sentinel Reader role on your workspace. OwlSOC reads the SecurityAlert table, plus SigninLogs for context. There are no agents to install and nothing in your traffic path. Most environments are investigating live alerts within roughly 48 hours of access being approved."
       },
       {
         "q": "Does OwlSOC investigate every Sentinel incident or just a sample?",
-        "a": "Every incident. Standard deterministic triage scores every alert, and the AI investigation, included in the paid tiers, runs a full investigation on each one: pulling the relevant logs, correlating across sources, resolving entities, mapping MITRE ATT&CK, and returning a hedged verdict, typically in under two minutes, 24/7."
+        "a": "Every incident. Standard deterministic triage scores every alert, and the AI investigation, included in the paid tiers, runs a full investigation on each one: pulling the relevant logs, correlating across sources, resolving entities, mapping MITRE ATT&CK, and returning a hedged verdict, typically in minutes, 24/7."
       },
       {
         "q": "Can OwlSOC contain a threat in Sentinel automatically?",
@@ -1834,15 +1834,15 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/blog/soc-2-alert-triage-evidence/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "microsoft-defender": {
     "slug": "microsoft-defender",
     "eyebrow": "Use case",
     "metaTitle": "Automate Microsoft Defender Alert Triage | OwlSOC",
-    "metaDescription": "Investigate Microsoft Defender for Endpoint and Office alerts in minutes. OwlSOC connects read-only, builds a sourced timeline, returns a hedged verdict.",
+    "metaDescription": "Investigate Microsoft Defender for Endpoint and Office alerts in minutes. OwlSOC pulls them read-only from Sentinel and returns a sourced, hedged verdict.",
     "h1": "Microsoft Defender alert investigation, automated",
-    "lede": "OwlSOC investigates every Microsoft Defender alert — Endpoint and Office — and returns an evidence-linked timeline, a MITRE ATT&CK mapping and a plain-language verdict, typically in under two minutes, 24/7. It connects read-only, and a human on your team approves any containment before it runs.",
+    "lede": "OwlSOC investigates every Microsoft Defender for Endpoint and Defender for Office 365 alert and returns an evidence-linked timeline, a MITRE ATT&CK mapping and a plain-language verdict, typically in minutes, 24/7. It reads those alerts from your Microsoft Sentinel workspace with read-only access, so Sentinel is required: if you run Defender without it, OwlSOC cannot take your alerts today. A human on your team approves any containment before it runs.",
     "sections": [
       {
         "h2": "The problem with Defender alerts",
@@ -1854,7 +1854,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       {
         "h2": "How OwlSOC investigates a Defender alert",
         "paragraphs": [
-          "When a Defender alert fires, OwlSOC pulls the surrounding signal — process trees, identity and device context, mail events, sign-in logs — and reasons over it. It resolves the affected entities, maps the activity to MITRE ATT&CK, and builds a timeline where every claim cites its source. You can click from any line of the narrative to the exact Defender record behind it.",
+          "When a Defender alert reaches Sentinel, OwlSOC reads it together with the entities Defender attached to it: accounts, devices, IP addresses, URLs, files, hashes and process command lines. Where your workspace collects Entra ID sign-in logs, it pulls the related sign-ins too. It then resolves the affected entities, maps the activity to MITRE ATT&CK, and builds a timeline where every claim cites its source. You can click from any line of the narrative to the exact alert record in Sentinel behind it.",
           "The output is written in plain language: what happened, why it matters, and how sure we are. No screen of raw JSON to interpret under pressure."
         ],
         "bullets": [
@@ -1862,7 +1862,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
           "Office signals: phishing and AiTM sign-ins, malicious OAuth consent grants, mailbox and forwarding-rule abuse",
           "Affected-entity resolution across account, device, IP and indicator",
           "MITRE ATT&CK technique mapping for every case",
-          "An evidence-linked timeline — each step references a source Defender record or pivot ID"
+          "An evidence-linked timeline in which each step cites its source alert record or pivot ID"
         ]
       },
       {
@@ -1880,9 +1880,9 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         ]
       },
       {
-        "h2": "Connecting Defender to OwlSOC",
+        "h2": "How Defender alerts reach OwlSOC",
         "paragraphs": [
-          "Connection is an OAuth grant — read-only by default, no agents to install and nothing to deploy to your endpoints. OwlSOC reads the security signal it needs to investigate an alert and nothing outside that scope; it does not read mail content or files.",
+          "Defender alerts reach OwlSOC through your Microsoft Sentinel workspace. Microsoft's Defender XDR data connector in Sentinel sends Defender for Endpoint and Defender for Office 365 alerts into the workspace, and OwlSOC reads them from the SecurityAlert table. On your side that means an Entra ID app registration with a read-only role on the workspace (Log Analytics Reader or Microsoft Sentinel Reader). There are no agents to install and nothing to deploy to your endpoints. OwlSOC reads the security signal it needs to investigate an alert and nothing outside that scope; it does not read mail content or files.",
           "Most pilots are investigating live Defender alerts within about 48 hours of the grant. The slowest part is usually getting the grant approved on your side."
         ],
         "bullets": [
@@ -1896,7 +1896,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "faqs": [
       {
         "q": "Does OwlSOC cover both Defender for Endpoint and Defender for Office?",
-        "a": "Yes. OwlSOC investigates Microsoft Defender for Endpoint and Defender for Office signals — for example encoded-PowerShell execution and suspicious Office child processes on the endpoint side, and phishing, adversary-in-the-middle sign-ins and malicious OAuth consent grants on the Office side."
+        "a": "Yes, once their alerts are in your Microsoft Sentinel workspace. OwlSOC investigates Microsoft Defender for Endpoint and Defender for Office signals — for example encoded-PowerShell execution and suspicious Office child processes on the endpoint side, and phishing, adversary-in-the-middle sign-ins and malicious OAuth consent grants on the Office side."
       },
       {
         "q": "Will OwlSOC isolate a device or revoke a session automatically?",
@@ -1904,11 +1904,11 @@ export const SEO_PAGES: Record<string, SeoPage> = {
       },
       {
         "q": "How does OwlSOC connect to Microsoft Defender?",
-        "a": "Through a read-only OAuth grant, with no agents to install. OwlSOC reads only the security signal needed to investigate an alert and nothing outside that scope. Most pilots are investigating live Defender alerts within about 48 hours of the grant being approved."
+        "a": "Through Microsoft Sentinel rather than directly. Microsoft's Defender XDR data connector sends your Defender alerts into the Sentinel workspace, and OwlSOC reads them there using an Entra ID app registration with a read-only role. There are no agents to install. OwlSOC reads only the security signal needed to investigate an alert and nothing outside that scope. Most pilots are investigating live Defender alerts within about 48 hours of the grant being approved."
       },
       {
         "q": "How fast does an investigation complete?",
-        "a": "Typically in under two minutes per alert, running 24/7. Every alert is investigated rather than sampled, so a 3am Defender alert is worked through at 3am instead of waiting in a queue until morning."
+        "a": "Typically in minutes per alert, running 24/7. Every alert is investigated rather than sampled, so a 3am Defender alert is worked through at 3am instead of waiting in a queue until morning."
       }
     ],
     "related": [
@@ -1937,7 +1937,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/blog/how-we-test-our-ai-soc/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   },
   "aws-security-hub": {
     "slug": "aws-security-hub",
@@ -1945,12 +1945,12 @@ export const SEO_PAGES: Record<string, SeoPage> = {
     "metaTitle": "AWS Security Hub Alert Triage with AI | OwlSOC",
     "metaDescription": "OwlSOC connects read-only to AWS Security Hub, investigates findings, maps MITRE ATT&CK, and returns a hedged verdict plus a human-approved action.",
     "h1": "AI triage and investigation for AWS Security Hub",
-    "lede": "OwlSOC connects read-only to AWS Security Hub, investigates each finding, and returns a hedged verdict with a recommended action, typically in under two minutes, 24/7. A human on your team approves any containment before it runs.",
+    "lede": "OwlSOC connects read-only to AWS Security Hub, investigates each finding, and returns a hedged verdict with a recommended action, typically in minutes, 24/7. A human on your team approves any containment before it runs.",
     "sections": [
       {
         "h2": "What OwlSOC does with an AWS Security Hub finding",
         "paragraphs": [
-          "When a finding lands in AWS Security Hub, OwlSOC reads it, pulls the surrounding signals, and works it like an analyst would. It correlates related events, resolves the affected entities, maps the activity to MITRE ATT&CK, and writes an evidence-linked timeline where every claim cites a source log or pivot ID. You get a plain-language verdict and a recommended action, not a higher-priority queue.",
+          "When a finding lands in AWS Security Hub, OwlSOC reads it and works it like an analyst would. It correlates related findings, resolves the affected entities, maps the activity to MITRE ATT&CK, and writes an evidence-linked timeline where every claim cites a source log or pivot ID. You get a plain-language verdict and a recommended action, not a higher-priority queue.",
           "It runs on every finding, not a sample. A mid-sized AWS estate can fire hundreds of findings a day across config drift, IAM, and threat detections, and most teams triage by gut feel under load. OwlSOC investigates each one and tells you which ones actually warrant attention."
         ],
         "bullets": [
@@ -1983,7 +1983,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "bullets": [
           "Supported now: AWS Security Hub (read-only)",
           "Scoped on request: AWS GuardDuty and other AWS sources — not yet shipped",
-          "Also supported: Microsoft Sentinel and Microsoft Defender (Endpoint and Office)"
+          "Also supported: Microsoft Sentinel, including the Microsoft Defender for Endpoint and Defender for Office 365 alerts sent to your Sentinel workspace"
         ]
       },
       {
@@ -2030,7 +2030,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
         "href": "/blog/soc-2-alert-triage-evidence/"
       }
     ],
-    "updated": "2026-12-07"
+    "dateModified": "2026-12-08"
   }
 }
 

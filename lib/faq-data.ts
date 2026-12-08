@@ -9,7 +9,7 @@ export type FAQItem = { q: string; a: string; anchor?: string }
 export const FAQS: FAQItem[] = [
   {
     q: 'What is OwlSOC?',
-    a: 'OwlSOC is an AI-powered Security Operations Center (SOC) service that investigates security alerts from Microsoft Sentinel, Microsoft Defender and AWS. When an alert fires, OwlSOC pulls the relevant logs, builds an evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a plain-language verdict — likely true positive, likely false positive, or uncertain — with a recommended action. It does this 24/7, typically in under two minutes. A human on your team approves any action before it runs. It connects read-only with no agents to install, and starts with a £495 30-day refundable pilot. In practice it automates alert triage for Microsoft Sentinel, Defender and AWS: every alert is triaged and fully investigated rather than sampled.',
+    a: 'OwlSOC is an AI-powered Security Operations Center (SOC) service that investigates security alerts from Microsoft Sentinel, Microsoft Defender and AWS. When an alert fires, OwlSOC pulls the relevant logs, builds an evidence-linked timeline, maps the attack to MITRE ATT&CK, and returns a plain-language verdict (likely true positive, likely false positive, or uncertain and needs review) with a recommended action. It does this 24/7, typically in minutes. A human on your team approves any action before it runs. It connects read-only with no agents to install, and starts with a £495 30-day refundable pilot. In practice it automates alert triage for Microsoft Sentinel, Defender and AWS: every alert is triaged and fully investigated rather than sampled.',
   },
   {
     q: 'What is an AI SOC?',
@@ -21,7 +21,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'Which tools does OwlSOC connect to?',
-    a: "At launch: Microsoft Sentinel, Microsoft Defender (Endpoint and Office), and AWS Security Hub. If your alert sources matter and aren't on that list — AWS GuardDuty, Entra ID, others — tell us and we'll scope it. We add connectors against real pilot demand, not a roadmap slide.",
+    a: "OwlSOC reads alerts from two sources, both read-only: Microsoft Sentinel and AWS Security Hub. Microsoft Defender for Endpoint and Defender for Office 365 alerts are investigated once Microsoft's Defender XDR data connector sends them to your Sentinel workspace. There is no direct Defender alert connection, so if you run Defender without Sentinel we can't investigate those alerts today. A separate, optional read-only Defender for Endpoint connection adds device inventory and internet exposure to the asset view, but it doesn't read alerts. If your alert sources matter and aren't on that list — AWS GuardDuty, Entra ID, others — tell us and we'll scope it. We add connectors against real pilot demand, not a roadmap slide.",
   },
   {
     q: 'How does the 30-day pilot work?',

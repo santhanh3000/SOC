@@ -9,8 +9,8 @@ const STEPS = [
     title: 'Connect',
     headline: 'Read-only, in minutes.',
     body:
-      'OAuth into Microsoft Sentinel, Microsoft Defender, or AWS Security Hub. OwlSOC reads through the vendor APIs, so there are no agents on your endpoints and nothing in your traffic path.',
-    detail: ['Sentinel · Defender · AWS', 'Read-only by default', '~30 min onboarding'],
+      'Grant read-only access to Microsoft Sentinel or AWS Security Hub. Microsoft Defender alerts are read from Sentinel: you need a Sentinel workspace with the Defender XDR data connector turned on. OwlSOC reads through the vendor APIs, so there are no agents on your endpoints and nothing in your traffic path.',
+    detail: ['Sentinel (incl. Defender) · AWS', 'Read-only by default', '~30 min onboarding'],
     icon: PlugIcon,
   },
   {
@@ -18,7 +18,7 @@ const STEPS = [
     title: 'Investigate',
     headline: 'Triaged, then investigated.',
     body:
-      "The moment an alert fires, deterministic triage scores it. With AI investigation on, OwlSOC's AI works the case the way a human analyst would: it pulls the relevant logs, correlates the signals across sources, and resolves the entities. That typically takes under two minutes, at any hour.",
+      "The moment an alert fires, deterministic triage scores it. With AI investigation on, OwlSOC's AI works the case the way a human analyst would: it pulls the relevant logs, correlates the signals across sources, and resolves the entities. That typically takes minutes, at any hour.",
     detail: ['Triggered on every alert', 'Cross-source correlation', 'Baseline-deviation signals'],
     icon: EyeIcon,
   },
@@ -114,6 +114,15 @@ export function HowItWorks() {
         <span className="text-ink-divider">·</span>
         <span>kickoff Monday, first investigations Tuesday, end-of-week summary report</span>
       </div>
+
+      <p className="mt-4 text-center text-[13px] text-bone-muted text-pretty">
+        How it works with your stack:{' '}
+        <a href="/microsoft-sentinel/" className="link-underline text-bone-soft hover:text-amber-iris">Microsoft Sentinel</a>
+        {' · '}
+        <a href="/microsoft-defender/" className="link-underline text-bone-soft hover:text-amber-iris">Microsoft Defender</a>
+        {' · '}
+        <a href="/aws-security-hub/" className="link-underline text-bone-soft hover:text-amber-iris">AWS Security Hub</a>
+      </p>
     </Section>
   )
 }

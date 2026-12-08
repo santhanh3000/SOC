@@ -23,7 +23,7 @@ export function Features() {
           delay={0}
           eyebrow="Core capability"
           title="An AI investigator on every alert"
-          body="Every alert is triaged automatically. With AI investigation on, OwlSOC works the case like a tier-2 analyst: pulls the relevant logs, builds a chronology, attributes techniques, and writes a plain-language verdict. Typically under two minutes."
+          body="Every alert is triaged automatically. With AI investigation on, OwlSOC works the case like a tier-2 analyst: pulls the relevant logs, builds a chronology, attributes techniques, and writes a plain-language verdict. Typically in minutes."
           accent={
             <div className="absolute inset-x-6 bottom-6 panel-elevated p-4 font-mono text-[11px] leading-relaxed">
               <div className="flex items-center justify-between text-bone-faint mb-2">
@@ -102,7 +102,7 @@ export function Features() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-display text-bone-soft text-lg">
           <span>Microsoft Sentinel</span>
           <Dot />
-          <span>Microsoft Defender</span>
+          <span>Microsoft Defender (via Sentinel)</span>
           <Dot />
           <span>AWS Security Hub</span>
         </div>
